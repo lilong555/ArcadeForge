@@ -1,0 +1,237 @@
+{
+  "provenanceKind": "imported_live",
+  "sourceJobId": "ed3298d6-d9f6-4384-9d6f-6e72a11216f9",
+  "sourceModel": "gpt-6.2-sol",
+  "sourceVersionId": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+  "originalVersionNo": 1,
+  "sourceGameId": "e89decc9-3624-42c3-9274-a52876e40566",
+  "manifestSha256": "54f22f47ed249d9b90b6f5d91a79a09eacc5db5f65f2adb44ea24914056608c6",
+  "finishedAt": "2026-12-07T12:53:00.879Z",
+  "release": {
+    "title": "月壤温室",
+    "description": "在月面温室拾取种晶并避开陨石。",
+    "tags": [
+      "太空",
+      "动作"
+    ]
+  },
+  "spec": {
+    "title": "月壤温室",
+    "summary": "驾驶采集器穿过月面温室的育苗带，在漂浮陨石之间收集六颗绿色种晶。",
+    "genre": "月面收集与躲避",
+    "viewport": {
+      "width": 960,
+      "height": 600
+    },
+    "gameplayLoop": "开场暂停计时，Enter 或点击「开始」进入一局。可移动区域为 x=60–900、y=116–544；采集器半径 14，从 (480,490) 出发，以 255 像素/秒行驶，斜向归一化且不能越界，指针移动不瞬移。六颗种晶同时放在 (480,400)、(270,425)、(160,240)、(385,180)、(655,205)、(780,405)，贴图约 34×34，拾取半径 13；采集器碰到即收取一次并移除，顺序不限。三颗半径 19 的陨石沿 y=275、338、455 的固定横向带往返漂浮，x 在 90–870 间折返，初始 x 分别为 130、810、220，初始方向分别向右、向左、向右，速度分别为 82、106、94 像素/秒；拖尾提示方向。受撞记一次并获得 1.2 秒保护，持续重叠不重复记伤，必须分离后重新接触才可再次计伤。玩法不含射击、升级或额外任务。结算冻结场景，重开重置全部状态。",
+    "objective": "40 秒内收齐温室里六颗绿色种晶，同时避免累计三次陨石碰撞。",
+    "winCondition": "倒计时归零前且碰撞未满三次时拾取第六颗种晶，立即显示「采集完成！种晶 6/6」。",
+    "loseCondition": "碰撞累计三次立即显示「采集器受损」；倒计时归零仍未收齐则显示「时间到」。同一更新先判定超时和第三次碰撞，再判定拾取。",
+    "artDirection": "蓝紫月壤与远山置于玻璃拱顶外，室内用暖白条灯沿拱架照亮六个育苗格。育苗格仅为地面标记，不阻挡移动。采集器用浅蓝车壳和暖白灯，陨石用灰紫岩体、珊瑚描边和短拖尾，避免与绿色菱形混淆。开场居中显示「月壤温室」、实际种晶贴图、规则、控制与「开始」。顶部显示「种晶 0/6」「剩余 40 秒」「碰撞 0/3」。拾取时菱形原位迸出绿光、浮出「+1」并更新计数；受撞时出现珊瑚色冲击环与短暂闪烁。结束页显示结果与「再试一次」。",
+    "palette": [
+      "#10152E",
+      "#22234B",
+      "#413B71",
+      "#7775AD",
+      "#C5C7FC",
+      "#FFF0BA",
+      "#CFFF5A",
+      "#FF747F"
+    ],
+    "controls": [
+      {
+        "kind": "keyboard",
+        "keys": [
+          "Enter"
+        ],
+        "hint": "开始游戏；结算后重新开始。"
+      },
+      {
+        "kind": "keyboard",
+        "keys": [
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight"
+        ],
+        "hint": "按住方向键移动采集器。"
+      },
+      {
+        "kind": "pointer",
+        "hint": "点击「开始」；在场内点击或按住拖动，采集器驶向指针指定的位置。方向键输入会取消当前指针目标。"
+      }
+    ],
+    "assetBindings": [
+      {
+        "assetId": "37f3d0e5-df68-462d-ae49-fe1f07bb8711",
+        "targetPath": "assets/seed-crystal.png",
+        "usage": "开场玩法介绍显示原始绿色菱形贴图；游玩时六颗种晶均使用同一贴图绘制，并各自参与拾取判定，拾取后移除。"
+      }
+    ],
+    "testActions": [
+      {
+        "kind": "key_press",
+        "key": "Enter"
+      },
+      {
+        "kind": "key_hold",
+        "key": "ArrowUp",
+        "durationMs": 350
+      },
+      {
+        "kind": "pointer_click",
+        "x": 270,
+        "y": 425
+      },
+      {
+        "kind": "key_hold",
+        "key": "ArrowLeft",
+        "durationMs": 800
+      },
+      {
+        "kind": "pointer_click",
+        "x": 160,
+        "y": 240
+      }
+    ]
+  },
+  "verification": {
+    "checks": [
+      {
+        "name": "ready",
+        "passed": true,
+        "summary": "收到匹配版本的 READY"
+      },
+      {
+        "name": "interaction",
+        "passed": true,
+        "summary": "运行固定操作和 GameSpec 测试动作"
+      }
+    ],
+    "visual": {
+      "passed": true,
+      "defects": [
+        {
+          "category": "overlap",
+          "evidence": "两帧右下角的「静音」按钮都压住了底栏操作提示的末尾。",
+          "severity": "minor",
+          "suggestion": "为静音按钮预留独立空间，把操作提示左移，确保整句可见。"
+        }
+      ],
+      "summary": "首帧清楚展示中文标题、绿色菱形种晶示意、玩法与开始按钮，HUD 为 0/6、40 秒、0/3。操作后进入游玩，HUD 更新为 3/6、38 秒、0/3；采集器位于 03 号育苗格，01–03 格的菱形已消失，04–06 格仍显示绿色菱形，画面与拾取反馈一致。未见重大视觉问题。"
+    },
+    "repairs": 0,
+    "durationMs": 3962,
+    "candidateHash": "ab30f830e9a75bc150272adf72142b90cfca579c4900971754f0b76dddcd3beb"
+  },
+  "attachments": [
+    {
+      "id": "2345508e-366d-4e3b-81b6-ea4c05b392df",
+      "kind": "document",
+      "mime": "text/plain",
+      "bytes": 481,
+      "sha256": "bb214b0c42423872a66ba2a2886f98973ee4d47d4b9479278decf2328c8c89b0"
+    },
+    {
+      "id": "37f3d0e5-df68-462d-ae49-fe1f07bb8711",
+      "kind": "image",
+      "mime": "image/png",
+      "bytes": 685,
+      "sha256": "a411bf6e027890e8082bfab16c8f4f44a20fcc4e31949c7fbde7b149597657b4"
+    }
+  ],
+  "runs": [
+    {
+      "role": "architect",
+      "model": "gpt-6.2-sol",
+      "status": "succeeded",
+      "duration_ms": 22002,
+      "usage_json": {
+        "reportedTokens": 2431,
+        "unknownRequests": 0
+      },
+      "requests": [
+        {
+          "status": 200,
+          "tokens": 2431,
+          "sequence": 1,
+          "requestId": "aa6ab81d-4a75-491b-89f9-ebfbc9f27f39",
+          "durationMs": 21992
+        }
+      ]
+    },
+    {
+      "role": "builder",
+      "model": "gpt-6.2-sol",
+      "status": "succeeded",
+      "duration_ms": 87999,
+      "usage_json": {
+        "reportedTokens": 23286,
+        "unknownRequests": 0
+      },
+      "requests": [
+        {
+          "status": 200,
+          "tokens": 2443,
+          "sequence": 2,
+          "requestId": "2386e5ea-bdae-4845-9ff0-ad4a0c7087e8",
+          "durationMs": 2174
+        },
+        {
+          "status": 200,
+          "tokens": 2780,
+          "sequence": 3,
+          "requestId": "6fb4aa12-c829-4e22-9636-32be59308b1c",
+          "durationMs": 2510
+        },
+        {
+          "status": 200,
+          "tokens": 2635,
+          "sequence": 4,
+          "requestId": "6157c182-5eeb-4456-b7fc-a6ddbca2ecb1",
+          "durationMs": 2268
+        },
+        {
+          "status": 200,
+          "tokens": 6467,
+          "sequence": 5,
+          "requestId": "01a44169-dfcf-4a31-8aa7-10d93388b277",
+          "durationMs": 75587
+        },
+        {
+          "status": 200,
+          "tokens": 6298,
+          "sequence": 6,
+          "requestId": "eeb00d80-9fab-40e6-a74c-f8c84b0dc0cb",
+          "durationMs": 1976
+        },
+        {
+          "status": 200,
+          "tokens": 2663,
+          "sequence": 7,
+          "requestId": "ead105cb-17c2-4446-9acd-f6bb6095d825",
+          "durationMs": 3415
+        }
+      ]
+    },
+    {
+      "role": "visual_critic",
+      "model": "gpt-6.2-sol",
+      "status": "succeeded",
+      "duration_ms": 6682,
+      "usage_json": {
+        "reportedTokens": 2982,
+        "unknownRequests": 0
+      },
+      "requests": [
+        {
+          "status": 200,
+          "tokens": 2982,
+          "sequence": 8,
+          "requestId": "7e29eef0-0dd9-46fd-ae83-b27675d72cb5",
+          "durationMs": 6677
+        }
+      ]
+    }
+  ]
+}
