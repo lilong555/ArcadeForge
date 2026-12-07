@@ -1,0 +1,58 @@
+[
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/7c38f8ca-b05d-401c-b515-34e88a596aae/0f6e51f5e73db52dbfc08d32dd957e4747b6aee6bae7cfe7b7a6e41efeebf44e/assets/seed-crystal.png",
+    "bytes": 685
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/7c38f8ca-b05d-401c-b515-34e88a596aae/0f6e51f5e73db52dbfc08d32dd957e4747b6aee6bae7cfe7b7a6e41efeebf44e/cover.png",
+    "bytes": 168578
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/7c38f8ca-b05d-401c-b515-34e88a596aae/0f6e51f5e73db52dbfc08d32dd957e4747b6aee6bae7cfe7b7a6e41efeebf44e/game.js",
+    "bytes": 8862
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/7c38f8ca-b05d-401c-b515-34e88a596aae/0f6e51f5e73db52dbfc08d32dd957e4747b6aee6bae7cfe7b7a6e41efeebf44e/index.html",
+    "bytes": 992
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/7c38f8ca-b05d-401c-b515-34e88a596aae/0f6e51f5e73db52dbfc08d32dd957e4747b6aee6bae7cfe7b7a6e41efeebf44e/manifest.json",
+    "bytes": 1690
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/7c38f8ca-b05d-401c-b515-34e88a596aae/0f6e51f5e73db52dbfc08d32dd957e4747b6aee6bae7cfe7b7a6e41efeebf44e/runtime-sdk.js",
+    "bytes": 7604
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/7c38f8ca-b05d-401c-b515-34e88a596aae/0f6e51f5e73db52dbfc08d32dd957e4747b6aee6bae7cfe7b7a6e41efeebf44e/style.css",
+    "bytes": 994
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/cbc855f6-b7ef-4343-9971-c37e746fa051/89ac14eb53f349681d1dbc3604b67141bac1340814e0f65a726b57914ab2629b/assets/seed-crystal.png",
+    "bytes": 685
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/cbc855f6-b7ef-4343-9971-c37e746fa051/89ac14eb53f349681d1dbc3604b67141bac1340814e0f65a726b57914ab2629b/cover.png",
+    "bytes": 161044
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/cbc855f6-b7ef-4343-9971-c37e746fa051/89ac14eb53f349681d1dbc3604b67141bac1340814e0f65a726b57914ab2629b/game.js",
+    "bytes": 8745
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/cbc855f6-b7ef-4343-9971-c37e746fa051/89ac14eb53f349681d1dbc3604b67141bac1340814e0f65a726b57914ab2629b/index.html",
+    "bytes": 992
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/cbc855f6-b7ef-4343-9971-c37e746fa051/89ac14eb53f349681d1dbc3604b67141bac1340814e0f65a726b57914ab2629b/manifest.json",
+    "bytes": 1690
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/cbc855f6-b7ef-4343-9971-c37e746fa051/89ac14eb53f349681d1dbc3604b67141bac1340814e0f65a726b57914ab2629b/runtime-sdk.js",
+    "bytes": 7604
+  },
+  {
+    "path": "games/e89decc9-3624-42c3-9274-a52876e40566/versions/cbc855f6-b7ef-4343-9971-c37e746fa051/89ac14eb53f349681d1dbc3604b67141bac1340814e0f65a726b57914ab2629b/style.css",
+    "bytes": 994
+  }
+]

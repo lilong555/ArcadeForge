@@ -1,0 +1,36 @@
+{
+  "pendingCancellation": {
+    "jobId": "165b3c37-98ab-4054-b6f8-1465eaa358ee",
+    "versionId": "bdee2254-5ec3-4511-81c2-2da9b742fb3c",
+    "status": "canceled",
+    "stage": null,
+    "modelCalls": 0,
+    "errorCode": "user_canceled"
+  },
+  "runningCancellation": {
+    "jobId": "5684ff13-4ee4-4868-bfd9-fa8705c7e6cb",
+    "versionId": "7872dd2a-9c21-41e0-98e4-e2f9eadf34e0",
+    "status": "canceled",
+    "stage": "planning",
+    "modelCalls": 1,
+    "errorCode": "user_canceled"
+  },
+  "beforeKill": {
+    "jobId": "ef33ad93-3a9c-466b-bbad-3a8f4ed76051",
+    "versionId": "05d95ffa-39f7-49fc-8d0f-6c121cab3517",
+    "status": "running",
+    "stage": "planning",
+    "modelCalls": 1,
+    "errorCode": null
+  },
+  "recovered": {
+    "jobId": "ef33ad93-3a9c-466b-bbad-3a8f4ed76051",
+    "versionId": "05d95ffa-39f7-49fc-8d0f-6c121cab3517",
+    "status": "failed",
+    "stage": "planning",
+    "modelCalls": 1,
+    "errorCode": "worker_restarted"
+  },
+  "staleVersionStatus": "failed",
+  "publishedVersionId": null
+}

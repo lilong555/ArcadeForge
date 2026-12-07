@@ -1,0 +1,14 @@
+首次启动的示例来源
+fixture|2
+imported_live|1
+1
+重启后的示例来源
+fixture|2
+imported_live|1
+1
+{"secretsInVerifier":[],"appHostsResolvable":{"api":false,"postgres":false,"rustfs":false}}
+verify_net internal=true endpoints=2
+重启后的公开卡片 3
+
+API 重建并更换容器 IP 后 Nginx 恢复
+{"apiAddressChanged":true,"webContainerReused":true,"postRecreateStatuses":[200],"games":3,"totalMs":6667}

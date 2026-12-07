@@ -129,7 +129,7 @@ try {
   await pressPause();
   await select.selectOption(fixedJob.versionId);
   await expect(page.locator('.stage-toolbar')).toContainText('可玩');
-  await screenshot('draft-v2.png');
+  await screenshot('draft-v3.png');
   await pressPause(1800);
   await Promise.allSettled(network);
   await writeFile(new URL('network.har', directory), JSON.stringify({ log: { version: '1.2', creator: { name: 'ArcadeForge Playwright', version: '1.64.1' }, entries } }, null, 2));

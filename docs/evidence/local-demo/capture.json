@@ -1,0 +1,42 @@
+{
+  "samples": [
+    {
+      "sample": "首次打开，浏览器会话已访问首页",
+      "elapsed": "85 ms"
+    },
+    {
+      "sample": "同一上下文重启",
+      "elapsed": "85 ms"
+    }
+  ],
+  "game": "e89decc9-3624-42c3-9274-a52876e40566",
+  "liveVersion": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+  "draftVersion": "7c38f8ca-b05d-401c-b515-34e88a596aae",
+  "repairJobId": "4505ac56-cd59-40cc-abfa-472b65babf4b",
+  "sseResumedAfter": 93,
+  "sseEvents": [
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "stalePublishStatus": 409,
+  "crossOwnerStatus": [
+    404,
+    404,
+    404,
+    404
+  ]
+}

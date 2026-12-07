@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "runtimeContract": "arcadeforge.canvas2d.v1",
+  "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+  "versionId": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+  "entrypoint": "index.html",
+  "cover": "cover.png",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "controls": [
+    {
+      "kind": "keyboard",
+      "keys": [
+        "Enter"
+      ],
+      "hint": "开始游戏；结算后重新开始。"
+    },
+    {
+      "kind": "keyboard",
+      "keys": [
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "hint": "按住方向键移动采集器。"
+    },
+    {
+      "kind": "pointer",
+      "hint": "点击「开始」；在场内点击或按住拖动，采集器驶向指针指定的位置。方向键输入会取消当前指针目标。"
+    }
+  ],
+  "assets": [
+    {
+      "id": "37f3d0e5-df68-462d-ae49-fe1f07bb8711",
+      "sourceAssetId": "37f3d0e5-df68-462d-ae49-fe1f07bb8711",
+      "path": "assets/seed-crystal.png"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/seed-crystal.png",
+      "bytes": 685,
+      "mime": "image/png",
+      "sha256": "a411bf6e027890e8082bfab16c8f4f44a20fcc4e31949c7fbde7b149597657b4"
+    },
+    {
+      "path": "cover.png",
+      "bytes": 161044,
+      "mime": "image/png",
+      "sha256": "8f3d59d36a4ce7da85367b55097c977ad57fd950d05a0cf504b5db51bfb57cb3"
+    },
+    {
+      "path": "game.js",
+      "bytes": 8745,
+      "mime": "text/javascript",
+      "sha256": "a925c81b8f951fa3e393a83c54fc68632bf9f0f3da666611d1416a8053026f8d"
+    },
+    {
+      "path": "index.html",
+      "bytes": 992,
+      "mime": "text/html",
+      "sha256": "6e0f0ebc4a7daa3a070b8d2c6125fd482a571f86e27e9539e3928c874b349129"
+    },
+    {
+      "path": "runtime-sdk.js",
+      "bytes": 7604,
+      "mime": "text/javascript",
+      "sha256": "b7eb4eedec9f2d41d9aa5cd177618758d80f7fd8722d02d49ab911e4550a7f3b"
+    },
+    {
+      "path": "style.css",
+      "bytes": 994,
+      "mime": "text/css",
+      "sha256": "27c0ce177e08b02021c8ea480f4eff6842c59a16860a816ebd5bf56ea0a1c06a"
+    }
+  ],
+  "totalBytes": 180064,
+  "bundleSha256": "89ac14eb53f349681d1dbc3604b67141bac1340814e0f65a726b57914ab2629b"
+}

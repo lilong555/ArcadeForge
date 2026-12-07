@@ -1,0 +1,181 @@
+{
+  "kind": "fault_injection",
+  "environment": "arcadeforge-acceptance",
+  "state": {
+    "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+    "gameId": "c68c1be2-990b-4125-8de7-f282069f2e37",
+    "versionId": "53c52a29-1155-421b-998f-703e21f3a6da",
+    "status": "failed",
+    "baseVersionId": null,
+    "stage": "uploading",
+    "cancelRequested": false,
+    "deadlineAt": "2026-12-07T13:30:39.530Z",
+    "createdAt": "2026-12-07T13:20:39.530Z",
+    "finishedAt": "2026-12-07T13:21:25.986Z",
+    "modelCalls": 5,
+    "repairCount": 0,
+    "errorCode": "generation_failed",
+    "errorSummary": "执行器无法完成任务，请查看诊断或重试",
+    "usage": {
+      "reportedTokens": 10712,
+      "unknownRequests": 0
+    }
+  },
+  "terminalEvents": [
+    {
+      "seq": 14,
+      "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+      "kind": "stage_started",
+      "stage": "ingesting",
+      "summary": "正在读取对话与附件",
+      "createdAt": "2026-12-07T13:20:39.808Z"
+    },
+    {
+      "seq": 15,
+      "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+      "kind": "stage_started",
+      "stage": "planning",
+      "summary": "Architect 正在规划玩法与素材",
+      "createdAt": "2026-12-07T13:20:39.820Z"
+    },
+    {
+      "seq": 18,
+      "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+      "kind": "stage_started",
+      "stage": "building",
+      "summary": "Builder 正在实现可玩游戏",
+      "createdAt": "2026-12-07T13:20:52.228Z"
+    },
+    {
+      "seq": 23,
+      "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+      "kind": "stage_started",
+      "stage": "static_check",
+      "summary": "正在解析源码并检查候选清单",
+      "createdAt": "2026-12-07T13:21:16.035Z"
+    },
+    {
+      "seq": 24,
+      "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+      "kind": "stage_started",
+      "stage": "browser_check",
+      "summary": "独立浏览器正在验证可玩性",
+      "createdAt": "2026-12-07T13:21:16.043Z"
+    },
+    {
+      "seq": 25,
+      "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+      "kind": "verification_passed",
+      "stage": "browser_check",
+      "summary": "浏览器检查通过",
+      "payload": {
+        "round": 0,
+        "errors": [],
+        "durationMs": 3866,
+        "candidateHash": "17e22d73f9f46e4bfe483a130d7202773a29c2f3a5a1f0e1cd399947634df685",
+        "afterEvidenceId": "round-0-after.png",
+        "firstEvidenceId": "round-0-first.png"
+      },
+      "createdAt": "2026-12-07T13:21:20.000Z"
+    },
+    {
+      "seq": 26,
+      "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+      "kind": "stage_started",
+      "stage": "visual_review",
+      "summary": "Visual Critic 正在检查两张运行画面",
+      "createdAt": "2026-12-07T13:21:20.003Z"
+    },
+    {
+      "seq": 29,
+      "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+      "kind": "visual_reviewed",
+      "stage": "visual_review",
+      "summary": "首帧清楚显示标题、得分 0、剩余 30 秒、蓝黄方块和「按 Enter 开始」。操作后蓝块移至黄块处，得分变为 1，并显示「拾光成功！· 按 Enter 重开」，符合预期。",
+      "payload": {
+        "round": 0,
+        "passed": true,
+        "defects": [
+          {
+            "category": "other",
+            "severity": "minor"
+          }
+        ]
+      },
+      "createdAt": "2026-12-07T13:21:25.915Z"
+    },
+    {
+      "seq": 30,
+      "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+      "kind": "stage_started",
+      "stage": "uploading",
+      "summary": "正在写入并读回验证不可变对象",
+      "createdAt": "2026-12-07T13:21:25.943Z"
+    },
+    {
+      "seq": 31,
+      "jobId": "34f7cc80-74f3-4ae0-b1b7-73ff551054e4",
+      "kind": "job_failed",
+      "stage": "uploading",
+      "summary": "执行器无法完成任务，请查看诊断或重试",
+      "payload": {
+        "code": "generation_failed"
+      },
+      "createdAt": "2026-12-07T13:21:25.986Z"
+    }
+  ],
+  "artifactCommitted": false,
+  "preview": {
+    "status": 404,
+    "code": "not_found"
+  },
+  "publish": {
+    "status": 409,
+    "code": "version_unavailable"
+  },
+  "directRuntime": {
+    "status": 404,
+    "code": "not_found"
+  },
+  "directPayload": {
+    "status": 404,
+    "code": "not_found"
+  },
+  "publishedVersionId": null,
+  "existingPublicGame": {
+    "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+    "before": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+    "after": "cbc855f6-b7ef-4343-9971-c37e746fa051"
+  },
+  "database": {
+    "job_status": "failed",
+    "stage": "uploading",
+    "version_status": "failed",
+    "artifact_prefix": null,
+    "manifest_sha256": null,
+    "released_at": null,
+    "published_version_id": null,
+    "revision": 0
+  },
+  "objects": [
+    {
+      "key": "games/c68c1be2-990b-4125-8de7-f282069f2e37/versions/53c52a29-1155-421b-998f-703e21f3a6da/712316d1004ac602699920d8440ced517b806a007ebd890c377c829fd69edd87/cover.png",
+      "bytes": 14005
+    }
+  ],
+  "proxy": [
+    {
+      "event": "forwarded_put",
+      "path": "/arcadeforge/games/c68c1be2-990b-4125-8de7-f282069f2e37/versions/53c52a29-1155-421b-998f-703e21f3a6da/712316d1004ac602699920d8440ced517b806a007ebd890c377c829fd69edd87/cover.png",
+      "status": 200
+    },
+    {
+      "event": "connection_reset",
+      "path": "/arcadeforge/games/c68c1be2-990b-4125-8de7-f282069f2e37/versions/53c52a29-1155-421b-998f-703e21f3a6da/712316d1004ac602699920d8440ced517b806a007ebd890c377c829fd69edd87/game.js"
+    },
+    {
+      "event": "connection_reset",
+      "path": "/arcadeforge/games/c68c1be2-990b-4125-8de7-f282069f2e37/versions/53c52a29-1155-421b-998f-703e21f3a6da/712316d1004ac602699920d8440ced517b806a007ebd890c377c829fd69edd87/game.js"
+    }
+  ]
+}

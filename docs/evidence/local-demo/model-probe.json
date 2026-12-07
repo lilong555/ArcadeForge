@@ -1,0 +1,12 @@
+{
+  "model": "gpt-6.2-sol",
+  "results": [
+    {"probe": "text", "status": 200, "durationMs": 1960, "requestId": "417731fb-efd5-4da4-bfa1-203f0efaa350", "passed": true},
+    {"probe": "function_call", "status": 200, "durationMs": 3115, "requestId": "95133cd4-81cb-422f-b869-8e2fe529ba52", "passed": true},
+    {"probe": "function_call_output", "status": 200, "durationMs": 2706, "requestId": "23f7cc67-c562-4d49-9e83-8836ccfde7e1", "passed": true},
+    {"probe": "vision", "status": 200, "durationMs": 2066, "requestId": "a83511dd-bcb3-4c39-89fb-4296f396474c", "passed": true},
+    {"probe": "structured_output", "status": 200, "durationMs": 1853, "requestId": "02332dca-d047-4be1-b81b-29b79cf21dba", "passed": true},
+    {"probe": "error_shape", "status": 400, "durationMs": 532, "requestId": "70f7e781-1e04-4ca6-8eed-792ea8de8fc3", "code": "invalid_request_error", "passed": true}
+  ],
+  "composeEndpointCheck": {"status": 200, "requestId": "4f181b3d-f54f-45ae-8745-49ae5367d181", "ready": true}
+}

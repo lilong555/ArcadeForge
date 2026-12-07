@@ -1,0 +1,8 @@
+--- 验证失败候选/game.js
++++ 复验通过候选/game.js
+@@ -60,5 +60,3 @@
+ function render(){c.save();c.scale(sdk.width/960,sdk.height/600);scene();actors();hud();if(mode!=='play')overlay();c.restore();}
+ return {update,render};
+ }
+-
+-setTimeout(() => { throw new Error("ARCADEFORGE_TEST_FAULT"); }, 1000);

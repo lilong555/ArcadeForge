@@ -1,0 +1,20 @@
+{
+  "jobId": "4505ac56-cd59-40cc-abfa-472b65babf4b",
+  "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+  "versionId": "7c38f8ca-b05d-401c-b515-34e88a596aae",
+  "status": "succeeded",
+  "baseVersionId": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+  "stage": "finalizing",
+  "cancelRequested": false,
+  "deadlineAt": "2026-12-07T13:11:28.129Z",
+  "createdAt": "2026-12-07T13:01:28.129Z",
+  "finishedAt": "2026-12-07T13:03:32.374Z",
+  "modelCalls": 10,
+  "repairCount": 1,
+  "errorCode": null,
+  "errorSummary": null,
+  "usage": {
+    "reportedTokens": 38600,
+    "unknownRequests": 0
+  }
+}

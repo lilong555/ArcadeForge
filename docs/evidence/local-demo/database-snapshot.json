@@ -1,0 +1,355 @@
+{
+    "game": {
+        "id": "e89decc9-3624-42c3-9274-a52876e40566",
+        "title": "月壤温室",
+        "revision": 1,
+        "publishedVersionId": "cbc855f6-b7ef-4343-9971-c37e746fa051"
+    },
+    "jobs": [
+        {
+            "id": "9eddcc9e-c6c6-426e-9626-382307ba11e9",
+            "error": "token_limit",
+            "usage": {
+                "reportedTokens": 102959,
+                "unknownRequests": 1
+            },
+            "status": "failed",
+            "versionId": "0eb40e73-6df4-411a-a44d-2911fee0bc63",
+            "modelCalls": 13,
+            "repairCount": 0
+        },
+        {
+            "id": "ed3298d6-d9f6-4384-9d6f-6e72a11216f9",
+            "error": null,
+            "usage": {
+                "reportedTokens": 28699,
+                "unknownRequests": 0
+            },
+            "status": "succeeded",
+            "versionId": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+            "modelCalls": 8,
+            "repairCount": 0
+        },
+        {
+            "id": "c6fb9fed-4f10-4bbd-9250-e570ad7121c8",
+            "error": "role_budget",
+            "usage": {
+                "reportedTokens": 85031,
+                "unknownRequests": 0
+            },
+            "status": "failed",
+            "versionId": "9783278d-f18c-486b-a7ee-227ed50113f6",
+            "modelCalls": 20,
+            "repairCount": 0
+        },
+        {
+            "id": "4505ac56-cd59-40cc-abfa-472b65babf4b",
+            "error": null,
+            "usage": {
+                "reportedTokens": 38600,
+                "unknownRequests": 0
+            },
+            "status": "succeeded",
+            "versionId": "7c38f8ca-b05d-401c-b515-34e88a596aae",
+            "modelCalls": 10,
+            "repairCount": 1
+        }
+    ],
+    "runs": [
+        {
+            "role": "architect",
+            "jobId": "ed3298d6-d9f6-4384-9d6f-6e72a11216f9",
+            "model": "gpt-6.2-sol",
+            "status": "succeeded",
+            "requests": [
+                {
+                    "status": 200,
+                    "tokens": 2431,
+                    "sequence": 1,
+                    "requestId": "aa6ab81d-4a75-491b-89f9-ebfbc9f27f39",
+                    "durationMs": 21992
+                }
+            ],
+            "durationMs": 22002
+        },
+        {
+            "role": "builder",
+            "jobId": "ed3298d6-d9f6-4384-9d6f-6e72a11216f9",
+            "model": "gpt-6.2-sol",
+            "status": "succeeded",
+            "requests": [
+                {
+                    "status": 200,
+                    "tokens": 2443,
+                    "sequence": 2,
+                    "requestId": "2386e5ea-bdae-4845-9ff0-ad4a0c7087e8",
+                    "durationMs": 2174
+                },
+                {
+                    "status": 200,
+                    "tokens": 2780,
+                    "sequence": 3,
+                    "requestId": "6fb4aa12-c829-4e22-9636-32be59308b1c",
+                    "durationMs": 2510
+                },
+                {
+                    "status": 200,
+                    "tokens": 2635,
+                    "sequence": 4,
+                    "requestId": "6157c182-5eeb-4456-b7fc-a6ddbca2ecb1",
+                    "durationMs": 2268
+                },
+                {
+                    "status": 200,
+                    "tokens": 6467,
+                    "sequence": 5,
+                    "requestId": "01a44169-dfcf-4a31-8aa7-10d93388b277",
+                    "durationMs": 75587
+                },
+                {
+                    "status": 200,
+                    "tokens": 6298,
+                    "sequence": 6,
+                    "requestId": "eeb00d80-9fab-40e6-a74c-f8c84b0dc0cb",
+                    "durationMs": 1976
+                },
+                {
+                    "status": 200,
+                    "tokens": 2663,
+                    "sequence": 7,
+                    "requestId": "ead105cb-17c2-4446-9acd-f6bb6095d825",
+                    "durationMs": 3415
+                }
+            ],
+            "durationMs": 87999
+        },
+        {
+            "role": "visual_critic",
+            "jobId": "ed3298d6-d9f6-4384-9d6f-6e72a11216f9",
+            "model": "gpt-6.2-sol",
+            "status": "succeeded",
+            "requests": [
+                {
+                    "status": 200,
+                    "tokens": 2982,
+                    "sequence": 8,
+                    "requestId": "7e29eef0-0dd9-46fd-ae83-b27675d72cb5",
+                    "durationMs": 6677
+                }
+            ],
+            "durationMs": 6682
+        },
+        {
+            "role": "architect",
+            "jobId": "4505ac56-cd59-40cc-abfa-472b65babf4b",
+            "model": "gpt-6.2-sol",
+            "status": "succeeded",
+            "requests": [
+                {
+                    "status": 200,
+                    "tokens": 2447,
+                    "sequence": 1,
+                    "requestId": "9e4def4e-5792-4ad9-86ba-0b268e9939ff",
+                    "durationMs": 2612
+                },
+                {
+                    "status": 200,
+                    "tokens": 3591,
+                    "sequence": 2,
+                    "requestId": "a3dc735d-5e37-49ca-9f38-8940c68ccde4",
+                    "durationMs": 21056
+                }
+            ],
+            "durationMs": 23678
+        },
+        {
+            "role": "builder",
+            "jobId": "4505ac56-cd59-40cc-abfa-472b65babf4b",
+            "model": "gpt-6.2-sol",
+            "status": "succeeded",
+            "requests": [
+                {
+                    "status": 200,
+                    "tokens": 2469,
+                    "sequence": 3,
+                    "requestId": "2f304728-7543-42cf-8284-15f627564d20",
+                    "durationMs": 1740
+                },
+                {
+                    "status": 200,
+                    "tokens": 6524,
+                    "sequence": 4,
+                    "requestId": "8656d6dc-6df3-4a30-a8af-fd2207b0a074",
+                    "durationMs": 7027
+                },
+                {
+                    "status": 200,
+                    "tokens": 2893,
+                    "sequence": 5,
+                    "requestId": "2c082db4-7570-41a2-8585-8b187a1c1154",
+                    "durationMs": 21860
+                },
+                {
+                    "status": 200,
+                    "tokens": 2658,
+                    "sequence": 6,
+                    "requestId": "1e73333b-9ddb-4dcc-8802-fa7034c7fa0e",
+                    "durationMs": 2950
+                }
+            ],
+            "durationMs": 33612
+        },
+        {
+            "role": "repairer",
+            "jobId": "4505ac56-cd59-40cc-abfa-472b65babf4b",
+            "model": "gpt-6.2-sol",
+            "status": "succeeded",
+            "requests": [
+                {
+                    "status": 200,
+                    "tokens": 3654,
+                    "sequence": 7,
+                    "requestId": "a0b30152-ab2b-4e0b-9efd-e8e6173d79a2",
+                    "durationMs": 2259
+                },
+                {
+                    "status": 200,
+                    "tokens": 7527,
+                    "sequence": 8,
+                    "requestId": "909a6e75-3aa1-4ff1-8d27-7a447be6da71",
+                    "durationMs": 48348
+                },
+                {
+                    "status": 200,
+                    "tokens": 3896,
+                    "sequence": 9,
+                    "requestId": "ed3a7c14-0c51-41ca-b4d8-44f14bbbe5a3",
+                    "durationMs": 3593
+                }
+            ],
+            "durationMs": 54214
+        },
+        {
+            "role": "visual_critic",
+            "jobId": "4505ac56-cd59-40cc-abfa-472b65babf4b",
+            "model": "gpt-6.2-sol",
+            "status": "succeeded",
+            "requests": [
+                {
+                    "status": 200,
+                    "tokens": 2941,
+                    "sequence": 10,
+                    "requestId": "197d1e7e-3308-46fd-be09-69735c33fb8e",
+                    "durationMs": 5171
+                }
+            ],
+            "durationMs": 5176
+        }
+    ],
+    "versions": [
+        {
+            "id": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+            "status": "ready",
+            "versionNo": 1,
+            "provenance": {
+                "model": "gpt-6.2-sol",
+                "sourceJobId": "ed3298d6-d9f6-4384-9d6f-6e72a11216f9",
+                "baseVersionId": null,
+                "candidateHash": "ab30f830e9a75bc150272adf72142b90cfca579c4900971754f0b76dddcd3beb"
+            },
+            "releasedAt": "2026-12-07T12:57:35.28508+00:00",
+            "verification": {
+                "checks": [
+                    {
+                        "name": "ready",
+                        "passed": true,
+                        "summary": "收到匹配版本的 READY"
+                    },
+                    {
+                        "name": "interaction",
+                        "passed": true,
+                        "summary": "运行固定操作和 GameSpec 测试动作"
+                    }
+                ],
+                "visual": {
+                    "passed": true,
+                    "defects": [
+                        {
+                            "category": "overlap",
+                            "evidence": "两帧右下角的「静音」按钮都压住了底栏操作提示的末尾。",
+                            "severity": "minor",
+                            "suggestion": "为静音按钮预留独立空间，把操作提示左移，确保整句可见。"
+                        }
+                    ],
+                    "summary": "首帧清楚展示中文标题、绿色菱形种晶示意、玩法与开始按钮，HUD 为 0/6、40 秒、0/3。操作后进入游玩，HUD 更新为 3/6、38 秒、0/3；采集器位于 03 号育苗格，01–03 格的菱形已消失，04–06 格仍显示绿色菱形，画面与拾取反馈一致。未见重大视觉问题。"
+                },
+                "repairs": 0,
+                "durationMs": 3962,
+                "candidateHash": "ab30f830e9a75bc150272adf72142b90cfca579c4900971754f0b76dddcd3beb"
+            },
+            "baseVersionId": null,
+            "manifestSha256": "54f22f47ed249d9b90b6f5d91a79a09eacc5db5f65f2adb44ea24914056608c6"
+        },
+        {
+            "id": "9783278d-f18c-486b-a7ee-227ed50113f6",
+            "status": "failed",
+            "versionNo": 2,
+            "provenance": {
+            },
+            "releasedAt": null,
+            "verification": null,
+            "baseVersionId": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+            "manifestSha256": null
+        },
+        {
+            "id": "7c38f8ca-b05d-401c-b515-34e88a596aae",
+            "status": "ready",
+            "versionNo": 3,
+            "provenance": {
+                "model": "gpt-6.2-sol",
+                "sourceJobId": "4505ac56-cd59-40cc-abfa-472b65babf4b",
+                "baseVersionId": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+                "candidateHash": "dd8623bc70d1e12b41143f77a342b904550ca66a396b49a744db9c065d5c3f62",
+                "faultInjection": "startup_error"
+            },
+            "releasedAt": null,
+            "verification": {
+                "checks": [
+                    {
+                        "name": "ready",
+                        "passed": true,
+                        "summary": "收到匹配版本的 READY"
+                    },
+                    {
+                        "name": "interaction",
+                        "passed": true,
+                        "summary": "运行固定操作和 GameSpec 测试动作"
+                    }
+                ],
+                "visual": {
+                    "passed": true,
+                    "defects": [
+                        {
+                            "category": "overlap",
+                            "evidence": "两帧右下角的「静音」按钮盖住了底部操作提示的末尾。",
+                            "severity": "minor",
+                            "suggestion": "给静音按钮预留独立空间，将操作提示右边界移到按钮左侧。"
+                        }
+                    ],
+                    "summary": "首帧开场规则和 HUD 均显示 50 秒、8 颗种晶，开场贴图可见。操作后开场面板消失，采集器移至左上育苗格，HUD 更新为 3/8、48 秒，场上仍有五颗种晶，三颗陨石均可见。未发现重大视觉缺陷。"
+                },
+                "repairs": 1,
+                "durationMs": 3411,
+                "candidateHash": "dd8623bc70d1e12b41143f77a342b904550ca66a396b49a744db9c065d5c3f62"
+            },
+            "baseVersionId": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+            "manifestSha256": "e8d1b951a01547edd1221e07ad0ed5082be188a1cd3fb783c6beb030f9256356"
+        }
+    ],
+    "playEvents": {
+        "exit": 2,
+        "ready": 2,
+        "score": 2,
+        "load_started": 2
+    }
+}
