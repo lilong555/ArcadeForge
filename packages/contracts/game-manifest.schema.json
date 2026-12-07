@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arcadeforge.local/contracts/game-manifest.schema.json",
+  "title": "ArcadeForge Canvas 2D GameManifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "runtimeContract", "gameId", "versionId", "entrypoint", "cover", "viewport", "controls", "assets", "files", "totalBytes", "bundleSha256"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "runtimeContract": {"const": "arcadeforge.canvas2d.v1"},
+    "gameId": {"$ref": "#/$defs/uuid"},
+    "versionId": {"$ref": "#/$defs/uuid"},
+    "entrypoint": {"const": "index.html"},
+    "cover": {"const": "cover.png"},
+    "viewport": {
+      "type": "object", "additionalProperties": false, "required": ["width", "height"],
+      "properties": {"width": {"type": "integer", "minimum": 320, "maximum": 1920}, "height": {"type": "integer", "minimum": 240, "maximum": 1080}}
+    },
+    "controls": {
+      "type": "array", "minItems": 1, "maxItems": 6,
+      "items": {"type": "object", "additionalProperties": false, "required": ["kind", "hint"], "properties": {"kind": {"enum": ["keyboard", "pointer"]}, "keys": {"type": "array", "maxItems": 12, "items": {"type": "string", "maxLength": 32}}, "hint": {"type": "string", "minLength": 1, "maxLength": 300}}}
+    },
+    "assets": {
+      "type": "array", "maxItems": 5,
+      "items": {"type": "object", "additionalProperties": false, "required": ["id", "sourceAssetId", "path"], "properties": {"id": {"$ref": "#/$defs/uuid"}, "sourceAssetId": {"$ref": "#/$defs/uuid"}, "path": {"$ref": "#/$defs/assetPath"}}}
+    },
+    "files": {
+      "type": "array", "minItems": 5, "maxItems": 32,
+      "items": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "mime", "sha256"], "properties": {
+        "path": {"type": "string", "pattern": "^(index\\.html|runtime-sdk\\.js|style\\.css|game\\.js|hud\\.css|cover\\.png|src/[A-Za-z0-9_-]+\\.js|assets/[A-Za-z0-9_-]+\\.png)$(?![\\s\\S])"},
+        "bytes": {"type": "integer", "minimum": 1, "maximum": 10485760},
+        "mime": {"enum": ["text/html", "text/javascript", "text/css", "image/png"]},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }}
+    },
+    "totalBytes": {"type": "integer", "minimum": 1, "maximum": 10485760},
+    "bundleSha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "uuid": {"type": "string", "format": "uuid"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "assetPath": {"type": "string", "pattern": "^assets/[A-Za-z0-9_-]+\\.png$(?![\\s\\S])"}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "arcadeforge",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": { "node": ">=22.15.0" },
+  "scripts": {
+    "lint": "eslint .",
+    "build:packages": "pnpm -r --filter './packages/**' run build",
+    "typecheck": "pnpm run build:packages && pnpm -r --filter './apps/**' run typecheck",
+    "test": "pnpm run build:packages && node --experimental-strip-types --test tests/unit/*.test.ts",
+    "build": "pnpm -r run build",
+    "test:e2e": "playwright test",
+    "probe:model": "node --env-file-if-exists=.env scripts/probe-responses.mjs",
+    "probe:storage": "pnpm run build:packages && node --env-file-if-exists=.env scripts/probe-storage.mjs"
+  },
+  "devDependencies": {
+    "@arcadeforge/contracts": "workspace:*",
+    "@arcadeforge/db": "workspace:*",
+    "@arcadeforge/runtime": "workspace:*",
+    "@arcadeforge/storage": "workspace:*",
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "1.64.1",
+    "@types/node": "^22.16.0",
+    "eslint": "^9.39.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.4"
+  }
+}

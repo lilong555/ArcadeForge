@@ -1,0 +1,32 @@
+[
+  {
+    "key": "neon-courier",
+    "gameId": "775e04de-4fd2-43ec-8394-759961af535f",
+    "versionId": "da67214e-8761-4d2f-a538-a491fd228f96",
+    "file": "../reference-game.js",
+    "cover": "neon-courier.png",
+    "tags": ["动作", "飞船"],
+    "spec": {
+      "title": "霓虹快递", "summary": "驾驶信使飞船穿过星际航道，躲开红色障碍，收集 12 枚能量晶体。", "genre": "动作",
+      "viewport": {"width": 960, "height": 600}, "gameplayLoop": "移动飞船并收集晶体。", "objective": "收集 12 枚能量晶体。",
+      "winCondition": "收集 12 枚晶体。", "loseCondition": "45 秒耗尽或船体损伤 3 次。", "artDirection": "赛博朋克霓虹飞船。", "palette": ["#63fff0", "#ed416b", "#130c35"],
+      "controls": [{"kind": "keyboard", "keys": ["Enter", "ArrowLeft", "ArrowRight"], "hint": "Enter 开始，方向键或 WASD 移动"}, {"kind": "pointer", "hint": "点击或拖动控制飞船"}],
+      "assetBindings": [], "testActions": [{"kind": "key_hold", "key": "ArrowRight", "durationMs": 350}]
+    }
+  },
+  {
+    "key": "orbit-garden",
+    "gameId": "0bdff515-95ee-43b0-8e20-546ec747529a",
+    "versionId": "52e878c4-cc37-4dee-9d1d-ececef215a85",
+    "file": "orbit-garden.js",
+    "cover": "orbit-garden.png",
+    "tags": ["解谜", "棋盘"],
+    "spec": {
+      "title": "星轨花园", "summary": "翻转会改变相邻花朵的灯光。最多 16 步，让整座花园重归夜色。", "genre": "解谜",
+      "viewport": {"width": 960, "height": 600}, "gameplayLoop": "翻转一朵花及四邻。", "objective": "熄灭所有花。",
+      "winCondition": "全部花朵熄灭。", "loseCondition": "16 次翻转后仍有点亮的花。", "artDirection": "星光照亮绿色夜花园。", "palette": ["#d4ef8c", "#263723", "#051011"],
+      "controls": [{"kind": "keyboard", "keys": ["Enter", "ArrowRight", "Space"], "hint": "Enter 开始，方向键选择，空格翻转"}, {"kind": "pointer", "hint": "点击花朵翻转灯光"}],
+      "assetBindings": [], "testActions": [{"kind": "key_press", "key": "ArrowRight"}, {"kind": "key_press", "key": "Space"}]
+    }
+  }
+]

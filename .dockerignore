@@ -1,0 +1,12 @@
+.git
+.local
+.env
+.env.*
+node_modules
+**/node_modules
+**/dist
+docs/evidence
+playwright-report
+test-results
+*.zip
+*.log

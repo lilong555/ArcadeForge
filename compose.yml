@@ -1,0 +1,149 @@
+x-db-env: &db-env
+  DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+x-s3-env: &s3-env
+  S3_ENDPOINT: ${S3_ENDPOINT}
+  S3_REGION: ${S3_REGION}
+  S3_BUCKET: ${S3_BUCKET}
+  S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE}
+  S3_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY}
+  S3_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY}
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [app_net]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  rustfs:
+    image: ${RUSTFS_IMAGE:-rustfs/rustfs@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c}
+    command: ['/data']
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY}
+      RUSTFS_ADDRESS: ':9000'
+      RUSTFS_CONSOLE_ENABLE: 'false'
+    volumes: [s3data:/data]
+    networks: [app_net]
+  api:
+    image: arcadeforge-api:local
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:22-bookworm-slim}
+    environment:
+      <<: [*db-env, *s3-env]
+      APP_ORIGIN: ${APP_ORIGIN}
+      RUNTIME_ORIGIN: ${RUNTIME_ORIGIN}
+      NODE_ENV: ${NODE_ENV}
+      LOG_LEVEL: ${LOG_LEVEL}
+      API_PORT: '8080'
+      RUNTIME_PORT: '4100'
+      SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS}
+      COOKIE_SECURE: ${COOKIE_SECURE}
+      PREVIEW_SIGNING_KEY: ${PREVIEW_SIGNING_KEY}
+      PREVIEW_TTL_SECONDS: ${PREVIEW_TTL_SECONDS}
+      SEED_ENABLED: ${SEED_ENABLED}
+      CREATE_MODEL_CONFIGURED: ${LLM_BASE_URL:+${LLM_API_KEY:+true}}
+      GOOGLE_OAUTH_ENABLED: ${GOOGLE_OAUTH_ENABLED}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI}
+      GITHUB_OAUTH_ENABLED: ${GITHUB_OAUTH_ENABLED}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET}
+      GITHUB_REDIRECT_URI: ${GITHUB_REDIRECT_URI}
+      CREATE_ALLOWED_EMAILS: ${CREATE_ALLOWED_EMAILS}
+    depends_on:
+      postgres: {condition: service_healthy}
+      rustfs: {condition: service_started}
+    networks: [app_net]
+    ports: ['127.0.0.1:${RUNTIME_BIND_PORT:-4100}:4100']
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8080/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  web:
+    image: arcadeforge-web:local
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NGINX_IMAGE: ${NGINX_IMAGE:-nginx:alpine}
+        NODE_IMAGE: ${NODE_IMAGE:-node:22-bookworm-slim}
+    depends_on:
+      api: {condition: service_healthy}
+    networks: [app_net]
+    ports: ['127.0.0.1:${WEB_BIND_PORT:-3000}:3000']
+  worker:
+    image: arcadeforge-worker:local
+    restart: on-failure
+    stop_grace_period: 30s
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:22-bookworm-slim}
+    environment:
+      <<: [*db-env, *s3-env]
+      LLM_BASE_URL: ${LLM_BASE_URL}
+      LLM_API_KEY: ${LLM_API_KEY}
+      LLM_MODEL: ${LLM_MODEL}
+      LLM_WIRE_API: ${LLM_WIRE_API}
+      VERIFIER_URL: ${VERIFIER_URL}
+      APP_ORIGIN: ${APP_ORIGIN}
+      ARCADEFORGE_FAULT_INJECTION_EMAIL: ${ARCADEFORGE_FAULT_INJECTION_EMAIL:-}
+      NODE_USE_ENV_PROXY: ${ARCADEFORGE_NODE_USE_PROXY:-0}
+      HTTP_PROXY: ${ARCADEFORGE_MODEL_HTTP_PROXY:-}
+      HTTPS_PROXY: ${ARCADEFORGE_MODEL_HTTPS_PROXY:-}
+      NO_PROXY: localhost,127.0.0.1,verifier,rustfs,postgres
+      LOG_LEVEL: ${LOG_LEVEL}
+    depends_on:
+      api: {condition: service_healthy}
+      verifier: {condition: service_healthy}
+    networks: [app_net, verify_net]
+  verifier:
+    image: arcadeforge-verifier:local
+    build:
+      context: .
+      dockerfile: apps/verifier/Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:22-bookworm-slim}
+    user: node
+    init: true
+    read_only: true
+    tmpfs: ['/tmp:rw,nosuid,nodev,size=512m']
+    environment:
+      VERIFIER_CHROMIUM_SANDBOX: ${VERIFIER_CHROMIUM_SANDBOX}
+      HOME: /tmp
+      PORT: '4200'
+      LOG_LEVEL: ${LOG_LEVEL}
+    networks: [verify_net]
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp:./docker/chromium-seccomp.json
+    mem_limit: 1536m
+    cpus: 1.0
+    pids_limit: 256
+    shm_size: 256m
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4200/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+networks:
+  app_net: {}
+  verify_net:
+    internal: true
+volumes:
+  pgdata: {}
+  s3data: {}

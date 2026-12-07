@@ -1,0 +1,13 @@
+---
+name: sync-docs
+description: Synchronize ArcadeForge's six architecture, product, agent, runtime, API, execution and submission documents with the actual repository. Use after changes to API routes, database schema or migrations, runtime or contracts, worker/Verifier behavior, Compose/env, product flow, tests, or before a milestone submission. Inspect source and executed evidence; update only affected sections and report drift or unimplemented targets.
+---
+
+# Sync ArcadeForge documentation
+
+1. Run `git status --short` and `git diff --stat` (include staged changes); inspect changed files and current repository layout. Read `AGENTS.md`, README, and only the relevant docs/01–06 sections.
+2. Extract implemented facts from `packages/db` (schema/migrations), API route registration, `packages/contracts`, SDK, Worker and Verifier code, `compose.yml`/`docker-compose.yml`, `.env.example`, and actual tests. Use `rg` or equivalent to locate symbols; inspect source, not just names. Never read/print secret values from `.env`.
+3. Map changes: product/topology/ADR → 01; Agent workflow, tools and budget → 02; runtime/SDK/security → 03; tables/routes/SSE/telemetry/OAuth → 04; Compose/gates/test commands/demo → 05; AI collaboration/actual submission → 06; README for startup/index. Keep six design files; no duplicated monolithic document. Keep runtime TS/schema consistent with actual code; if changing the contract would alter approved scope, report it for review rather than silently rewriting requirements.
+4. Preserve P0/P1 boundaries and meaningful decisions. Replace stale claims with source-supported behavior; distinguish implemented, planned, fixture, mock, fault-injection and real-model results. Where code does not meet target, add concise gap to relevant delivery/known-boundary section. Never invent performance, test counts, commits, links, screenshots or provider capabilities. Cite code paths/commands for factual implementation details.
+5. Run relevant checks (`pnpm typecheck`, `pnpm test`, `pnpm build`; Compose config for config changes; targeted E2E only if dependencies available). Record actual command/output, or why not run. Verify internal Markdown links and schema references. Check `git diff --check` and review docs diff for unintended product changes or secret leakage.
+6. Return a compact report: changed files, drift fixed, remaining gaps, commands/results, and review decisions. Add a real entry to the collaboration log; commit only if explicitly authorized. Do not rewrite source just to make documentation true. Keep the `.codex/skills/sync-docs/SKILL.md` compatibility copy byte-identical if this skill itself changes.

@@ -1,0 +1,3 @@
+# 可运行的六服务配置请使用 compose.yml。
+include:
+  - compose.yml
