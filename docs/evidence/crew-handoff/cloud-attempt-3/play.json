@@ -1,0 +1,101 @@
+{
+  "kind": "real_model",
+  "clock": "native browser wall time",
+  "jobId": "94c7e3ab-d1a6-45e0-ad71-aaf95f38f08b",
+  "versionId": "cf151494-0708-420d-81c9-212009552a87",
+  "rounds": [
+    {
+      "round": 1,
+      "input": "Space",
+      "score": 10,
+      "outcome": "win",
+      "jumps": [
+        {
+          "star": 3,
+          "targetMs": 3973,
+          "inputMs": 3980
+        },
+        {
+          "star": 4,
+          "targetMs": 5623,
+          "inputMs": 5627
+        },
+        {
+          "star": 6,
+          "targetMs": 8923,
+          "inputMs": 8927
+        },
+        {
+          "star": 7,
+          "targetMs": 10573,
+          "inputMs": 10577
+        },
+        {
+          "star": 8,
+          "targetMs": 12223,
+          "inputMs": 12227
+        },
+        {
+          "star": 9,
+          "targetMs": 13873,
+          "inputMs": 13876
+        },
+        {
+          "star": 10,
+          "targetMs": 15523,
+          "inputMs": 15526
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "input": "pointer click",
+      "score": 10,
+      "outcome": "win",
+      "jumps": [
+        {
+          "star": 3,
+          "targetMs": 3973,
+          "inputMs": 3979
+        },
+        {
+          "star": 4,
+          "targetMs": 5623,
+          "inputMs": 5624
+        },
+        {
+          "star": 6,
+          "targetMs": 8923,
+          "inputMs": 8925
+        },
+        {
+          "star": 7,
+          "targetMs": 10573,
+          "inputMs": 10576
+        },
+        {
+          "star": 8,
+          "targetMs": 12223,
+          "inputMs": 12226
+        },
+        {
+          "star": 9,
+          "targetMs": 13873,
+          "inputMs": 13876
+        },
+        {
+          "star": 10,
+          "targetMs": 15523,
+          "inputMs": 15526
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "input": "click restart, then no jumps",
+      "score": 2,
+      "outcome": "lose"
+    }
+  ],
+  "errors": []
+}

@@ -75,3 +75,49 @@ test('拒绝开始前结算，异常检查后可继续验证下一候选', async
   const recovered = await verify(code);
   assert.equal(recovered.passed, true, JSON.stringify(recovered.errors));
 });
+
+test('渲染负载下按固定帧时序输入，首局与重开均命中相同跳跃窗口', async () => {
+  const timed = `export function createGame(sdk) {
+    let started = false, elapsed = 0, ended = false;
+    return {
+      update(dt,input) {
+        if (!started) { if(input.keysPressed.has('Enter')) started=true; return; }
+        if (ended) return;
+        elapsed += dt;
+        if (input.keysPressed.has(' ')) {
+          ended=true;
+          sdk.gameOver({outcome:elapsed>=.62 && elapsed<=.85?'win':'lose',score:1});
+        }
+      },
+      render() {
+        let shade=0;
+        for(let i=0;i<2000000;i++) shade+=Math.sin(i);
+        sdk.ctx.fillStyle=started && shade>0?'#36a88b':'#223355';sdk.ctx.fillRect(0,0,sdk.width,sdk.height);
+      }
+    };
+  }`;
+  const result = await verify(timed, [{kind:'wait',durationMs:700},key,ending]);
+  assert.equal(result.passed,true,JSON.stringify(result.errors));
+  assert.equal(result.checks.find(check=>check.name==='restart').passed,true);
+});
+
+test('按住、等待与鼠标输入共享游戏时钟，重开后保持相同时序', async () => {
+  const timed = `export function createGame(sdk) {
+    let started=false, elapsed=0, held=0;
+    return {
+      update(dt,input) {
+        if(!started) { if(input.keysPressed.has('Enter')) started=true; return; }
+        elapsed+=dt;
+        if(input.keysDown.has('ArrowRight')) held+=dt;
+        if(input.pointer.clicked) sdk.gameOver({
+          outcome:held>=.68 && held<=.72 && elapsed>=1.2 && elapsed<=1.26?'win':'lose',score:1
+        });
+      },
+      render() {sdk.ctx.fillStyle='#223355';sdk.ctx.fillRect(0,0,sdk.width,sdk.height);}
+    };
+  }`;
+  const result=await verify(timed,[{kind:'key_hold',key:'ArrowRight',durationMs:700},
+    {kind:'wait',durationMs:500},{kind:'pointer_click',x:200,y:200},ending]);
+  assert.equal(result.passed,true,JSON.stringify(result.errors));
+  assert.equal(result.checks.find(check=>check.name==='restart').passed,true);
+});

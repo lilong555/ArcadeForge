@@ -99,6 +99,8 @@ data: {"seq":42,"jobId":"...","kind":"verification_failed","stage":"browser_chec
 - seq 用数据库自增 ID，而非每任务行锁计数器。**保证同一 Job 事件只由一个活跃写者顺序提交**：创建事务先写 accepted；pending 取消在领取前由 API 终止；领取后只有 Worker 写事件，运行中 API 仅置 cancel_requested；Worker 启动处理旧任务时旧进程已经退出。跨 Job seq 的间隔无关。所有终态更新与最后事件同事务，避免同 Job 乱序提交导致 afterSeq 漏读。
 - 网络中断保留对话/最后草稿，提示重连；不将传输失败标成 Job failed。诊断报告与截图通过 owner 授权的 `/api/jobs/:id/evidence/:evidenceId` 读取，SSE 只传 ID/摘要。
 
+协作画面分别记录角色首次出现时间、每次交接时间和镜头目标变化；连线测量在接收数据时完成，各帧按时间计算插值。角色入场为 550 ms，交接光点为 950 ms，镜头为 650 ms。后续状态事件保留已有过渡的进度，同批多个交接各自显示光点；直播时钟保留 1 秒缓冲，暂停、回看与成员详情共用同一游标。减少动态效果时直接展示对应时刻的状态。
+
 ## 5. Play 加载优化与诊断抽屉
 
 从 Home 进入 Play 时由 API 返回固定版本的 manifest 与 runtime URL。根据 manifest 立即并行预取入口及声明图片（同版本、无凭据、CORS），浏览器缓存复用；SDK 加载图片并报告真实 READY。主站显示「元信息 / 游戏文件 / 初始化 / 可玩」四阶段，不用虚构百分比。公开静态 payload 使用版本化 immutable 缓存，入口和 manifest 重校验；预览不缓存。资源失败显示重试与返回，重启换 loadId。结算后的 Enter 与画布点击通过受校验的 RESTART 消息触发同一重开流程，清空宿主分数与结算并开始新一局。

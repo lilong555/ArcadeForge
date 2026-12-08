@@ -93,7 +93,9 @@ Caddy 从 `docker/Caddyfile` 加载两条域名路由，自动申请并续签 TL
 
 `pnpm lint && pnpm typecheck && pnpm test && pnpm build`；`pnpm test:e2e`；clean-volume Compose E2E。测试实现后补实际命令输出。建议五次里程碑 commit：骨架/远端 Play、Create/Agent/SSE、迭代/版本/发布、失败/遥测/扩展部署、文档/演示；至少三次真实有意义提交，不补造历史。完成度说明和证据模板见 06。
 
-当前前端交互验收包括 15 项单测和 17 项 Playwright 测试，lint、typecheck、build 与 Web Compose 构建均通过。浏览器覆盖分页防重复与原页重试、密码显示和错误焦点、附件真实上传与草稿恢复、输入法组字与快捷发送、320 px 布局，以及既有分支编辑、协作直播、全屏和结算重开。320、390、768、1024、1440 px 的创作页面实测无横向溢出；触控浏览器检查登录布局。分页故障、OAuth 入口和提交失败使用明确标注的 Mock；附件读写使用真实 API、数据库和 RustFS。[检查输出](evidence/interaction-design/checks.json) · [浏览器输出](evidence/interaction-design/e2e.txt) · [截图与视口](evidence/interaction-design/screenshots.json)
+界面设计验收记录包括 15 项单测和 17 项 Playwright 测试，lint、typecheck、build 与 Web Compose 构建均通过。浏览器覆盖分页防重复与原页重试、密码显示和错误焦点、附件真实上传与草稿恢复、输入法组字与快捷发送、320 px 布局，以及既有分支编辑、协作直播、全屏和结算重开。320、390、768、1024、1440 px 的创作页面实测无横向溢出；触控浏览器检查登录布局。分页故障、OAuth 入口和提交失败使用明确标注的 Mock；附件读写使用真实 API、数据库和 RustFS。[检查输出](evidence/interaction-design/checks.json) · [浏览器输出](evidence/interaction-design/e2e.txt) · [截图与视口](evidence/interaction-design/screenshots.json)
+
+协作交接与生成修复验收包含 16 项单测、18 项界面浏览器回归和 6 项独立 Verifier 浏览器测试。毫秒级委托事件测试在过渡中采样透明度、光点位置与镜头矩阵，核对暂停、重复定位、成员详情及减少动态效果；真实生成同时记录 SSE 驱动的过渡帧。使用相同「跳跃收集 10 颗星星」要求生成的本地草稿，通过空格和鼠标两局完整胜利及重开。阿里云同文案任务经 12 次真实模型调用交付 v4 草稿，首局与重开得分检查通过；公网原生时钟下，空格与鼠标各完成一局 10 星胜利，Enter 重开、点击重开与漏星失败均通过。原始失败、云端尝试、实际模型结果与验证类型见 [验收记录](evidence/crew-handoff/validation.json)。
 
 ## 4. 4 分 50 秒演示脚本
 
@@ -117,6 +119,6 @@ Caddy 从 `docker/Caddyfile` 加载两条域名路由，自动申请并续签 TL
 
 `docker compose exec -T api pnpm test:integration` 在临时 PostgreSQL schema 中验证迁移、消息分支、权限、幂等、重试和分页；结束清理该 schema。该套测试使用明确标注的合成记录，覆盖真实数据库和路由。浏览器回归覆盖旧消息编辑、附件复用、取消、首条消息空起点、刷新与导航恢复、失败重发及原分支切换。真实模型验收从已有历史要求创建新版本，核对基础源码、持久父链、产物及旧版本摘要，实测结果见本地验收记录。
 
-构建后运行 `pnpm test:verifier`，使用本地 Chromium 实测连续输入、胜负与得分断言、缺失结算、错误目标、开始前结算、运行异常及后续候选恢复。该测试使用明确标注的 fixture 游戏；真实产物复现和真实模型草稿分别记录。Compose 中可使用 `docker compose exec -T verifier node --test tests/verifier/gameplay.test.mjs` 在正式隔离容器复验。新增断言与重开路径同时受原 45 秒验证总时限约束。
+构建后运行 `pnpm test:verifier`，使用本地 Chromium 实测连续输入、胜负与得分断言、缺失结算、错误目标、开始前结算、运行异常及后续候选恢复，并核对渲染负载下的跳跃时机、长按和鼠标时序。该测试使用明确标注的 fixture 游戏；真实产物复现和真实模型草稿分别记录。Compose 中可使用 `docker compose exec -T verifier node --test tests/verifier/gameplay.test.mjs` 在正式隔离容器复验。新增断言与重开路径同时受原 45 秒验证总时限约束。
 
 交付复现使用提交 `526036e` 的全新检出与独立数据卷，实际构建六服务，应用三条迁移并导入三示例；13 项浏览器验收通过，重启后游戏、版本与迁移一致，生成任务和模型调用均为零。[冷启动记录](evidence/delivery/cold-start.json) · [检查输出](evidence/delivery/checks.json)。主站 `/delivery/` 由 Caddy 提供交付视频和资料，内容来自只读挂载的 `delivery/` 目录。

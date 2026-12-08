@@ -1,0 +1,10 @@
+{
+  "job": {
+    "jobId": "a86f13df-43f9-481d-bc71-c13c16fe36d8",
+    "gameId": "4b7f3acf-1dda-4e45-b259-3d10b58cc0c2",
+    "versionId": "32846089-710e-4df9-9012-6d31b8e1c928",
+    "status": "pending"
+  },
+  "retryOfJobId": "eb3b803b-9a75-4e1e-9de1-048a6d54c2a5",
+  "policy": "repair-check-after-change"
+}

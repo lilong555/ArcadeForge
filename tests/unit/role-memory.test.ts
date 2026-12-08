@@ -63,3 +63,21 @@ test('多份附件及分页内容跨工具调用保留，源码修改保留规�
   assert.match(context, /16000/);
   assert.doesNotMatch(context, /未授权/);
 });
+
+test('完整候选修改后进入检查与交接，失败反馈继续开放定向修改', () => {
+  const memory = new RoleMemory();
+  const tools = ['read_file', 'patch_file', 'run_static_check', 'finish_repair'];
+  for (const name of ['read_file', 'read_reference', 'patch_file', 'read_file', 'patch_file', 'read_file']) {
+    memory.remember(name, { ok: true, code: 'ok', summary: '已完成' }, 'game.js');
+  }
+  assert.deepEqual(memory.nextTools(tools, true, true), ['run_static_check']);
+  assert.deepEqual(memory.nextTools(tools, true, false), tools);
+  assert.deepEqual(memory.nextTools(tools, false, true), tools);
+  memory.remember('run_static_check', { ok: false, code: 'static_check_failed', summary: '语法错误', data: [{ message: 'game.js:4 缺少括号' }] });
+  assert.deepEqual(memory.nextTools(tools, true, true), ['read_file', 'patch_file']);
+  assert.match(memory.recap(), /game.js:4 缺少括号/);
+  memory.remember('patch_file', { ok: true, code: 'ok', summary: '括号已补齐' }, 'game.js');
+  assert.deepEqual(memory.nextTools(tools, true, true), ['run_static_check']);
+  memory.remember('run_static_check', { ok: true, code: 'ok', summary: '静态检查通过' });
+  assert.ok(memory.nextTools(tools, true, true).includes('finish_repair'));
+});

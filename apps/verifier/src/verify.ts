@@ -98,6 +98,11 @@ export async function verifyCandidate(input: VerificationInput, sandbox: boolean
     const context = await browser.newContext({ serviceWorkers: 'block', viewport, deviceScaleFactor: 1 });
     context.setDefaultTimeout(8000);
     const page = await context.newPage();
+    // Keep the SDK frame loop and browser timers on the same controlled clock.
+    // Native input still reaches the sandboxed canvas; IPC and rendering costs do not advance gameplay.
+    const clockStart = Date.now();
+    await page.clock.install({ time: clockStart });
+    await page.clock.pauseAt(clockStart + 1000);
     await context.route('**/*', async route => {
       const url = route.request().url();
       const file = url.startsWith(versionBase) ? url.slice(versionBase.length) : '';
@@ -141,7 +146,7 @@ export async function verifyCandidate(input: VerificationInput, sandbox: boolean
       }
       return { score, outcome };
     };
-    const frames = () => canvas.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    const frames = () => page.clock.runFor(16);
     async function waitReady(restart: boolean) {
       const signal = await page.waitForFunction(() => (window as unknown as { arcadeEvents: RuntimeMessage[] }).arcadeEvents
         .some(event => event.type === 'READY' || event.type === 'ERROR'), null, { timeout: 8000 }).catch(() => null);
@@ -169,23 +174,22 @@ export async function verifyCandidate(input: VerificationInput, sandbox: boolean
           if (action.kind === 'key_press') { await page.keyboard.press(action.key); await frames(); summary = `按下 ${action.key}`; }
           if (action.kind === 'key_hold') {
             await page.keyboard.down(action.key);
-            try { await page.waitForTimeout(action.durationMs); }
+            try { await page.clock.runFor(action.durationMs); }
             finally { await page.keyboard.up(action.key); }
             await frames(); summary = `按住 ${action.key} ${action.durationMs} ms`;
           }
           if (action.kind === 'pointer_click') {
             const box = await canvas.boundingBox();
             if (!box || action.x >= viewport.width || action.y >= viewport.height) throw new Error('试玩坐标超出画布');
-            await canvas.click({ position: { x: action.x * box.width / viewport.width, y: action.y * box.height / viewport.height } });
+            await page.mouse.click(box.x + action.x * box.width / viewport.width, box.y + action.y * box.height / viewport.height);
             await frames(); summary = `点击 (${action.x}, ${action.y})`;
           }
-          if (action.kind === 'wait') { await page.waitForTimeout(action.durationMs); summary = `等待 ${action.durationMs} ms`; }
+          if (action.kind === 'wait') { await page.clock.runFor(action.durationMs); summary = `等待 ${action.durationMs} ms`; }
           if (action.kind === 'expect_score' || action.kind === 'expect_game_over') {
             let observed = state(await events());
             const matches = () => action.kind === 'expect_score' ? (observed.score !== undefined && observed.score >= action.minimum) : observed.outcome === action.outcome;
-            const deadline = performance.now() + 1800;
-            while (!matches() && performance.now() < deadline && !expired && !errors.length) {
-              await page.waitForTimeout(50);
+            for (let elapsed = 0; !matches() && elapsed < 1800 && !expired && !errors.length; elapsed += 50) {
+              await page.clock.runFor(50);
               observed = state(await events());
             }
             passed = matches();
@@ -210,7 +214,7 @@ export async function verifyCandidate(input: VerificationInput, sandbox: boolean
     const first = await canvas.screenshot({ timeout: 5000 });
     report.firstFramePngBase64 = first.toString('base64');
     const played = await play(false);
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await page.clock.runFor(1500);
     const after = await canvas.screenshot({ timeout: 5000 });
     report.afterActionPngBase64 = after.toString('base64');
     await events();

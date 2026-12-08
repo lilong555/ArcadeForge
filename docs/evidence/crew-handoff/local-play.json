@@ -1,0 +1,17 @@
+{
+  "jobId": "7f1f386c-3684-4ab4-98f9-cbb3cf62148c",
+  "rounds": [
+    {
+      "round": 1,
+      "input": "Space",
+      "score": 10,
+      "outcome": "win"
+    },
+    {
+      "round": 2,
+      "input": "pointer click",
+      "score": 10,
+      "outcome": "win"
+    }
+  ]
+}

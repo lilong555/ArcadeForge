@@ -4,9 +4,12 @@ const film = document.getElementById('film');
 const world = document.getElementById('world');
 const width = Number(film.dataset.width), height = Number(film.dataset.height);
 const svgNS = 'http://www.w3.org/2000/svg';
-const nodes = new Map(), routes = new Map();
+const nodes = new Map(), routes = new Map(), transfers = new Map();
 const places = [[.18, .25], [.18, .68], [.82, .25], [.82, .68], [.34, .09], [.66, .09], [.34, .9], [.66, .9]];
-let data, visible, currentTime = 0, requestedTime, sceneKey = '', scene = gsap.timeline({ paused: true });
+let data, visible, currentTime = 0, requestedTime, sceneKey = '';
+let births = new Map(), cameraSteps = [];
+const arrival = gsap.parseEase('power3.out'), movement = gsap.parseEase('power2.inOut');
+const progress = (time, duration) => Math.max(0, Math.min(1, time / duration));
 const clock = { time: 0 };
 window.__timelines['crew-film'].clear().to(clock, { time: 1, duration: 1, ease: 'none', onUpdate: () => renderAt(requestedTime ?? clock.time) });
 
@@ -35,10 +38,13 @@ function addNode(id, member) {
 }
 function routeFor(handoff, crew) {
   const a = point(handoff.from, crew[handoff.from]), b = point(handoff.to, crew[handoff.to]);
-  return element('path', { class: 'route', d: `M${a.x},${a.y} Q${(a.x + b.x) / 2 + (b.y - a.y) * .16},${(a.y + b.y) / 2 - (b.x - a.x) * .16} ${b.x},${b.y}` }, undefined, true);
+  const control = { x: (a.x + b.x) / 2 + (b.y - a.y) * .16, y: (a.y + b.y) / 2 - (b.x - a.x) * .16 };
+  const path = element('path', { class: 'route', d: `M${a.x},${a.y} Q${control.x},${control.y} ${b.x},${b.y}` }, undefined, true);
+  world.prepend(path);
+  return { path, a, b, control, length: path.getTotalLength() };
 }
-const packet = element('circle', { id: 'packet', r: 5 }, undefined, true);
-world.append(packet);
+const packets = element('g', { id: 'packets', fill: '#bcffe7', 'pointer-events': 'none' }, undefined, true);
+world.append(packets);
 function camera(frame) {
   if (!['pending', 'running'].includes(frame.current.status)) return { x: 0, y: 0, scale: 1 };
   const last = frame.handoffs.at(-1);
@@ -46,8 +52,14 @@ function camera(frame) {
   const points = ids.filter(id => frame.crew[id]).map(id => point(id, frame.crew[id]));
   if (!points.length) return { x: 0, y: 0, scale: 1 };
   const center = points.reduce((p, n) => ({ x: p.x + n.x / points.length, y: p.y + n.y / points.length }), { x: 0, y: 0 });
-  const scale = width < 700 ? 1.02 : 1.06;
-  return { x: width / 2 - center.x * scale, y: (height - (width < 700 ? 280 : 210)) / 2 - center.y * scale, scale };
+  const occupied = Object.entries(frame.crew).map(([id, member]) => point(id, member));
+  const minX = Math.min(...occupied.map(p => p.x)) - 100, maxX = Math.max(...occupied.map(p => p.x)) + 100;
+  const minY = Math.min(...occupied.map(p => p.y)) - 43, maxY = Math.max(...occupied.map(p => p.y)) + 80;
+  const top = 68, bottom = height - (width < 700 ? 250 : 168);
+  const scale = Math.min(width < 700 ? 1.02 : 1.06, (width - 64) / (maxX - minX), (bottom - top) / (maxY - minY));
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  return { x: clamp(width / 2 - center.x * scale, 32 - minX * scale, width - 32 - maxX * scale),
+    y: clamp((top + bottom) / 2 - center.y * scale, top - minY * scale, bottom - maxY * scale), scale };
 }
 function showEvidence(frame) {
   const evidence = frame.current.status === 'succeeded' || frame.crew[frame.current.working]?.capability === 'review'
@@ -62,9 +74,36 @@ function showEvidence(frame) {
     host.append(figure);
   }
 }
-function compile(frame, previous) {
-  scene.kill(); scene = gsap.timeline({ paused: true });
-  const duration = data.reducedMotion ? 0 : .65;
+function cameraAt(time) {
+  let pose = { x: 0, y: 0, scale: 1 };
+  for (const step of cameraSteps) {
+    if (step.at > time) break;
+    const fraction = data.reducedMotion ? 1 : movement(progress(time - step.at, .65));
+    pose = Object.fromEntries(['x', 'y', 'scale'].map(key => [key, step.from[key] + (step.to[key] - step.from[key]) * fraction]));
+  }
+  return pose;
+}
+function compileMotion() {
+  births = new Map(); cameraSteps = [];
+  let previousCamera = { x: 0, y: 0, scale: 1 };
+  for (const frame of data.frames) {
+    for (const id of Object.keys(frame.crew)) if (!births.has(id)) births.set(id, frame.at);
+    for (const handoff of frame.handoffs) {
+      if (transfers.has(handoff.seq)) continue;
+      const route = routes.get(`${handoff.from}-${handoff.to}`);
+      const packet = element('circle', { r: 5, 'data-handoff': handoff.seq }, undefined, true);
+      packets.append(packet);
+      transfers.set(handoff.seq, { at: frame.at, route, packet });
+    }
+    const target = camera(frame);
+    if (['x', 'y', 'scale'].some(key => target[key] !== previousCamera[key])) {
+      // Continue from the pose actually reached, including closely spaced handoffs.
+      cameraSteps.push({ at: frame.at, from: cameraAt(frame.at), to: target });
+      previousCamera = target;
+    }
+  }
+}
+function updateFrame(frame) {
   for (const [id, node] of nodes) {
     const member = frame.crew[id], shown = Boolean(member);
     node.style.pointerEvents = shown ? '' : 'none';
@@ -76,22 +115,8 @@ function compile(frame, previous) {
       node.querySelector('.node-state').textContent = state;
       node.setAttribute('aria-label', `${member.name} · ${state}`);
     }
-    scene.fromTo(node, { opacity: shown && previous.crew[id] ? 1 : 0 }, { opacity: shown ? 1 : 0, duration, ease: 'power2.out' }, 0);
   }
-  const latest = frame.handoffs.at(-1), previousHandoff = previous.handoffs.at(-1);
-  const keys = new Set(frame.handoffs.map(item => `${item.from}-${item.to}`));
-  for (const [key, path] of routes) gsap.set(path, { opacity: keys.has(key) ? .36 : 0, strokeDasharray: 'none', strokeDashoffset: 0, stroke: '#807196' });
-  gsap.set(packet, { opacity: 0 });
-  if (latest && latest.seq !== previousHandoff?.seq) {
-    const path = routes.get(`${latest.from}-${latest.to}`), length = path.getTotalLength(), travel = { t: 0 };
-    scene.fromTo(path, { strokeDasharray: length, strokeDashoffset: length, opacity: 1, stroke: '#a7f6d9' },
-      { strokeDashoffset: 0, duration: data.reducedMotion ? 0 : .8, ease: 'power2.inOut' }, 0);
-    scene.fromTo(travel, { t: 0 }, { t: 1, duration: data.reducedMotion ? 0 : .8, ease: 'power2.inOut', onUpdate: () => {
-      const p = path.getPointAtLength(travel.t * length); packet.setAttribute('cx', p.x); packet.setAttribute('cy', p.y);
-    } }, 0);
-    scene.set(packet, { opacity: data.reducedMotion ? 0 : 1 }, 0).set(packet, { opacity: 0 }, .8);
-  }
-  scene.fromTo(world, { ...camera(previous), transformOrigin: '0 0' }, { ...camera(frame), duration, ease: 'power2.inOut' }, 0);
+  const latest = frame.handoffs.at(-1);
   document.getElementById('heading').textContent = frame.current.headline;
   document.getElementById('route').textContent = latest ? `${frame.crew[latest.from].name} → ${frame.crew[latest.to].name} · ${latest.artifact}` : '一段创意的旅程';
   document.getElementById('detail').textContent = frame.current.action || (frame.current.working ? frame.crew[frame.current.working]?.work.split('\n')[0] : '')
@@ -99,15 +124,36 @@ function compile(frame, previous) {
       : frame.current.status === 'canceled' ? '任务已停止，工作记录已保留。' : latest?.detail || '团队正在接手你的创意。');
   showEvidence(frame);
 }
+function renderMotion(frame, time) {
+  for (const [id, node] of nodes) {
+    const born = births.get(id) ?? Infinity;
+    gsap.set(node, { opacity: !frame.crew[id] ? 0 : data.reducedMotion || born === 0 ? 1 : arrival(progress(time - born, .55)) });
+  }
+  for (const { path } of routes.values()) gsap.set(path, { opacity: 0 });
+  const shown = new Set(frame.handoffs.map(handoff => handoff.seq));
+  for (const [seq, transfer] of transfers) {
+    const { at, route, packet } = transfer, age = time - at;
+    const moving = shown.has(seq) && age >= 0 && age < .95 && !data.reducedMotion;
+    gsap.set(packet, { opacity: moving ? 1 : 0 });
+    if (!shown.has(seq)) continue;
+    const fraction = data.reducedMotion ? 1 : movement(progress(age, .95));
+    gsap.set(route.path, { opacity: moving ? 1 : .36, stroke: moving ? '#a7f6d9' : '#807196',
+      strokeDasharray: route.length, strokeDashoffset: route.length * (1 - fraction) });
+    const { a, b, control } = route, rest = 1 - fraction;
+    packet.setAttribute('cx', rest * rest * a.x + 2 * rest * fraction * control.x + fraction * fraction * b.x);
+    packet.setAttribute('cy', rest * rest * a.y + 2 * rest * fraction * control.y + fraction * fraction * b.y);
+  }
+  gsap.set(world, { ...cameraAt(time), transformOrigin: '0 0' });
+}
 function renderAt(time) {
   currentTime = Math.max(0, time);
   if (!data) return;
   let lo = 0, hi = data.frames.length;
   while (lo < hi) { const mid = (lo + hi) >>> 1; if (data.frames[mid].at <= currentTime) lo = mid + 1; else hi = mid; }
-  const index = Math.max(0, lo - 1), frame = data.frames[index], previous = data.frames[Math.max(0, index - 1)];
+  const index = Math.max(0, lo - 1), frame = data.frames[index];
   const key = JSON.stringify([frame.current, frame.at, data.reducedMotion]);
-  if (sceneKey !== key) { compile(frame, previous); sceneKey = key; }
-  scene.totalTime(Math.min(scene.duration(), Math.max(0, currentTime - frame.at)), false);
+  if (sceneKey !== key) { updateFrame(frame); sceneKey = key; }
+  renderMotion(frame, currentTime);
   visible = frame;
   for (const [id, node] of nodes) node.dataset.selected = String(data.selected === id);
   film.dataset.sequence = String(frame.current.seq); film.dataset.status = frame.current.status;
@@ -119,8 +165,9 @@ window.__hyperframes.registerRuntimeDataHandler('arcadeforge-crew', next => {
   for (const [id, member] of Object.entries(final.crew)) if (!nodes.has(id)) addNode(id, member);
   for (const handoff of final.handoffs) {
     const key = `${handoff.from}-${handoff.to}`;
-    if (!routes.has(key)) { const path = routeFor(handoff, final.crew); routes.set(key, path); world.prepend(path); }
+    if (!routes.has(key)) routes.set(key, routeFor(handoff, final.crew));
   }
+  compileMotion();
   // The host's live clock and its DVR cursor seek this same composition.
   film.dataset.duration = String(data.duration); film.querySelector('.clip').dataset.duration = String(data.duration);
   const time = currentTime, timeline = window.__timelines['crew-film'];
@@ -145,4 +192,3 @@ world.addEventListener('click', inspect); world.addEventListener('keydown', insp
 window.addEventListener('keydown', event => {
   if (event.key === 'Escape' && data?.selected) { event.preventDefault(); parent.postMessage({ source: 'arcadeforge-film', type: 'dismiss', jobId: data.jobId }, '*'); }
 });
-window.addEventListener('pagehide', () => scene.kill());

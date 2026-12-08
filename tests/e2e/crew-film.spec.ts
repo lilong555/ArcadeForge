@@ -178,3 +178,49 @@ for (const terminal of ['succeeded', 'failed', 'canceled'] as const) {
     expect(errors).toEqual([]);
   });
 }
+
+test('毫秒级委托事件保留入场与连线动画，暂停和回看定位到相同画面', async ({ page }) => {
+  const base = Date.now() - 15000;
+  const inputs: Array<[number, SSEEvent['kind'], Record<string, unknown>]> = [
+    [0, 'job_accepted', {}],
+    [.5, 'crew_handoff', { from: 'creator', to: 'coordinator', artifact: '创作请求', detail: '做个星星跳跃游戏' }],
+    [.51, 'agent_started', { role: 'coordinator' }],
+    [3, 'agent_finished', { role: 'coordinator', status: 'succeeded' }],
+    [3.004, 'crew_spawned', { id: 'agent-1', name: '跳跃设计', mission: '设计星星与跳跃', acceptance: '星星可达', capability: 'design', inputsFrom: [] }],
+    [3.006, 'crew_handoff', { from: 'coordinator', to: 'agent-1', artifact: '任务委托', detail: '设计首跳' }],
+    [3.008, 'stage_started', {}],
+    [3.012, 'agent_started', { role: 'architect', agentId: 'agent-1' }],
+    [12, 'job_succeeded', {}],
+  ];
+  const events: SSEEvent[] = inputs.map(([time, kind, payload], index) => ({ kind, payload, seq: index + 1, jobId,
+    summary: '批次事件', createdAt: new Date(base + time * 1000).toISOString() }));
+  const { dialog, film, slider } = await workspace(page, () => ({ jobId, gameId, versionId, status: 'succeeded', stage: 'finalizing' }), () => events);
+  await slider.fill('3.2');
+  await expect(film.locator('#heading')).toHaveText('跳跃设计正在工作');
+  const snapshot = () => film.locator('#film').evaluate(element => ({
+    opacity: Number(getComputedStyle(element.querySelector('#node-agent-1')!).opacity),
+    world: element.querySelector('#world')!.getAttribute('transform'),
+    packets: [...element.querySelectorAll('#packets circle')].map(packet => ({
+      x: packet.getAttribute('cx'), y: packet.getAttribute('cy'), opacity: Number(getComputedStyle(packet).opacity),
+    })),
+  }));
+  const first = await snapshot();
+  expect(first.opacity).toBeGreaterThan(0);
+  expect(first.opacity).toBeLessThan(1);
+  expect(first.packets.some(packet => packet.opacity > 0)).toBe(true);
+  await slider.fill('3.55');
+  const later = await snapshot();
+  expect(later.opacity).toBeGreaterThan(first.opacity);
+  expect(later.world).not.toBe(first.world);
+  expect(later.packets).not.toEqual(first.packets);
+  await slider.fill('3.2');
+  expect(await snapshot()).toEqual(first);
+  await film.getByRole('button', { name: '跳跃设计 · 工作中' }).click();
+  await expect(dialog.getByRole('complementary', { name: '成员详情' })).toContainText('设计星星与跳跃');
+  expect(await snapshot()).toEqual(first);
+  await page.waitForTimeout(250);
+  expect(await snapshot()).toEqual(first);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(async () => (await snapshot()).opacity).toBe(1);
+  expect((await snapshot()).packets.every(packet => packet.opacity === 0)).toBe(true);
+});

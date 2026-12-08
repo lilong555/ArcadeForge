@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-08T11:05:18.441136+00:00",
+  "images": [
+    {
+      "name": "arcadeforge-web:local",
+      "sha256": "sha256:ddc6f376cb3742bfd7212f2677d5fe2f722b4847dba37a963030a5cf47882e89",
+      "matches": true
+    },
+    {
+      "name": "arcadeforge-worker:local",
+      "sha256": "sha256:66cfdace538474f38e04620b0be226bc6aacb20cafd13cb1fc26c5f670f9a4c6",
+      "matches": true
+    },
+    {
+      "name": "arcadeforge-verifier:local",
+      "sha256": "sha256:6c915439167bbadeb92b6e9bb5e585f664d2ce7ab9728289301b9053a3fc4794",
+      "matches": true
+    }
+  ],
+  "verifierSuite": {
+    "kind": "fixture",
+    "environment": "aliyun Compose verifier, Chromium sandbox enabled, 1 CPU limit",
+    "command": "docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml exec -T verifier node --test tests/verifier/gameplay.test.mjs",
+    "passed": 6,
+    "failed": 0,
+    "durationMs": 73859.167272,
+    "renderLoadCaseMs": 19796.402397
+  }
+}

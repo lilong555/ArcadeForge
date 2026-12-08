@@ -1,0 +1,1176 @@
+{
+  "jobId": "7f1f386c-3684-4ab4-98f9-cbb3cf62148c",
+  "samples": [
+    {
+      "seq": "920",
+      "packets": [
+        {
+          "seq": "918",
+          "x": "228.00467801337345",
+          "y": "335.1967124349222"
+        },
+        {
+          "seq": "919",
+          "x": "228.00295524675897",
+          "y": "335.19963060308527"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 0.0912
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "921",
+      "packets": [
+        {
+          "seq": "918",
+          "x": "229.14268271860004",
+          "y": "334.39925855868216"
+        },
+        {
+          "seq": "919",
+          "x": "229.22736705590412",
+          "y": "335.04812020687604"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 0.5398
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "921",
+      "packets": [
+        {
+          "seq": "918",
+          "x": "239.56976974683474",
+          "y": "327.3036853696591"
+        },
+        {
+          "seq": "919",
+          "x": "240.96561249392514",
+          "y": "333.752071049562"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 0.859
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "921",
+      "packets": [
+        {
+          "seq": "918",
+          "x": "349.6361731531241",
+          "y": "273.37799029513445"
+        },
+        {
+          "seq": "919",
+          "x": "358.008559181549",
+          "y": "337.1745883608321"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 0.9994
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "921",
+      "packets": [
+        {
+          "seq": "918",
+          "x": "412.45300310935966",
+          "y": "257.46335275979243"
+        },
+        {
+          "seq": "919",
+          "x": "419.79983547931516",
+          "y": "351.971616704014"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "921",
+      "packets": [
+        {
+          "seq": "918",
+          "x": "468.33599101015153",
+          "y": "250.9760388416442"
+        },
+        {
+          "seq": "919",
+          "x": "471.60262190380524",
+          "y": "372.0343512323798"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "921",
+      "packets": [
+        {
+          "seq": "918",
+          "x": "488.7035867690075",
+          "y": "250.2476447774246"
+        },
+        {
+          "seq": "919",
+          "x": "489.84749967667267",
+          "y": "380.869098179686"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "921",
+      "packets": [
+        {
+          "seq": "918",
+          "x": "497.76584531660893",
+          "y": "250.18961650555292"
+        },
+        {
+          "seq": "919",
+          "x": "497.9376940500144",
+          "y": "385.09280381859435"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "921",
+      "packets": [
+        {
+          "seq": "918",
+          "x": "499.9931420135321",
+          "y": "250.1999532866328"
+        },
+        {
+          "seq": "919",
+          "x": "499.99045717510813",
+          "y": "386.19484802327526"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "499.9838630183483",
+          "y": "386.14955322000293"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "499.83729755206434",
+          "y": "385.6896396465957"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "498.589302355658",
+          "y": "381.63858054177007"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "496.149923005793",
+          "y": "372.8600153445094"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "491.16586261993257",
+          "y": "347.68714318938595"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "489.12043217031794",
+          "y": "317.77142983641966"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "491.28911864902204",
+          "y": "287.8375984837433"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "494.9182429926218",
+          "y": "268.558754328036"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "497.8376277153441",
+          "y": "257.3313563563202"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "499.61632569911006",
+          "y": "251.40974305992103"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "924",
+      "packets": [
+        {
+          "seq": "923",
+          "x": "499.9870094259574",
+          "y": "250.24060766875638"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "771.6130944432465",
+          "y": "189.22699216146887"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "767.8591592160284",
+          "y": "191.40539953791045"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "762.2645964653741",
+          "y": "194.57173611258554"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "727.1243562248434",
+          "y": "212.32321160274483"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "693.6969669567416",
+          "y": "225.93397365050146"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "631.6421380254969",
+          "y": "243.3367882463151"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "573.9325068510154",
+          "y": "251.0724863222317"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "529.9738005433665",
+          "y": "251.94217211886058"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "510.5339390567946",
+          "y": "251.02163425940586"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "502.06794682834374",
+          "y": "250.37896546993395"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "938",
+      "packets": [
+        {
+          "seq": "937",
+          "x": "500.0037328161332",
+          "y": "250.20033078595682"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    },
+    {
+      "seq": "945",
+      "packets": [
+        {
+          "seq": "944",
+          "x": "500",
+          "y": "250.2"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-creator",
+          "opacity": 1
+        },
+        {
+          "id": "node-coordinator",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-1",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-2",
+          "opacity": 1
+        },
+        {
+          "id": "node-verifier",
+          "opacity": 1
+        },
+        {
+          "id": "node-agent-3",
+          "opacity": 1
+        }
+      ],
+      "camera": "translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"
+    }
+  ],
+  "errors": [],
+  "result": {
+    "jobId": "7f1f386c-3684-4ab4-98f9-cbb3cf62148c",
+    "gameId": "4c70bc89-6aa1-4fa8-86c5-a8c57572704b",
+    "versionId": "91eda802-41cc-4bb2-964f-3c77760cf0d2",
+    "status": "succeeded",
+    "baseVersionId": null,
+    "stage": "finalizing",
+    "historyFrom": null,
+    "cancelRequested": false,
+    "deadlineAt": "2026-12-08T10:41:50.929Z",
+    "createdAt": "2026-12-08T10:31:50.929Z",
+    "finishedAt": "2026-12-08T10:34:12.223Z",
+    "modelCalls": 12,
+    "repairCount": 0,
+    "errorCode": null,
+    "errorSummary": null,
+    "usage": {
+      "reportedTokens": 46835,
+      "unknownRequests": 0
+    }
+  }
+}

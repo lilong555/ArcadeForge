@@ -1,0 +1,14 @@
+{
+  "job": {
+    "jobId": "7f1f386c-3684-4ab4-98f9-cbb3cf62148c",
+    "gameId": "4c70bc89-6aa1-4fa8-86c5-a8c57572704b",
+    "versionId": "91eda802-41cc-4bb2-964f-3c77760cf0d2",
+    "status": "pending"
+  },
+  "input": {
+    "clientRequestId": "5bbb5456-2231-46e3-a1b6-cfb6ae1efc36",
+    "message": "做一个靠跳跃收集星星的游戏，点击画面或按空格跳跃，避开障碍，收集 10 颗星星获胜。",
+    "assets": []
+  },
+  "startedAt": "2026-12-08T10:31:50.964Z"
+}

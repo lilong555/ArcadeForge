@@ -9,6 +9,8 @@ import type { CrewTimeline } from './crew-state.js';
 import { crewText, roleOf } from './crew-map.js';
 
 const stamp = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+// Buffer the normal 500 ms SSE polling interval so an arriving handoff starts on screen.
+const liveDelay = 1;
 
 // The marked, local runtime stays recognizable after Vite hashes its filename.
 export function crewComposition(narrow: boolean) {
@@ -24,7 +26,7 @@ export function crewComposition(narrow: boolean) {
     .node path{fill:none;stroke:#d4c1ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
     .node text{font-size:${narrow ? 19 : 16}px;fill:#e7dff5;paint-order:stroke;stroke:#10101b;stroke-width:6;stroke-linejoin:round;pointer-events:none}
     .node .node-state{font-size:13px;fill:#a5efd7}.node[data-working="true"] .face{fill:#19463d;stroke:#a7f6d9}
-    #packet{fill:#bcffe7;filter:drop-shadow(0 0 7px #8affd9);pointer-events:none}
+    #packets{filter:drop-shadow(0 0 7px #8affd9);pointer-events:none}
     .caption{position:absolute;left:32px;right:${narrow ? 32 : 292}px;bottom:34px;pointer-events:none}
     #route{font-size:${narrow ? 18 : 16}px;color:#a6f0d9;line-height:1.5}
     h1{font-size:${narrow ? 32 : 36}px;font-weight:650;line-height:1.2;margin:10px 0;letter-spacing:-.7px}
@@ -52,7 +54,7 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
   const [selected, setSelected] = useState<CrewMember>();
   const end = timeline.frames.at(-1)!;
   const active = isWorking(end.current.status);
-  const initialEdge = Math.max(end.at, active ? (Date.now() - timeline.start) / 1000 : 0);
+  const initialEdge = active ? Math.max(0, (Date.now() - timeline.start) / 1000 - liveDelay) : end.at;
   const transport = useRef({ time: initialEdge, edge: initialEdge, following: true, playing: active, speed: 1 });
   const [view, setView] = useState({ ...transport.current });
   const latest = useRef({ timeline, active, connection, selected });
@@ -130,7 +132,7 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
       previous = now;
       const { timeline, active, connection } = latest.current, current = transport.current;
       const end = timeline.frames.at(-1)!;
-      current.edge = Math.max(end.at, active ? connection ? current.edge : (Date.now() - timeline.start) / 1000 : 0);
+      current.edge = active ? connection ? current.edge : Math.max(0, (Date.now() - timeline.start) / 1000 - liveDelay) : end.at;
       if (current.following) { current.time = current.edge; current.playing = active; }
       else if (current.playing) {
         current.time = Math.min(current.edge, current.time + delta * current.speed);

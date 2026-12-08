@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: 真实浏览器逐帧处理连续输入，核对胜利并重开复测
+ok 1 - 真实浏览器逐帧处理连续输入，核对胜利并重开复测
+  ---
+  duration_ms: 973.464622
+  type: 'test'
+  ...
+# Subtest: 画布结束且上报得分，遗漏 GAME_OVER 时返回具体断言失败与截图
+ok 2 - 画布结束且上报得分，遗漏 GAME_OVER 时返回具体断言失败与截图
+  ---
+  duration_ms: 1143.125242
+  type: 'test'
+  ...
+# Subtest: 鼠标操作获得分数、失败结算和错误目标都按实际事件验证
+ok 3 - 鼠标操作获得分数、失败结算和错误目标都按实际事件验证
+  ---
+  duration_ms: 2830.699663
+  type: 'test'
+  ...
+# Subtest: 拒绝开始前结算，异常检查后可继续验证下一候选
+ok 4 - 拒绝开始前结算，异常检查后可继续验证下一候选
+  ---
+  duration_ms: 1772.92333
+  type: 'test'
+  ...
+# Subtest: 渲染负载下按固定帧时序输入，首局与重开均命中相同跳跃窗口
+ok 5 - 渲染负载下按固定帧时序输入，首局与重开均命中相同跳跃窗口
+  ---
+  duration_ms: 5957.441676
+  type: 'test'
+  ...
+# Subtest: 按住、等待与鼠标输入共享游戏时钟，重开后保持相同时序
+ok 6 - 按住、等待与鼠标输入共享游戏时钟，重开后保持相同时序
+  ---
+  duration_ms: 1333.966589
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14499.131334

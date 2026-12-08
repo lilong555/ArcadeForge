@@ -1,0 +1,88 @@
+{
+  "checkedAt": "2026-12-08T11:18:49.436865+00:00",
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "unit": {
+      "passed": 16
+    },
+    "build": "passed",
+    "playwright": {
+      "passed": 18
+    },
+    "compose": [
+      "web",
+      "worker",
+      "verifier"
+    ],
+    "verifier": {
+      "kind": "fixture",
+      "passed": 6,
+      "local": "verifier.txt",
+      "compose": "verifier-compose.txt"
+    }
+  },
+  "motion": {
+    "eventBased": true,
+    "nodeEntryMs": 550,
+    "handoffMs": 950,
+    "cameraMs": 650,
+    "liveBufferMs": 1000,
+    "pauseAndSeek": "passed",
+    "reducedMotion": "passed",
+    "liveSamples": 32
+  },
+  "local": {
+    "kind": "real_model",
+    "jobId": "7f1f386c-3684-4ab4-98f9-cbb3cf62148c",
+    "status": "succeeded",
+    "modelCalls": 12,
+    "verification": "local-events.json",
+    "play": "local-play.json",
+    "executionPolicy": "reserve-last-two"
+  },
+  "reportedFailure": "reported-failure.json",
+  "cloudAttempts": [
+    {
+      "policy": "reserve-last-two",
+      "result": "cloud-attempt-1/cloud-motion.json"
+    },
+    {
+      "policy": "repair-checkpoint",
+      "clock": "wall-time",
+      "result": "cloud-attempt-2/cloud-motion.json"
+    },
+    {
+      "policy": "repair-checkpoint",
+      "clock": "Playwright Clock",
+      "result": "cloud-attempt-3/cloud-motion.json",
+      "play": "cloud-attempt-3/play.json",
+      "status": "succeeded",
+      "modelCalls": 12,
+      "repairCount": 0
+    }
+  ],
+  "clockRegression": {
+    "baselineCommit": "e509cf8",
+    "kind": "fixture",
+    "scenario": "渲染负载下等待 700 ms 后跳跃，首局和重开核对同一胜利窗口",
+    "baselinePassed": false,
+    "currentPassed": true,
+    "clock": "Playwright Clock, 16 ms input frames; host timeout 45 seconds"
+  },
+  "deployment": "deployment.json",
+  "cloud": {
+    "jobId": "94c7e3ab-d1a6-45e0-ad71-aaf95f38f08b",
+    "gameId": "4b7f3acf-1dda-4e45-b259-3d10b58cc0c2",
+    "versionId": "cf151494-0708-420d-81c9-212009552a87",
+    "kind": "real_model",
+    "status": "succeeded",
+    "url": "https://arcade.liyinlong.me/create/4b7f3acf-1dda-4e45-b259-3d10b58cc0c2?job=94c7e3ab-d1a6-45e0-ad71-aaf95f38f08b",
+    "nativeBrowserPlay": [
+      "Space: 10 stars, win",
+      "Enter restart, pointer: 10 stars, win",
+      "Pointer restart, missed star: 2 stars, lose"
+    ],
+    "liveMotionSamples": 66
+  }
+}

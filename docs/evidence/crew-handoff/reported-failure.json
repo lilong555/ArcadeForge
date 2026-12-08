@@ -1,0 +1,55 @@
+{
+  "kind": "real_model",
+  "jobId": "eb3b803b-9a75-4e1e-9de1-048a6d54c2a5",
+  "gameId": "4b7f3acf-1dda-4e45-b259-3d10b58cc0c2",
+  "createdAt": "2026-12-08T10:23:03.876Z",
+  "finishedAt": "2026-12-08T10:25:45.691Z",
+  "status": "failed",
+  "errorCode": "role_budget",
+  "errorSummary": "repairer 未在预算内完成交接",
+  "modelCalls": 16,
+  "repairCount": 1,
+  "firstVerification": {
+    "step": 3,
+    "expectedScoreMinimum": 1,
+    "observedScore": 0,
+    "actions": [
+      "Space",
+      "wait 490 ms",
+      "expect_score >= 1"
+    ]
+  },
+  "repairTools": [
+    "read_file",
+    "read_reference",
+    "patch_file",
+    "read_file",
+    "patch_file",
+    "read_file",
+    "patch_file",
+    "read_file"
+  ],
+  "handoffTiming": [
+    {
+      "kind": "crew_spawned",
+      "at": "2026-12-08T10:23:08.887Z"
+    },
+    {
+      "kind": "crew_handoff",
+      "at": "2026-12-08T10:23:08.889Z"
+    },
+    {
+      "kind": "stage_started",
+      "at": "2026-12-08T10:23:08.892Z"
+    },
+    {
+      "kind": "agent_started",
+      "at": "2026-12-08T10:23:08.900Z"
+    }
+  ],
+  "animationRegression": {
+    "kind": "mock",
+    "baseline": "在入场后 196 ms 检查透明度，实际为 1，过渡被后续事件跳过。",
+    "fixed": "逐事件独立时间轴，入场 550 ms、交接 950 ms、镜头 650 ms，直播缓冲 1 s。"
+  }
+}

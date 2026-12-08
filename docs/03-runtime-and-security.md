@@ -76,7 +76,7 @@ frame-ancestors APP_ORIGIN; sandbox allow-scripts
 
 仅 Worker 与 Verifier 加入 `verify_net: internal: true`；Verifier 无 app_net、无主机映射、无 DB/S3/LLM 凭证、无 Docker socket。Worker 仅作为 HTTP 客户端，不在 verify_net 监听业务服务。独立 `POST /verify` 接收有界 JSON bundle、视口、动作和候选摘要。服务验证 Base64 编码、唯一白名单路径、文件数、解码字节和候选摘要。候选在内存中由专用 loopback 静态服务读取，Chromium 使用新临时目录。Verifier 进程为可信服务，不把上传内容导入 Node。
 
-Verifier 在 loopback 上启动临时可信 Host 与 Runtime 静态服务，使用正式外壳、SDK、CSP/CORS 与 iframe 逻辑。Playwright context 路由只允许该次 loopback 的 Host/Runtime URL，其他请求 abort（禁 service workers）；禁止跨站跳转并记录失败，网络配置作为额外边界。浏览器执行生成代码，收集 console/pageerror、资源失败、READY 与输入动作、首帧和操作后截图。报告是 JSON + 两张有界 PNG base64；验证结束销毁 context/browser、服务和临时目录。超时由 supervisor 终止浏览器子进程，返回结构化错误。
+Verifier 在 loopback 上启动临时可信 Host 与 Runtime 静态服务，使用正式外壳、SDK、CSP/CORS 与 iframe 逻辑。Playwright context 路由只允许该次 loopback 的 Host/Runtime URL，其他请求 abort（禁 service workers）；禁止跨站跳转并记录失败，网络配置作为额外边界。浏览器执行生成代码，收集 console/pageerror、资源失败、READY 与输入动作、首帧和操作后截图。验证器通过 Playwright Clock 统一推进动画帧与计时器，原生键盘和鼠标输入交给正式 SDK 处理；渲染与控制指令耗时独立于游戏时间。首局和新实例按相同时间步长执行，宿主 45 秒总超时继续覆盖加载、渲染、输入和清理。报告是 JSON + 两张有界 PNG base64；验证结束销毁 context/browser、服务和临时目录。超时由 supervisor 终止浏览器子进程，返回结构化错误。
 
 试玩结果使用共享 Runtime 消息 Schema 校验，并核对 source window、opaque origin、gameId/versionId/loadId。分数断言检查有限正数下限，胜负断言检查明确 outcome；游戏在实际操作前提前结算时返回检查失败。重开分配新的 loadId，重新加载游戏实例、核对初始状态并复测既定路径，旧消息与新实例隔离。模型可补充缺少结果检查的旧试玩计划，补充完成后和调整期间保持固定，平台始终保留启动、资源、错误和重开检查。
 

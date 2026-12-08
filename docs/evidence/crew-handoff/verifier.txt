@@ -1,0 +1,18 @@
+
+> arcadeforge@2.0.0 test:verifier /home/li/code/ArcadeForge
+> node --test tests/verifier/*.test.mjs
+
+✔ 真实浏览器逐帧处理连续输入，核对胜利并重开复测 (625.783415ms)
+✔ 画布结束且上报得分，遗漏 GAME_OVER 时返回具体断言失败与截图 (895.63638ms)
+✔ 鼠标操作获得分数、失败结算和错误目标都按实际事件验证 (1971.65377ms)
+✔ 拒绝开始前结算，异常检查后可继续验证下一候选 (1147.623109ms)
+✔ 渲染负载下按固定帧时序输入，首局与重开均命中相同跳跃窗口 (5596.320242ms)
+✔ 按住、等待与鼠标输入共享游戏时钟，重开后保持相同时序 (1080.026842ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11625.948869

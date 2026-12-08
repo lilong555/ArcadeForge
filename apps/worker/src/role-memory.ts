@@ -42,6 +42,13 @@ export class RoleMemory {
     if (name === 'read_reference' && [...this.excerpts.values()].some(item => item.path === 'SDK reference (read only)')) return false;
     return !this.check || this.check.passed || this.check.stale || !['run_static_check', 'finish_build', 'finish_repair'].includes(name);
   }
+  nextTools(names: string[], candidateReady: boolean, checkpoint: boolean) {
+    const allowed = names.filter(name => this.allows(name));
+    if (candidateReady && checkpoint && (!this.check || this.check.stale) && allowed.includes('run_static_check')) {
+      return ['run_static_check'];
+    }
+    return allowed;
+  }
   recap() {
     return `Acknowledged workspace actions: ${JSON.stringify(this.steps.slice(-8))}. Latest static feedback: ${JSON.stringify(this.check) ?? 'not checked'}.
 ${this.gameplayPlan ? `Fixed gameplay test: ${JSON.stringify(this.gameplayPlan)}.` : ''}
