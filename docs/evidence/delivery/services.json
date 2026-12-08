@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-08T08:57:44.536384+00:00",
+  "services": [
+    {
+      "Health": "healthy",
+      "Image": "arcadeforge-api:local",
+      "Service": "api",
+      "State": "running"
+    },
+    {
+      "Health": "healthy",
+      "Image": "caddy:2-alpine",
+      "Service": "gateway",
+      "State": "running"
+    },
+    {
+      "Health": "healthy",
+      "Image": "postgres:16-alpine",
+      "Service": "postgres",
+      "State": "running"
+    },
+    {
+      "Health": "",
+      "Image": "rustfs/rustfs:latest",
+      "Service": "rustfs",
+      "State": "running"
+    },
+    {
+      "Health": "healthy",
+      "Image": "arcadeforge-verifier:local",
+      "Service": "verifier",
+      "State": "running"
+    },
+    {
+      "Health": "",
+      "Image": "arcadeforge-web:local",
+      "Service": "web",
+      "State": "running"
+    },
+    {
+      "Health": "",
+      "Image": "arcadeforge-worker:local",
+      "Service": "worker",
+      "State": "running"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+
+> arcadeforge@2.0.0 test:e2e <workspace>
+> playwright test
+
+
+Running 13 tests using 1 worker
+
+(node:482439) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/access.spec.ts:11:1 › 真实净化 PNG、拦截非法文件与隔离账户私有素材 (359ms)
+  ✓   2 tests/e2e/access.spec.ts:44:1 › 清洁启动导入真实游戏并从 Runtime 加载种晶贴图 (886ms)
+  ✓   3 tests/e2e/create-progress.spec.ts:10:1 › 创作进度合并后台复验，完成后显示结果和试玩入口 (1.9s)
+  ✓   4 tests/e2e/crew-film.spec.ts:42:1 › 同一直播画面按真实时间回放，暂停保留画面并支持键盘查看成员 (1.4s)
+  ✓   5 tests/e2e/crew-film.spec.ts:100:3 › 直播交互、暂停与追赶最新，succeeded 终态和连接恢复 (14.0s)
+  ✓   6 tests/e2e/crew-film.spec.ts:100:3 › 直播交互、暂停与追赶最新，failed 终态和连接恢复 (3.8s)
+  ✓   7 tests/e2e/crew-film.spec.ts:100:3 › 直播交互、暂停与追赶最新，canceled 终态和连接恢复 (2.9s)
+  ✓   8 tests/e2e/history-edit.spec.ts:65:1 › 历史编辑恢复原文与附件，跨导航和刷新保留，取消还原未发送草稿 (923ms)
+  ✓   9 tests/e2e/history-edit.spec.ts:116:1 › 编辑提交失败可重发，成功切换新分支，原分支可打开并从回复继续 (633ms)
+  ✓  10 tests/e2e/play.spec.ts:5:1 › 匿名首页动态加载游戏，在隔离舞台操作、重启并上报遥测 (1.5s)
+  ✓  11 tests/e2e/play.spec.ts:79:1 › 高分屏与窗口缩放后按游戏逻辑坐标响应点击 (5.7s)
+  ✓  12 tests/e2e/play.spec.ts:129:1 › 账户注册、刷新会话、退出和跨来源写请求 (1.2s)
+  ✓  13 tests/e2e/play.spec.ts:156:1 › 月壤温室可点击开始，胜利后 Enter 与点击再试一次均进入新一局 (19.3s)
+
+  13 passed (55.5s)

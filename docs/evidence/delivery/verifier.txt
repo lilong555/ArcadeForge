@@ -1,0 +1,16 @@
+
+> arcadeforge@2.0.0 test:verifier <workspace>
+> node --test tests/verifier/*.test.mjs
+
+✔ 真实浏览器逐帧处理连续输入，核对胜利并重开复测 (2384.177798ms)
+✔ 画布结束且上报得分，遗漏 GAME_OVER 时返回具体断言失败与截图 (3908.716704ms)
+✔ 鼠标操作获得分数、失败结算和错误目标都按实际事件验证 (8463.714671ms)
+✔ 拒绝开始前结算，异常检查后可继续验证下一候选 (4598.906551ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19686.329555

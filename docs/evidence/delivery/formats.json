@@ -1,0 +1,66 @@
+{
+  "kind": "real_cloud_upload_and_readback",
+  "at": "2026-12-08T08:48:04.170Z",
+  "results": [
+    {
+      "filename": "crystal.png",
+      "uploadStatus": 201,
+      "contentStatus": 200,
+      "assetId": "5f77c8e4-9ebd-4fbe-b0e8-56bdf1dba549",
+      "mime": "image/png",
+      "inputSha256": "276f81a76547e5296d7964cfdfe38b83c6db6a22ca49fe4afbb6b96f09270e6f",
+      "storedSha256": "a411bf6e027890e8082bfab16c8f4f44a20fcc4e31949c7fbde7b149597657b4",
+      "bytes": 685
+    },
+    {
+      "filename": "crystal.jpg",
+      "uploadStatus": 201,
+      "contentStatus": 200,
+      "assetId": "dc4253e0-7726-48a9-9c68-2e685eab87cd",
+      "mime": "image/png",
+      "inputSha256": "279caa18065ebd970f7a4467d563820cd11f1515a966f4b9749f19b2b230fe0f",
+      "storedSha256": "0b751f67bbc5321d2d99076d1363e31b7de1ca6ecc6125692a68020b0593b5b3",
+      "bytes": 14212
+    },
+    {
+      "filename": "crystal.webp",
+      "uploadStatus": 201,
+      "contentStatus": 200,
+      "assetId": "ae74c772-9227-4fb8-9290-b5d16f1c93c0",
+      "mime": "image/png",
+      "inputSha256": "43c16495d42316fbb45fab5bdc48841efb1974d7583dcd2c29cd865baaeb9792",
+      "storedSha256": "38de318d4818fc79813a4a2a6135df590c81d3fa56944fcd0e15865be25caf45",
+      "bytes": 685
+    },
+    {
+      "filename": "rules.md",
+      "uploadStatus": 201,
+      "contentStatus": 200,
+      "assetId": "5ac050ea-f2d6-4a5b-951d-8253c588b1a3",
+      "mime": "text/plain",
+      "inputSha256": "0a4e9c2ef7c211defd790eeae3950bbd1e5b1c1c6e96441512bc4a58f302a235",
+      "storedSha256": "0a4e9c2ef7c211defd790eeae3950bbd1e5b1c1c6e96441512bc4a58f302a235",
+      "bytes": 422
+    },
+    {
+      "filename": "rules.txt",
+      "uploadStatus": 201,
+      "contentStatus": 200,
+      "assetId": "cdd10112-5b53-4b22-8949-13785d4a4f71",
+      "mime": "text/plain",
+      "inputSha256": "1f5e11425e177c835facd20e503e0e5753e1ed5834a77e6d36587eb6b41ba788",
+      "storedSha256": "1f5e11425e177c835facd20e503e0e5753e1ed5834a77e6d36587eb6b41ba788",
+      "bytes": 406
+    },
+    {
+      "filename": "rules.json",
+      "uploadStatus": 201,
+      "contentStatus": 200,
+      "assetId": "e8d73bd4-c538-4535-9db6-0a4f4706adb9",
+      "mime": "application/json",
+      "inputSha256": "086673478f62b18da72cbd9d7089f325b964f10c1d3916fc7c2b4396fbea4fc6",
+      "storedSha256": "086673478f62b18da72cbd9d7089f325b964f10c1d3916fc7c2b4396fbea4fc6",
+      "bytes": 394
+    }
+  ]
+}

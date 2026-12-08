@@ -1,0 +1,17 @@
+{
+  "kind": "real_github_oauth",
+  "at": "2026-12-08T08:21:10.551509+00:00",
+  "origin": "https://arcade.liyinlong.me",
+  "provider": "github",
+  "userReportedLoginSuccess": true,
+  "databaseAccounts": [
+    {
+      "provider": "github",
+      "emailVerified": true,
+      "accountCreatedAt": "2026-12-08T08:13:25.410991+00:00",
+      "sessions": 1,
+      "revokedSessions": 0,
+      "activeSessions": 1
+    }
+  ]
+}

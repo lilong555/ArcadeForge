@@ -1,0 +1,40 @@
+
+> arcadeforge@2.0.0 test <workspace>
+> pnpm run build:packages && node --experimental-strip-types --test tests/unit/*.test.ts
+
+
+> arcadeforge@2.0.0 build:packages <workspace>
+> pnpm -r --filter './packages/**' run build
+
+Scope: 4 of 9 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/db build$ tsc -p tsconfig.json
+packages/storage build$ tsc -p tsconfig.json
+packages/db build: Done
+packages/storage build: Done
+packages/contracts build: Done
+packages/runtime build$ tsc -p tsconfig.json
+packages/runtime build: Done
+✔ 提交拒绝跨游戏基础版本和重复素材 (3.140079ms)
+✔ 运行时拒绝额外字段和非有限分数 (1.933469ms)
+✔ 历史起点要求指定游戏、有效模式，并与失败重试分开提交 (0.692995ms)
+✔ 动态专家的输入、能力和任务预算由执行器校验 (2.485026ms)
+✔ 草稿交付同时要求候选、浏览器验证和画面审查 (0.150265ms)
+✔ 浏览器通过后先审查画面，实际缺陷才开启下一轮制作 (0.67475ms)
+✔ 玩法计划限制输入预算、结果条件与结算后的额外动作 (5.135376ms)
+✔ 设计需有真实结果断言，旧设计补充一次后冻结，调整阶段保留既定断言 (7.949822ms)
+✔ 未完成的模型输出整体丢弃，使用小步工具请求恢复且计入预算 (555.400309ms)
+✔ 单次模型超时后缩小请求，用户取消立即停止重发 (598.731475ms)
+✔ 读取源码后保留未解决的检查反馈，实际修改后允许复验 (1.067325ms)
+✔ 交替读取源码和示例时保留两者，成功写入后失效旧源码并限制上下文大小 (0.564421ms)
+✔ 多份附件及分页内容跨工具调用保留，源码修改保留规则，失败读取维持旧片段 (0.236589ms)
+✔ 限制候选编写路径、动态模块和外部资源 (7.993809ms)
+✔ 清单必须匹配候选文件、固定版本及原始字节摘要 (8.943152ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1352.484558

@@ -58,9 +58,9 @@ HyperFrames 协作影片实测播放、暂停、时间轴定位、调速、390 p
 
 | 项目 | 实测结果 |
 |---|---|
-| A01 账户与权限 | 注册、登录、刷新、退出通过。跨用户素材、任务、聊天、预览和发布访问均返回 404。Google 和 GitHub 已接入配置流程，实际授权回调待有可用 OAuth App 凭证后验证。 |
+| A01 账户与权限 | 注册、登录、刷新、退出通过。跨用户素材、任务、聊天、预览和发布访问均返回 404。Google 和 GitHub 接入代码完整；GitHub 在云端完成真实授权，用户确认登录成功，服务端身份与有效会话已核验。[OAuth 实证](delivery/oauth.json) |
 | A02 三款游戏 | 清洁数据卷产生 2 个 fixture 和 1 个 `imported_live`；首页显示三款，星轨花园通关，月壤温室实际产生收集分数。 |
-| A03 图片和规则文档 | 实际上传 PNG 和 Markdown，Responses 识别图片，Builder 绑定贴图，浏览器加载 PNG。伪装 PNG 和无效 JSON 返回 415。 |
+| A03 图片和规则文档 | PNG＋Markdown 真实链路通过；云端另完成 PNG/JPEG/WebP/md/txt/json 六格式上传与读回，并以 WebP＋TXT＋JSON 真实生成已发布游戏。伪装 PNG 和无效 JSON 返回 415。[六格式记录](delivery/formats.json) |
 | A04 Multi-Agent | Architect、Builder 与 Visual Critic 均有真实调用与工具回执。角色、请求 ID、耗时和 usage 载于生成来源与数据库快照。 |
 | A05 SSE | 从事件 93 恢复，收到 94–109，与 REST 持久记录一致。创作台显示真实验证和修复事件。 |
 | A06 视觉与自愈 | 故障注入的浏览器报告、修复前后截图、Repairer 工具调用、文件摘要及复验结果完整。 |
@@ -68,8 +68,8 @@ HyperFrames 协作影片实测播放、暂停、时间轴定位、调速、390 p
 | A08 发布与对象 | 完整包上传后逐文件读回，发布重试幂等，陈旧发布请求返回 409。独立验收环境在封面写入成功后两次中断 `game.js` 上传。任务和版本标记为 `failed`，数据库未记录产物前缀，预览与 Runtime 返回 404，发布返回 409。RustFS 留有一个未引用的封面对象。 [上传故障证据](local-demo/storage-upload-failure.json) |
 | A09 远端试玩 | Playwright 验证远端清单、JS、PNG、输入、计分、重开与结算。Runtime 源站拦截非清单文件和业务路由。 |
 | A10 异常和隔离 | Verifier 独立内网且缺少业务凭证。静态检查、响应头、Chromium 沙箱及跨账号拒绝通过。排队取消、运行中取消及强制停止 Worker 后的恢复均实测。 |
-| A11 遥测 | 公开 Play 的网络和数据库事件可查。一次首次打开与一次同上下文重启分别测得 85 ms 和 85 ms。两个样本用于验证计时链路。 |
-| A12 复现和交付 | 配置、镜像构建、清洁启动、重启、四项单测、四项浏览器验收、录屏、文档与本地 Git 历史齐全。范围为本地环境。 |
+| A11 遥测 | 公开 Play 的网络和数据库事件可查。一次首次打开与一次同上下文重启分别测得 85 ms 和 85 ms。两个样本用于验证计时链路。最终另采集三款游戏各三对冷/热加载，共 18 个样本，测试路径与原始计时见 [加载实测](delivery/performance.json)。 |
+| A12 复现和交付 | 15 项单测、13 项浏览器验收、4 项 Verifier 与 7 个数据库场景通过。提交 `526036e` 的全新检出独立构建、清洁数据卷启动及重启幂等通过；公开仓库与最终材料见 [提交说明](../../templates/submission.md)。 |
 
 [模型能力探针](local-demo/model-probe.json) · [浏览器验收与 SSE](local-demo/capture.json) · [浏览器网络记录](local-demo/network.har) · [Worker 恢复](local-demo/worker-recovery.json)
 
@@ -105,12 +105,18 @@ Playwright 实测历史入口、原文恢复、编辑后刷新恢复、390 px �
 
 [本地录屏](local-demo/demo.webm) 时长 14.12 秒，展示三款游戏、解谜胜利、公开 Play 及可玩草稿切换。创作台片段记录了早期版本的界面。附件、产物校验和发布状态分别见任务事件、清单和数据库快照。[修复截图与草稿](local-demo/draft-v3.png) · [公开 v1](local-demo/public-v1.png)
 
-环境实接状态为本地与云端模型已验证，云端 HTTPS Demo 已运行；真实 OAuth 提供方凭证待配置。生产隔离与长期运营边界见 [Runtime 与安全](../03-runtime-and-security.md)。
+环境实接状态为本地与云端模型已验证，云端 HTTPS Demo 已运行；GitHub OAuth 已完成真实登录验证，Google 保留为第二提供方接入选项。生产隔离与长期运营边界见 [Runtime 与安全](../03-runtime-and-security.md)。
 
 ## 交付范围
 
-本地环境提供两款 `fixture` 和一款 `imported_live`。真实生成、迭代与修复使用实际模型、浏览器和 RustFS。上传断流由独立验收环境的代理注入。试玩、解谜通关和草稿切换由 Playwright 实测，人工试玩签收待完成。[示例与启动方式](../../README.md) · [AI 协作记录](ai-collaboration-log.md)
+本地环境提供两款 `fixture` 和一款 `imported_live`。真实生成、迭代与修复使用实际模型、浏览器和 RustFS。上传断流由独立验收环境的代理注入。试玩、解谜通关和草稿切换由 Playwright 实测。用户已人工完成《月壤温室》6/6 采集并反馈结算重开问题；Enter 与鼠标重开的连续三局回归已通过，用户刷新后回复「ok了」，确认修复；其他游戏的人工签收按实际反馈记录。[示例与启动方式](../../README.md) · [AI 协作记录](ai-collaboration-log.md)
 
-本地 Git 历史记录实现、真实产物导入与验收交付。演示视频保存在本地仓库，云端 Demo 为 [arcade.liyinlong.me](https://arcade.liyinlong.me)。远程源码仓库与外部视频地址待补充；实际 OAuth 登录回调待配置可用的 Google 或 GitHub OAuth App。
+公开源码仓库为 [lilong555/ArcadeForge](https://github.com/lilong555/ArcadeForge)，云端 Demo 为 [arcade.liyinlong.me](https://arcade.liyinlong.me)。最终版本、演示视频、完成度与复现入口统一列于 [提交说明](../../templates/submission.md)。
 
-后续一周优先按失败任务复核 Builder 的预算消耗与 Repairer 的成功率，补齐人工试玩和真实 OAuth 回调。云端使用已验证的 HTTPS、独立 Runtime 源站和创作者访问限制。[Runtime 部署条件](../03-runtime-and-security.md)
+后续一周优先按失败任务复核 Builder 的预算消耗与 Repairer 的成功率，扩大人工试玩覆盖、复核第二 OAuth 提供方接入的必要性。云端使用已验证的 HTTPS、独立 Runtime 源站和创作者访问限制。[Runtime 部署条件](../03-runtime-and-security.md)
+
+## 最终云端交付
+
+《星晶信使》以 WebP、TXT、JSON 实际生成，首次任务 `042b589d-beaa-4315-ad12-a290ff2b06ac` 共 11 次模型请求、36,897 reported tokens、120.634 秒；基于公开 v1 的配色迭代 `ace85412-7f35-4a8b-801f-29d1ad64b563` 共 8 次模型请求、27,444 reported tokens、45.184 秒。两次任务均完成草稿与重开胜利、显式发布、发布幂等和匿名试玩；v2 发布后旧版清单与源码 hash 一致。云端共四款公开作品。[首次生成](delivery/create-validation.json) · [迭代](delivery/iterate-validation.json) · [数据库与调用记录](delivery/cloud-database.json)
+
+GitHub 真实登录获用户确认；《月壤温室》人工反馈后的鼠标与 Enter 重开获用户回复「ok了」。六种附件格式真实上传与读回通过。冷启动基于提交 `526036e`；15 项单测、13 项浏览器、4 项 Verifier 和 7 个数据库场景通过。完整视频 206.6 秒，包含实际录屏与明确标注的加速及故障证据。[交付入口](https://arcade.liyinlong.me/delivery/) · [提交说明](../../templates/submission.md)

@@ -116,3 +116,5 @@ Caddy 从 `docker/Caddyfile` 加载两条域名路由，自动申请并续签 TL
 `docker compose exec -T api pnpm test:integration` 在临时 PostgreSQL schema 中验证迁移、消息分支、权限、幂等、重试和分页；结束清理该 schema。该套测试使用明确标注的合成记录，覆盖真实数据库和路由。浏览器回归覆盖旧消息编辑、附件复用、取消、首条消息空起点、刷新与导航恢复、失败重发及原分支切换。真实模型验收从已有历史要求创建新版本，核对基础源码、持久父链、产物及旧版本摘要，实测结果见本地验收记录。
 
 构建后运行 `pnpm test:verifier`，使用本地 Chromium 实测连续输入、胜负与得分断言、缺失结算、错误目标、开始前结算、运行异常及后续候选恢复。该测试使用明确标注的 fixture 游戏；真实产物复现和真实模型草稿分别记录。Compose 中可使用 `docker compose exec -T verifier node --test tests/verifier/gameplay.test.mjs` 在正式隔离容器复验。新增断言与重开路径同时受原 45 秒验证总时限约束。
+
+交付复现使用提交 `526036e` 的全新检出与独立数据卷，实际构建六服务，应用三条迁移并导入三示例；13 项浏览器验收通过，重启后游戏、版本与迁移一致，生成任务和模型调用均为零。[冷启动记录](evidence/delivery/cold-start.json) · [检查输出](evidence/delivery/checks.json)。主站 `/delivery/` 由 Caddy 提供交付视频和资料，内容来自只读挂载的 `delivery/` 目录。

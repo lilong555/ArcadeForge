@@ -1,0 +1,378 @@
+{
+  "at": "2026-12-08T08:57:43.724393+00:00",
+  "jobs": [
+    {
+      "id": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+      "calls": 11,
+      "stage": "finalizing",
+      "usage": {
+        "reportedTokens": 36897,
+        "unknownRequests": 0
+      },
+      "gameId": "742b4b71-7e55-4ed8-9881-4c99d60fffef",
+      "status": "succeeded",
+      "versionId": "01f94c3c-ec92-47d0-b671-7935aa4b8527"
+    },
+    {
+      "id": "ace85412-7f35-4a8b-801f-29d1ad64b563",
+      "calls": 8,
+      "stage": "finalizing",
+      "usage": {
+        "reportedTokens": 27444,
+        "unknownRequests": 0
+      },
+      "gameId": "742b4b71-7e55-4ed8-9881-4c99d60fffef",
+      "status": "succeeded",
+      "versionId": "4fde6831-7df6-4068-af69-95a769fc629d"
+    }
+  ],
+  "runs": [
+    {
+      "id": "ddc96aaf-e516-4fa2-8dc7-7710e2324608",
+      "role": "coordinator",
+      "jobId": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+      "usage": {
+        "reportedTokens": 2857,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 5305,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 2857,
+          "sequence": 9,
+          "requestId": "6cc14cbd-0aac-4619-a249-3155964902f7",
+          "durationMs": 5293
+        }
+      ]
+    },
+    {
+      "id": "cd6b8447-8a29-45ff-a7a8-5a7b37db0149",
+      "role": "coordinator",
+      "jobId": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+      "usage": {
+        "reportedTokens": 1149,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 6064,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 1149,
+          "sequence": 1,
+          "requestId": "be7267cf-9213-4073-b048-cf453d2a6800",
+          "durationMs": 6043
+        }
+      ]
+    },
+    {
+      "id": "b9c1dec3-37e3-46c0-add3-8f9585b4addd",
+      "role": "architect",
+      "jobId": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+      "usage": {
+        "reportedTokens": 6342,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 33342,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 2722,
+          "sequence": 2,
+          "requestId": "885b799d-1e26-4426-84ad-66c1fd452e19",
+          "durationMs": 17073
+        },
+        {
+          "status": 200,
+          "tokens": 3620,
+          "sequence": 3,
+          "requestId": "8d9701c2-7578-4710-87ba-6e4296432fa3",
+          "durationMs": 16202
+        }
+      ]
+    },
+    {
+      "id": "983a243d-5254-42ae-a583-844d749411f7",
+      "role": "coordinator",
+      "jobId": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+      "usage": {
+        "reportedTokens": 2142,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 6463,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 2142,
+          "sequence": 4,
+          "requestId": "f97bbdb0-72f0-4162-bb0b-04f71f8a8587",
+          "durationMs": 6451
+        }
+      ]
+    },
+    {
+      "id": "c8d3db16-2032-4241-82cb-e2ed0e2d7b96",
+      "role": "builder",
+      "jobId": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+      "usage": {
+        "reportedTokens": 16838,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 44371,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 3394,
+          "sequence": 5,
+          "requestId": "0fd3cb01-7ea5-4365-95a7-027371e552b9",
+          "durationMs": 2597
+        },
+        {
+          "status": 200,
+          "tokens": 5217,
+          "sequence": 6,
+          "requestId": "11a2865b-b655-4c7e-a6b4-3b8c9c85512e",
+          "durationMs": 35491
+        },
+        {
+          "status": 200,
+          "tokens": 5206,
+          "sequence": 7,
+          "requestId": "d0dd7064-4a8b-496f-9294-513f0808be12",
+          "durationMs": 1624
+        },
+        {
+          "status": 200,
+          "tokens": 3021,
+          "sequence": 8,
+          "requestId": "f106a1fb-210d-4ba8-8939-4aa9f9a1a794",
+          "durationMs": 4514
+        }
+      ]
+    },
+    {
+      "id": "25b67fc9-268d-4e62-8e8b-ed3bc398f25b",
+      "role": "visual_critic",
+      "jobId": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+      "usage": {
+        "reportedTokens": 4358,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 5622,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 4358,
+          "sequence": 10,
+          "requestId": "dd678d98-2444-41e7-9253-ec66722e125a",
+          "durationMs": 5598
+        }
+      ]
+    },
+    {
+      "id": "4c445aab-7111-4e22-b875-535cbc87e147",
+      "role": "coordinator",
+      "jobId": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+      "usage": {
+        "reportedTokens": 3211,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 3422,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 3211,
+          "sequence": 11,
+          "requestId": "3b44138e-df57-41b9-a565-f96d1a88446b",
+          "durationMs": 3410
+        }
+      ]
+    },
+    {
+      "id": "4aec6408-dcbd-497e-9c4c-96281c919004",
+      "role": "coordinator",
+      "jobId": "ace85412-7f35-4a8b-801f-29d1ad64b563",
+      "usage": {
+        "reportedTokens": 2073,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 6159,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 2073,
+          "sequence": 1,
+          "requestId": "bacb274c-c64d-4511-a731-d4dd8bff2d7f",
+          "durationMs": 6131
+        }
+      ]
+    },
+    {
+      "id": "73ee5cdf-c361-4feb-a462-e9a0cb0db473",
+      "role": "builder",
+      "jobId": "ace85412-7f35-4a8b-801f-29d1ad64b563",
+      "usage": {
+        "reportedTokens": 15451,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 11446,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 2972,
+          "sequence": 2,
+          "requestId": "24881761-f3ef-4d91-b29b-99c3e1bd158b",
+          "durationMs": 1528
+        },
+        {
+          "status": 200,
+          "tokens": 6577,
+          "sequence": 3,
+          "requestId": "d972d0d9-82ac-41a5-84bb-82511c1dfaa5",
+          "durationMs": 3682
+        },
+        {
+          "status": 200,
+          "tokens": 3263,
+          "sequence": 4,
+          "requestId": "9c8a21ca-2559-4fda-ab2d-f5705d2fa622",
+          "durationMs": 1567
+        },
+        {
+          "status": 200,
+          "tokens": 2639,
+          "sequence": 5,
+          "requestId": "55cbcb20-36d5-472a-986a-40f5e8367380",
+          "durationMs": 4551
+        }
+      ]
+    },
+    {
+      "id": "510394ef-5c35-49bd-8966-9de806aa9988",
+      "role": "coordinator",
+      "jobId": "ace85412-7f35-4a8b-801f-29d1ad64b563",
+      "usage": {
+        "reportedTokens": 2790,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 4818,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 2790,
+          "sequence": 6,
+          "requestId": "4d744f8a-1925-4b67-ab4b-8ee967c8548f",
+          "durationMs": 4799
+        }
+      ]
+    },
+    {
+      "id": "423e94aa-1910-488a-ad7e-fbbed46e2bd4",
+      "role": "visual_critic",
+      "jobId": "ace85412-7f35-4a8b-801f-29d1ad64b563",
+      "usage": {
+        "reportedTokens": 3958,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 4978,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 3958,
+          "sequence": 7,
+          "requestId": "6852749e-85d7-4cf0-b49c-a89ab1338fe7",
+          "durationMs": 4958
+        }
+      ]
+    },
+    {
+      "id": "f36f3d39-a118-4b64-a013-e272135a7814",
+      "role": "coordinator",
+      "jobId": "ace85412-7f35-4a8b-801f-29d1ad64b563",
+      "usage": {
+        "reportedTokens": 3172,
+        "unknownRequests": 0
+      },
+      "status": "succeeded",
+      "durationMs": 4058,
+      "modelRequests": [
+        {
+          "status": 200,
+          "tokens": 3172,
+          "sequence": 8,
+          "requestId": "2f4a625c-2bf4-4fcd-9cc1-63de4d8a094c",
+          "durationMs": 4047
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "id": "775e04de-4fd2-43ec-8394-759961af535f",
+      "title": "霓虹快递",
+      "version": "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "revision": 2
+    },
+    {
+      "id": "0bdff515-95ee-43b0-8e20-546ec747529a",
+      "title": "星轨花园",
+      "version": "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+      "revision": 2
+    },
+    {
+      "id": "e89decc9-3624-42c3-9274-a52876e40566",
+      "title": "月壤温室",
+      "version": "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+      "revision": 3
+    },
+    {
+      "id": "742b4b71-7e55-4ed8-9881-4c99d60fffef",
+      "title": "星晶信使",
+      "version": "4fde6831-7df6-4068-af69-95a769fc629d",
+      "revision": 3
+    }
+  ],
+  "activeJobs": 0,
+  "migrations": [
+    "001_initial.sql",
+    "002_coordinator_role.sql",
+    "003_conversation_branches.sql"
+  ],
+  "playEvents": [
+    {
+      "count": 19,
+      "event_type": "exit"
+    },
+    {
+      "count": 10,
+      "event_type": "game_over"
+    },
+    {
+      "count": 1,
+      "event_type": "load_failed"
+    },
+    {
+      "count": 38,
+      "event_type": "load_started"
+    },
+    {
+      "count": 36,
+      "event_type": "ready"
+    },
+    {
+      "count": 56,
+      "event_type": "score"
+    }
+  ]
+}

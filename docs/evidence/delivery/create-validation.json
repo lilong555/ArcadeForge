@@ -1,0 +1,102 @@
+{
+  "kind": "real_model_cloud_delivery",
+  "at": "2026-12-08T08:50:34.388Z",
+  "jobId": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+  "gameId": "742b4b71-7e55-4ed8-9881-4c99d60fffef",
+  "versionId": "01f94c3c-ec92-47d0-b671-7935aa4b8527",
+  "status": "succeeded",
+  "modelCalls": 11,
+  "usage": {
+    "reportedTokens": 36897,
+    "unknownRequests": 0
+  },
+  "createdAt": "2026-12-08T08:48:09.000Z",
+  "finishedAt": "2026-12-08T08:50:09.634Z",
+  "baseVersionId": null,
+  "eventCount": 57,
+  "verification": {
+    "round": 0,
+    "checks": [
+      {
+        "name": "ready",
+        "passed": true,
+        "summary": "收到匹配版本的 READY"
+      },
+      {
+        "name": "step_1",
+        "passed": true,
+        "summary": "第 1 步：按住 ArrowRight 1700 ms"
+      },
+      {
+        "name": "step_2",
+        "passed": true,
+        "summary": "第 2 步：期望胜利结算，实际胜利"
+      },
+      {
+        "name": "interaction",
+        "passed": true,
+        "summary": "按真实操作核对预期分数或胜负结果"
+      },
+      {
+        "name": "restart_ready",
+        "passed": true,
+        "summary": "重新加载收到新实例的 READY"
+      },
+      {
+        "name": "restart_reset",
+        "passed": true,
+        "summary": "重开后的分数与首局初始值一致，结算状态已清空"
+      },
+      {
+        "name": "restart_step_1",
+        "passed": true,
+        "summary": "重开后 · 第 1 步：按住 ArrowRight 1700 ms"
+      },
+      {
+        "name": "restart_step_2",
+        "passed": true,
+        "summary": "重开后 · 第 2 步：期望胜利结算，实际胜利"
+      },
+      {
+        "name": "restart",
+        "passed": true,
+        "summary": "重新开始后再次完成相同试玩路径"
+      }
+    ],
+    "errors": [],
+    "evidence": [
+      {
+        "id": "round-0-first.png",
+        "label": "进入游戏时"
+      },
+      {
+        "id": "round-0-after.png",
+        "label": "操作之后"
+      }
+    ],
+    "candidateHash": "10e64571b8f487e4b8780089fc3a3ff3dd3d0f9f57c7817e78a12efe29c3d148"
+  },
+  "inputAssets": [
+    {
+      "id": "e7a31ff7-0b45-415b-a604-b78df1ee6294",
+      "sourceAssetId": "e7a31ff7-0b45-415b-a604-b78df1ee6294",
+      "path": "assets/crystal.png"
+    }
+  ],
+  "publication": {
+    "before": null,
+    "after": "01f94c3c-ec92-47d0-b671-7935aa4b8527",
+    "revision": 1,
+    "idempotent": true
+  },
+  "browser": {
+    "draft": "win",
+    "restart": "win",
+    "anonymousPublic": "win",
+    "score": 1,
+    "errors": []
+  },
+  "publicManifestUrl": "https://games.liyinlong.me/g/742b4b71-7e55-4ed8-9881-4c99d60fffef/v/01f94c3c-ec92-47d0-b671-7935aa4b8527/manifest.json",
+  "manifestSha256": "bb89ee12067bf5b5a0135b24beaae82a32ae3829822e92c1c39ab1b78d11bc4c",
+  "codeSha256": "f80ae329934b1eb8246ef7892b33c6e6e89de22aa3e10f63971ad69704f7c859"
+}

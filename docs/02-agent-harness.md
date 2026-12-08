@@ -105,3 +105,7 @@ GameSpec 包括 title/summary、genre、玩法循环、操作、胜负、配色/
 ## 6. Builder 质量要求
 
 Builder 直接收到精简 Runtime 约定与玩法质量要求，可用 `read_reference` 读取 `examples/reference-game.js`。不要复制固定玩法；根据用户需求实现实质性规则和视觉变化。角色应优先选用 SDK 的输入、HUD、sfx 等通用能力，把工具预算花在游戏质量而非重复拼基础样板。真实迭代应保存前后 diff 与改动摘要。
+
+角色上下文保留已读取的源码、SDK 示例与素材片段；素材按 assetId 和 offset 区分，成功修改源码只使对应源码片段失效。上下文总量为 40,000 字符。设计角色的基础 4 次调用加上本轮附件数量，附件增量最多 8 次；任务总期限与累计模型预算继续统一限制。[多附件实证](evidence/delivery/failed-attachments/create-job.json)
+
+设计与研究角色直接获得已从对象存储读取的文档前 14,000 字符、图片与完整素材元数据。完整嵌入的小文档使用现有上下文完成设计；超出部分通过 inspect_asset 读取后续片段。

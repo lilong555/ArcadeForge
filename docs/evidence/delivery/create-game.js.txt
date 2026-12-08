@@ -1,0 +1,52 @@
+const CRYSTAL='e7a31ff7-0b45-415b-a604-b78df1ee6294';
+export function createGame(sdk){
+ const c=sdk.ctx, W=sdk.width,H=sdk.height, target=680, lane=300;
+ const stars=Array.from({length:180},(_,i)=>[(i*173.137+42)%960,(i*i*19.73+i*31.1)%600,i%13===0?1.8:i%4===0?1:.55]);
+ let x=140,y=lane,time=60,phase='idle',score=0,carry=0,thrust=0;
+ const step=1/120;
+ function end(outcome){phase=outcome;score=outcome==='win'?1:0;if(score)sdk.score(score);sdk.sfx.play(outcome);sdk.gameOver({outcome,score});}
+ function update(dt,input){
+  if(phase==='idle'){if(input.keysPressed.has('Enter'))phase='fly';return;}
+  if(phase!=='fly')return;
+  const k=input.keysDown, ax=+k.has('ArrowRight')-+k.has('ArrowLeft'),ay=+k.has('ArrowDown')-+k.has('ArrowUp'),n=Math.hypot(ax,ay)||1;
+  thrust=Math.abs(ax)+Math.abs(ay);carry+=dt;
+  while(carry+1e-9>=Math.min(step,time)&&phase==='fly'){
+   const d=Math.min(step,time);carry-=d;time=Math.max(0,time-d);if(time<1e-9)time=0;
+   x=Math.max(40,Math.min(W-40,x+360*d*ax/n));y=Math.max(23,Math.min(H-23,y+360*d*ay/n));
+   if(Math.hypot(x-target,y-lane)<=38)end('win');else if(time===0)end('lose');
+  }
+ }
+ function text(s,x,y,size,color='#edf4ff',weight=400){c.fillStyle=color;c.font=`${weight} ${size}px system-ui, sans-serif`;c.fillText(s,x,y);}
+ function disk(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
+ function poly(points,color){c.fillStyle=color;c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.closePath();c.fill();}
+ function rule(x,y,w,color){c.fillStyle=color;c.fillRect(x,y,w,1);}
+ function render(){
+  c.save();c.textAlign='left';c.textBaseline='alphabetic';
+  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#08142e');sky.addColorStop(.52,'#15264a');sky.addColorStop(1,'#080f25');c.fillStyle=sky;c.fillRect(0,0,W,H);
+  const mist=c.createRadialGradient(670,230,12,670,230,385);mist.addColorStop(0,'#4773a04b');mist.addColorStop(1,'#4773a000');c.fillStyle=mist;c.fillRect(0,0,W,H);
+  for(const [a,b,r] of stars)disk(a,b,r,r>1?'#d6eaffba':'#a5c7fa67');
+  c.fillStyle='#071225cb';c.fillRect(26,24,W-52,94);rule(26,24,W-52,'#577598');rule(26,117,W-52,'#577598');
+  text('星晶信使',48,73,34,'#edf4ff',750);text('星际航邮   /   第 01 号任务',50,99,13,'#a9c2df',600);
+  text('得分',674,54,13,'#a9c2df');text(String(score).padStart(2,'0'),674,93,32,'#ffe0ad',700);
+  text('剩余时间',798,54,13,'#a9c2df');text(`${String(Math.ceil(time)).padStart(2,'0')} 秒`,798,93,28,time<=10?'#ffad82':'#edf4ff',700);
+  c.fillStyle='#75d6ee';c.fillRect(26,116,(W-52)*time/60,2);
+  c.save();c.strokeStyle='#a9c2df40';c.setLineDash([3,10]);c.beginPath();c.moveTo(54,lane);c.lineTo(W-54,lane);c.stroke();c.restore();
+  if(!score){
+   const image=sdk.images[CRYSTAL];if(image?.width)c.drawImage(image,target-24,lane-24,48,48);
+   c.textAlign='center';text('种晶信号',target,lane+50,14,'#b4ead9',650);c.textAlign='left';
+  }
+  c.save();c.translate(x,y);
+  const flame=phase==='fly'&&thrust?20+5*Math.sin(time*48):9;
+  poly([[-22,-7],[-22-flame,0],[-22,7]],'#ff884a');poly([[-23,-4],[-22-flame*.66,0],[-23,4]],'#ffe0ad');
+  poly([[-14,-7],[-26,-21],[7,-12],[21,0],[7,12],[-26,21],[-14,7]],'#b84f38');
+  poly([[-26,-10],[-5,-14],[17,-8],[34,0],[17,8],[-5,14],[-26,10]],'#ff984d');
+  poly([[-10,-7],[8,-8],[20,-3],[6,0],[-10,-2]],'#ffe0ad');poly([[-4,-5],[8,-6],[16,-3],[5,-1]],'#244567');
+  c.restore();
+  const headline=phase==='idle'?'按回车开始':phase==='win'?'种晶已送达！得分：1':phase==='lose'?'时间到！得分：0':'飞行中 · 前往种晶信号';
+  const hint=phase==='idle'?'任务：60 秒内拾取种晶。按住 → 即可直达。':phase==='fly'?'沿航线向右，接触种晶即可完成任务。':'使用舞台的「重新开始」再玩一次，也可按回车或点击画面。';
+  c.fillStyle='#071225e8';c.fillRect(26,445,W-52,125);rule(26,445,W-52,phase==='win'?'#83e6ab':'#577598');
+  c.textAlign='center';text(headline,W/2,489,27,phase==='win'?'#a3efc2':'#ffe0ad',750);text(hint,W/2,519,15);text('↑ ↓ ← →   方向键驾驶',W/2,548,13,'#a9c2df',600);
+  c.restore();
+ }
+ return {update,render};
+}

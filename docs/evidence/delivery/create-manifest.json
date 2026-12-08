@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "runtimeContract": "arcadeforge.canvas2d.v1",
+  "gameId": "742b4b71-7e55-4ed8-9881-4c99d60fffef",
+  "versionId": "01f94c3c-ec92-47d0-b671-7935aa4b8527",
+  "entrypoint": "index.html",
+  "cover": "cover.png",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "controls": [
+    {
+      "kind": "keyboard",
+      "keys": [
+        "Enter"
+      ],
+      "hint": "按回车开始"
+    },
+    {
+      "kind": "keyboard",
+      "keys": [
+        "ArrowRight",
+        "ArrowLeft",
+        "ArrowUp",
+        "ArrowDown"
+      ],
+      "hint": "方向键驾驶；按住右方向键即可直达种晶。"
+    }
+  ],
+  "assets": [
+    {
+      "id": "e7a31ff7-0b45-415b-a604-b78df1ee6294",
+      "sourceAssetId": "e7a31ff7-0b45-415b-a604-b78df1ee6294",
+      "path": "assets/crystal.png"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/crystal.png",
+      "bytes": 685,
+      "mime": "image/png",
+      "sha256": "38de318d4818fc79813a4a2a6135df590c81d3fa56944fcd0e15865be25caf45"
+    },
+    {
+      "path": "cover.png",
+      "bytes": 213380,
+      "mime": "image/png",
+      "sha256": "644d31c1dc07e6c85318eea50b462ff68af6833417dbdb8bc62ae2981fd926f9"
+    },
+    {
+      "path": "game.js",
+      "bytes": 4162,
+      "mime": "text/javascript",
+      "sha256": "f80ae329934b1eb8246ef7892b33c6e6e89de22aa3e10f63971ad69704f7c859"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1346,
+      "mime": "text/html",
+      "sha256": "49e4bc88c10d27e0a4ff3a97a8ccefb22e65762b4abd7aa62a8ff97bde382f20"
+    },
+    {
+      "path": "runtime-sdk.js",
+      "bytes": 9460,
+      "mime": "text/javascript",
+      "sha256": "8d7bf08db7540ae8840b5e34a2da843d2e8610de267f0b443310d2d4327a7282"
+    },
+    {
+      "path": "style.css",
+      "bytes": 1354,
+      "mime": "text/css",
+      "sha256": "9816b57e7cf42a555e70f3c065e1358fa2cdbabceaca32537857329bc7c9d8cb"
+    }
+  ],
+  "totalBytes": 230387,
+  "bundleSha256": "bdabaf77189a88791caf7a494b0edd2a466ffa4a6297d49e255567a4f428c922"
+}

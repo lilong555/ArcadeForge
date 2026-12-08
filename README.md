@@ -6,7 +6,9 @@ ArcadeForge 是一个对话式 Web 游戏创作平台。玩家可直接打开游
 
 生成的草稿经过真实浏览器试玩，按设计的操作路径核对分数或胜负，再重新开始复测。主创根据具体失败步骤安排自动调整；「创作现场」中的试玩成员可展开查看操作和结果。
 
-在线 Demo：[https://arcade.liyinlong.me](https://arcade.liyinlong.me)。访客可直接试玩三款游戏，创作由获准的账户登录使用。游戏资源通过独立的 `https://games.liyinlong.me` 加载。
+[完整交付与演示视频](https://arcade.liyinlong.me/delivery/) · [公开源码](https://github.com/lilong555/ArcadeForge) · [最终提交说明](templates/submission.md)
+
+在线 Demo：[https://arcade.liyinlong.me](https://arcade.liyinlong.me)。访客可直接试玩三款种子游戏及云端发布作品，创作由获准的账户登录使用。游戏资源通过独立的 `https://games.liyinlong.me` 加载。
 
 ## 本地启动
 
@@ -37,7 +39,7 @@ docker compose ps
 docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml up --build -d --wait
 ```
 
-`compose.cloud.yml` 启用自动证书、持久化证书存储、Secure Cookie 和服务重启。公开试玩读取内置的三款游戏，创作权限由 `CREATE_ALLOWED_EMAILS` 指定。游戏 Runtime 使用单独的域名和监听器。
+`compose.cloud.yml` 启用自动证书、持久化证书存储、Secure Cookie 和服务重启。公开试玩读取内置的三款游戏及显式发布作品，创作权限由 `CREATE_ALLOWED_EMAILS` 指定。游戏 Runtime 使用单独的域名和监听器。
 
 ## 验证
 
@@ -57,7 +59,7 @@ pnpm test:verifier
 
 `pnpm probe:model` 验证文本、图片、原生函数和结构化返回。`pnpm probe:storage` 使用显式 `DATABASE_URL`、`S3_ENDPOINT` 与 S3 凭证环境变量检查迁移和对象读写。`PLAYWRIGHT_BASE_URL` 可指向另一组本地验收端口。
 
-[本地验收记录](docs/evidence/local-validation.md) 汇总实际完成度。可直接观看 [本地演示](docs/evidence/local-demo/demo.webm)，对照 [公开游戏与草稿](docs/evidence/local-demo/capture.json) 和 [远端文件网络记录](docs/evidence/local-demo/network.har)。
+[本地验收记录](docs/evidence/local-validation.md) 汇总实际完成度。可直接观看 [完整交付演示](https://arcade.liyinlong.me/delivery/)，对照 [公开游戏与草稿](docs/evidence/local-demo/capture.json) 和 [远端文件网络记录](docs/evidence/local-demo/network.har)。
 
 ## 工程文档
 

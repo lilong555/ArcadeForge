@@ -1,0 +1,35 @@
+[
+  {
+    "title": "月壤温室",
+    "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+    "versionId": "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+    "provenance": "imported_live",
+    "manifestSha256": "682f7f1059e93312d24da265d746f6203ba0cd311a0816fa26faaa6349027743",
+    "bundleSha256": "5ef3aa07fe5bb57013c4151ec638512af4fbf9b6cdabdd4b5bd1fbbcb5b7ee0e",
+    "gameCodeSha256": "a925c81b8f951fa3e393a83c54fc68632bf9f0f3da666611d1416a8053026f8d",
+    "cloudPlayUrl": "https://arcade.liyinlong.me/play/e89decc9-3624-42c3-9274-a52876e40566",
+    "sourceJobId": "ed3298d6-d9f6-4384-9d6f-6e72a11216f9",
+    "sourceVersionId": "cbc855f6-b7ef-4343-9971-c37e746fa051",
+    "sourceManifestSha256": "54f22f47ed249d9b90b6f5d91a79a09eacc5db5f65f2adb44ea24914056608c6"
+  },
+  {
+    "title": "星轨花园",
+    "gameId": "0bdff515-95ee-43b0-8e20-546ec747529a",
+    "versionId": "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+    "provenance": "fixture",
+    "manifestSha256": "527fb89e68774b2b5fdb3dd7ba202514af08f6c9d80211c547d074a44bdd9f62",
+    "bundleSha256": "c81dcb9886b1043e9d3d65db129728e577801f2acc7cb419151af9c8ec458e7b",
+    "gameCodeSha256": "67ac624ef808d5ca7496bf1eb3c19b0ec5b6e10745d53395b5133917911f3d33",
+    "cloudPlayUrl": "https://arcade.liyinlong.me/play/0bdff515-95ee-43b0-8e20-546ec747529a"
+  },
+  {
+    "title": "霓虹快递",
+    "gameId": "775e04de-4fd2-43ec-8394-759961af535f",
+    "versionId": "2e14e743-7459-426a-bbf4-5e647e77f041",
+    "provenance": "fixture",
+    "manifestSha256": "a1ae292e3429d2788b93a6aa748c9de1409d6f88be97bf8b568a4f80b521835c",
+    "bundleSha256": "4490e059adcfd07ea90f2d08970f2d9620e9e78d2b413606faef73a40b80e4c2",
+    "gameCodeSha256": "286a1f9cdbe6f782d6c5712a1f50c62d8a9d879e6e6c547eabfb5440ce98e60d",
+    "cloudPlayUrl": "https://arcade.liyinlong.me/play/775e04de-4fd2-43ec-8394-759961af535f"
+  }
+]

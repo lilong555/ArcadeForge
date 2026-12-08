@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "command": "pnpm lint",
+      "exitCode": 0,
+      "output": "lint.txt"
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "output": "typecheck.txt"
+    },
+    {
+      "command": "pnpm test",
+      "exitCode": 0,
+      "output": "test.txt"
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "output": "build.txt"
+    },
+    {
+      "command": "pnpm test:e2e",
+      "exitCode": 0,
+      "output": "e2e.txt"
+    },
+    {
+      "command": "pnpm test:verifier",
+      "exitCode": 0,
+      "output": "verifier.txt"
+    },
+    {
+      "command": "docker compose exec -T api pnpm test:integration",
+      "exitCode": 0,
+      "output": "integration.txt"
+    },
+    {
+      "command": "PLAYWRIGHT_BASE_URL=http://localhost:3018 pnpm test:e2e",
+      "exitCode": 0,
+      "output": "cold-e2e.txt"
+    }
+  ],
+  "counts": {
+    "unit": 15,
+    "e2e": 13,
+    "verifier": 4,
+    "databaseScenarios": 7,
+    "databaseIncludingParent": 8,
+    "cleanCheckoutE2e": 13
+  }
+}

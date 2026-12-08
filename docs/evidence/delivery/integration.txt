@@ -1,0 +1,64 @@
+! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-10.34.9.tgz
+
+> arcadeforge@2.0.0 test:integration /srv/arcadeforge
+> node --test tests/integration/*.test.mjs
+
+TAP version 13
+# Subtest: 历史消息分支的迁移、事务、权限与分页
+    # Subtest: 现有数据按真实版本回填父链，重复迁移保持幂等
+    ok 1 - 现有数据按真实版本回填父链，重复迁移保持幂等
+      ---
+      duration_ms: 38.731441
+      type: 'test'
+      ...
+    # Subtest: 空数据库结构可顺序应用全部迁移
+    ok 2 - 空数据库结构可顺序应用全部迁移
+      ---
+      duration_ms: 396.930516
+      type: 'test'
+      ...
+    # Subtest: 编辑旧要求固定其基础版本、附件及祖先，原记录保持完整
+    ok 3 - 编辑旧要求固定其基础版本、附件及祖先，原记录保持完整
+      ---
+      duration_ms: 69.146436
+      type: 'test'
+      ...
+    # Subtest: 失败或取消后重试继承分支起点与上下文
+    ok 4 - 失败或取消后重试继承分支起点与上下文
+      ---
+      duration_ms: 45.376297
+      type: 'test'
+      ...
+    # Subtest: 从回复继续包含该回复，编辑第一条要求回到空起点
+    ok 5 - 从回复继续包含该回复，编辑第一条要求回到空起点
+      ---
+      duration_ms: 46.920472
+      type: 'test'
+      ...
+    # Subtest: 校验所有者、同游戏来源、角色、版本状态与伪造基础版本
+    ok 6 - 校验所有者、同游戏来源、角色、版本状态与伪造基础版本
+      ---
+      duration_ms: 27.349642
+      type: 'test'
+      ...
+    # Subtest: 长分支完整分页，模型只读取当前祖先最近十二条
+    ok 7 - 长分支完整分页，模型只读取当前祖先最近十二条
+      ---
+      duration_ms: 965.029913
+      type: 'test'
+      ...
+    1..7
+ok 1 - 历史消息分支的迁移、事务、权限与分页
+  ---
+  duration_ms: 2254.730303
+  type: 'test'
+  ...
+1..1
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2946.641591

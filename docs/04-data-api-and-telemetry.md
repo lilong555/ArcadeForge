@@ -125,3 +125,5 @@ Play 抽屉展示 `versionId`、真实公开 manifestUrl、首帧 ms、实时事
 路径 `GET /api/auth/oauth/:provider/start` 和 `/callback`，绑定由已登录用户 POST `/api/auth/oauth/:provider/link` 发起。start 验证 provider/redirectURI/本站 next，生成随机 state、PKCE S256、短期 HttpOnly 浏览器绑定 Cookie；Google 另设 nonce。单 API 实例可用服务端 TTL Map 保存授权事务（10 分钟，一次性消费；重启后重新登录），生产迁移共享存储。callback 核验 state/浏览器/期限/一次消费，服务端交换 code、核验身份，按 `(provider,provider_subject)` 查询/创建账户、轮换 Session，安全跳转本站。未关联且邮箱已存在时，先登录原账号主动绑定，不自动合并；无可验证邮箱且不支持邮件验证时明确阻止新账户创建。解绑保留至少一种有效登录方式。启动时校验已启用服务商的凭证与本站回调地址。只有显式启用的服务商出现在登录页。实际授权与回调以服务商响应为准。当前本地实接状态见 [验收记录](evidence/local-validation.md)。
 
 参考：[Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect)、[GitHub OAuth](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps)。
+
+云端已启用 GitHub OAuth，使用主站 `/api/auth/oauth/github/callback` 完成授权回调。用户确认登录成功，数据库记录已验证邮箱的 GitHub 身份及有效 Session；公开证据保留提供方和会话计数。[实接记录](evidence/delivery/oauth.json)

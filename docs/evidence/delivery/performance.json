@@ -1,0 +1,186 @@
+{
+  "at": "2026-12-08T08:39:44.199Z",
+  "vantage": "研发机独立容器 Chromium，经 SSH 转发访问正式 HTTPS 源站并校验证书；冷样本使用新浏览器上下文，热样本沿用同一上下文再次导航",
+  "metric": "firstFrameMs 为 Scene 开始读取清单至匹配版本 READY；navigationToReadyMs 另计整页导航",
+  "samples": [
+    {
+      "title": "月壤温室",
+      "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+      "versionId": "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+      "pair": 1,
+      "cache": "cold",
+      "firstFrameMs": 415,
+      "navigationToReadyMs": 1422
+    },
+    {
+      "title": "月壤温室",
+      "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+      "versionId": "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+      "pair": 1,
+      "cache": "warm",
+      "firstFrameMs": 129,
+      "navigationToReadyMs": 344
+    },
+    {
+      "title": "月壤温室",
+      "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+      "versionId": "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+      "pair": 2,
+      "cache": "cold",
+      "firstFrameMs": 355,
+      "navigationToReadyMs": 1594
+    },
+    {
+      "title": "月壤温室",
+      "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+      "versionId": "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+      "pair": 2,
+      "cache": "warm",
+      "firstFrameMs": 105,
+      "navigationToReadyMs": 230
+    },
+    {
+      "title": "月壤温室",
+      "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+      "versionId": "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+      "pair": 3,
+      "cache": "cold",
+      "firstFrameMs": 784,
+      "navigationToReadyMs": 2175
+    },
+    {
+      "title": "月壤温室",
+      "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+      "versionId": "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+      "pair": 3,
+      "cache": "warm",
+      "firstFrameMs": 125,
+      "navigationToReadyMs": 331
+    },
+    {
+      "title": "星轨花园",
+      "gameId": "0bdff515-95ee-43b0-8e20-546ec747529a",
+      "versionId": "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+      "pair": 1,
+      "cache": "cold",
+      "firstFrameMs": 367,
+      "navigationToReadyMs": 1453
+    },
+    {
+      "title": "星轨花园",
+      "gameId": "0bdff515-95ee-43b0-8e20-546ec747529a",
+      "versionId": "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+      "pair": 1,
+      "cache": "warm",
+      "firstFrameMs": 384,
+      "navigationToReadyMs": 843
+    },
+    {
+      "title": "星轨花园",
+      "gameId": "0bdff515-95ee-43b0-8e20-546ec747529a",
+      "versionId": "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+      "pair": 2,
+      "cache": "cold",
+      "firstFrameMs": 470,
+      "navigationToReadyMs": 1817
+    },
+    {
+      "title": "星轨花园",
+      "gameId": "0bdff515-95ee-43b0-8e20-546ec747529a",
+      "versionId": "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+      "pair": 2,
+      "cache": "warm",
+      "firstFrameMs": 124,
+      "navigationToReadyMs": 343
+    },
+    {
+      "title": "星轨花园",
+      "gameId": "0bdff515-95ee-43b0-8e20-546ec747529a",
+      "versionId": "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+      "pair": 3,
+      "cache": "cold",
+      "firstFrameMs": 487,
+      "navigationToReadyMs": 1499
+    },
+    {
+      "title": "星轨花园",
+      "gameId": "0bdff515-95ee-43b0-8e20-546ec747529a",
+      "versionId": "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+      "pair": 3,
+      "cache": "warm",
+      "firstFrameMs": 147,
+      "navigationToReadyMs": 350
+    },
+    {
+      "title": "霓虹快递",
+      "gameId": "775e04de-4fd2-43ec-8394-759961af535f",
+      "versionId": "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "pair": 1,
+      "cache": "cold",
+      "firstFrameMs": 355,
+      "navigationToReadyMs": 1362
+    },
+    {
+      "title": "霓虹快递",
+      "gameId": "775e04de-4fd2-43ec-8394-759961af535f",
+      "versionId": "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "pair": 1,
+      "cache": "warm",
+      "firstFrameMs": 168,
+      "navigationToReadyMs": 337
+    },
+    {
+      "title": "霓虹快递",
+      "gameId": "775e04de-4fd2-43ec-8394-759961af535f",
+      "versionId": "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "pair": 2,
+      "cache": "cold",
+      "firstFrameMs": 363,
+      "navigationToReadyMs": 1760
+    },
+    {
+      "title": "霓虹快递",
+      "gameId": "775e04de-4fd2-43ec-8394-759961af535f",
+      "versionId": "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "pair": 2,
+      "cache": "warm",
+      "firstFrameMs": 148,
+      "navigationToReadyMs": 331
+    },
+    {
+      "title": "霓虹快递",
+      "gameId": "775e04de-4fd2-43ec-8394-759961af535f",
+      "versionId": "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "pair": 3,
+      "cache": "cold",
+      "firstFrameMs": 426,
+      "navigationToReadyMs": 2240
+    },
+    {
+      "title": "霓虹快递",
+      "gameId": "775e04de-4fd2-43ec-8394-759961af535f",
+      "versionId": "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "pair": 3,
+      "cache": "warm",
+      "firstFrameMs": 176,
+      "navigationToReadyMs": 339
+    }
+  ],
+  "summary": [
+    {
+      "title": "月壤温室",
+      "coldMedianMs": 415,
+      "warmMedianMs": 125
+    },
+    {
+      "title": "星轨花园",
+      "coldMedianMs": 470,
+      "warmMedianMs": 147
+    },
+    {
+      "title": "霓虹快递",
+      "coldMedianMs": 363,
+      "warmMedianMs": 168
+    }
+  ]
+}

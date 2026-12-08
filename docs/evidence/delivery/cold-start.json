@@ -1,0 +1,41 @@
+{
+  "kind": "clean_checkout_build_and_volume_start",
+  "at": "2026-12-08T08:49:53.675969+00:00",
+  "sourceCommit": "526036e8a2669dbfa97561b1e63905e1b409ce08",
+  "freshVolumes": true,
+  "builtFromCheckout": true,
+  "e2ePassed": 13,
+  "beforeRestart": {
+    "migrations": [
+      "001_initial.sql",
+      "002_coordinator_role.sql",
+      "003_conversation_branches.sql"
+    ],
+    "publishedGames": 3,
+    "versions": 4,
+    "jobs": 0,
+    "modelCalls": 0,
+    "publishedVersions": [
+      "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+      "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9"
+    ]
+  },
+  "afterRestart": {
+    "migrations": [
+      "001_initial.sql",
+      "002_coordinator_role.sql",
+      "003_conversation_branches.sql"
+    ],
+    "publishedGames": 3,
+    "versions": 4,
+    "jobs": 0,
+    "modelCalls": 0,
+    "publishedVersions": [
+      "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+      "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9"
+    ]
+  },
+  "idempotent": true
+}

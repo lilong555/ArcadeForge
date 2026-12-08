@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-08T08:59:00.534545+00:00",
+  "applicationSourceCommit": "526036e8a2669dbfa97561b1e63905e1b409ce08",
+  "checks": [
+    {
+      "service": "api",
+      "path": "apps/api/dist/index.js",
+      "sha256": "5e974da6ad9a8a334de68380f9e48772becf2da438776f390c44bc66e505a732",
+      "matchesLocalBuild": true
+    },
+    {
+      "service": "api",
+      "path": "apps/api/dist/oauth.js",
+      "sha256": "fac195aa0b864757c6694502e4d4d905f4255c9066f73fa3c54020ce2b969304",
+      "matchesLocalBuild": true
+    },
+    {
+      "service": "api",
+      "path": "packages/runtime/public/runtime-sdk.js",
+      "sha256": "8d7bf08db7540ae8840b5e34a2da843d2e8610de267f0b443310d2d4327a7282",
+      "matchesLocalBuild": true
+    },
+    {
+      "service": "api",
+      "path": "packages/contracts/dist/schemas.js",
+      "sha256": "b626e6bd22caa906557b4681ddb80f8df7346b527f3fde1ae5df1f24632eeca2",
+      "matchesLocalBuild": true
+    },
+    {
+      "service": "worker",
+      "path": "apps/worker/dist/harness.js",
+      "sha256": "5dfe7ad963769a8d00418204c61a7ba2309fbed89f6251715c9b7ab7bf9f7bad",
+      "matchesLocalBuild": true
+    },
+    {
+      "service": "worker",
+      "path": "apps/worker/dist/tools.js",
+      "sha256": "3d2a518aa0cc4f484f35457fe75da14cb8bd54043e808c9da9bb9c12a6c5edf3",
+      "matchesLocalBuild": true
+    },
+    {
+      "service": "worker",
+      "path": "apps/worker/dist/role-memory.js",
+      "sha256": "e4662ce20be25dce62d1e99ba87634b4c7a02a4f9fd20447be755e141af10dbb",
+      "matchesLocalBuild": true
+    },
+    {
+      "service": "verifier",
+      "path": "apps/verifier/dist/verify.js",
+      "sha256": "870b457385555d4dfe7a56bca861891dba2346db438d39f1c18b19ffb1a028b5",
+      "matchesLocalBuild": true
+    }
+  ]
+}

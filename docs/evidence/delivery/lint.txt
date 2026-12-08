@@ -1,0 +1,4 @@
+
+> arcadeforge@2.0.0 lint <workspace>
+> eslint .
+

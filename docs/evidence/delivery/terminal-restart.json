@@ -1,0 +1,25 @@
+{
+  "kind": "cloud_real_game_restart",
+  "at": "2026-12-08T08:39:24.320Z",
+  "appOrigin": "https://arcade.liyinlong.me",
+  "gameId": "e89decc9-3624-42c3-9274-a52876e40566",
+  "versionId": "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+  "pointerStart": true,
+  "firstGame": {
+    "outcome": "win",
+    "score": 6
+  },
+  "enterRestart": {
+    "resetScore": 0,
+    "outcome": "win",
+    "score": 6
+  },
+  "pointerRestart": {
+    "resetScore": 0,
+    "outcome": "win",
+    "score": 6
+  },
+  "oldGameCodePreserved": true,
+  "seedManifestHashesMatched": 3,
+  "errors": []
+}

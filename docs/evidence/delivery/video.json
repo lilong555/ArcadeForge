@@ -1,0 +1,152 @@
+{
+  "url": "https://arcade.liyinlong.me/delivery/arcadeforge-demo.mp4",
+  "durationSeconds": 206.6,
+  "bytes": 4055940,
+  "sha256": "79b44a46ebea0809a7e8ded2314486af291a2642f425fabd40c4a3ec2d7d10c4",
+  "sources": {
+    "createJob": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+    "iterateJob": "ace85412-7f35-4a8b-801f-29d1ad64b563"
+  },
+  "segments": [
+    {
+      "file": "00.mp4",
+      "source": "intro.png",
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 8,
+      "speed": 1,
+      "durationSeconds": 8.0,
+      "caption": "交付演示 / 真实 HTTPS 云端运行",
+      "kind": "evidence_card"
+    },
+    {
+      "file": "01.mp4",
+      "source": "create-97c80a04-c41d-4cbd-9808-bb7ce5d5f7f2.webm",
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 6.912,
+      "speed": 1,
+      "durationSeconds": 6.912,
+      "caption": "首次创作 / 云端首页与三个来源可核验的示例 · 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "02.mp4",
+      "source": "create-97c80a04-c41d-4cbd-9808-bb7ce5d5f7f2.webm",
+      "sourceStartSeconds": 6.912,
+      "sourceEndSeconds": 12.156,
+      "speed": 1,
+      "durationSeconds": 5.244000000000001,
+      "caption": "首次创作 / 上传 WebP 图片与 TXT、JSON 规则 · 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "03.mp4",
+      "source": "create-97c80a04-c41d-4cbd-9808-bb7ce5d5f7f2.webm",
+      "sourceStartSeconds": 12.156,
+      "sourceEndSeconds": 138.479,
+      "speed": 3.324289473684211,
+      "durationSeconds": 38.0,
+      "caption": "首次创作 / 真实模型生成与实时协作 · 3.32× 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "04.mp4",
+      "source": "create-97c80a04-c41d-4cbd-9808-bb7ce5d5f7f2.webm",
+      "sourceStartSeconds": 138.479,
+      "sourceEndSeconds": 147.709,
+      "speed": 1,
+      "durationSeconds": 9.22999999999999,
+      "caption": "首次创作 / 草稿试玩、胜利与重新开始 · 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "05.mp4",
+      "source": "create-97c80a04-c41d-4cbd-9808-bb7ce5d5f7f2.webm",
+      "sourceStartSeconds": 147.709,
+      "sourceEndSeconds": 157.13,
+      "speed": 1,
+      "durationSeconds": 9.420999999999992,
+      "caption": "首次创作 / 显式发布与匿名远端试玩 · 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "06.mp4",
+      "source": "iterate-721a1dbe-4240-4215-9532-35a5bd803347.webm",
+      "sourceStartSeconds": 4.774,
+      "sourceEndSeconds": 9.657,
+      "speed": 1,
+      "durationSeconds": 4.883,
+      "caption": "基于公开版本迭代 / 基于已发布 v1 的真实修改要求 · 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "07.mp4",
+      "source": "iterate-721a1dbe-4240-4215-9532-35a5bd803347.webm",
+      "sourceStartSeconds": 9.657,
+      "sourceEndSeconds": 60.309,
+      "speed": 1.3329473684210527,
+      "durationSeconds": 38.0,
+      "caption": "基于公开版本迭代 / 真实模型生成与实时协作 · 1.33× 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "08.mp4",
+      "source": "iterate-721a1dbe-4240-4215-9532-35a5bd803347.webm",
+      "sourceStartSeconds": 60.309,
+      "sourceEndSeconds": 68.935,
+      "speed": 1,
+      "durationSeconds": 8.626000000000005,
+      "caption": "基于公开版本迭代 / 草稿试玩、胜利与重新开始 · 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "09.mp4",
+      "source": "iterate-721a1dbe-4240-4215-9532-35a5bd803347.webm",
+      "sourceStartSeconds": 68.935,
+      "sourceEndSeconds": 71.296,
+      "speed": 1,
+      "durationSeconds": 2.361000000000004,
+      "caption": "基于公开版本迭代 / 显式发布与匿名远端试玩 · 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "10.mp4",
+      "source": "iterate-721a1dbe-4240-4215-9532-35a5bd803347.webm",
+      "sourceStartSeconds": 71.296,
+      "sourceEndSeconds": 84.512,
+      "speed": 1,
+      "durationSeconds": 13.215999999999994,
+      "caption": "基于公开版本迭代 / 旧版保留与版本切换 · 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "11.mp4",
+      "source": "terminal-restart.webm",
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 25,
+      "speed": 1,
+      "durationSeconds": 25.0,
+      "caption": "人工反馈复验 / 点击开始、Enter 重开、点击再试一次 · 实际录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "12.mp4",
+      "source": "repair.png",
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 16,
+      "speed": 1,
+      "durationSeconds": 16.0,
+      "caption": "自愈证据 / 明确标注的故障注入及实际 Repairer 修改",
+      "kind": "evidence_card"
+    },
+    {
+      "file": "13.mp4",
+      "source": "outro.png",
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 22,
+      "speed": 1,
+      "durationSeconds": 22.0,
+      "caption": "完整材料 / 可访问源码、实际证据与复现命令",
+      "kind": "evidence_card"
+    }
+  ]
+}

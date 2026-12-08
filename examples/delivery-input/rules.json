@@ -1,0 +1,25 @@
+{
+  "title": "星晶信使",
+  "viewport": {
+    "width": 960,
+    "height": 600
+  },
+  "start": {
+    "x": 140,
+    "y": 300
+  },
+  "target": {
+    "x": 680,
+    "y": 300
+  },
+  "scoreToWin": 1,
+  "timeLimitSeconds": 60,
+  "controls": [
+    "Enter",
+    "ArrowRight",
+    "ArrowLeft",
+    "ArrowUp",
+    "ArrowDown"
+  ],
+  "restart": "使用舞台重新开始，清空分数和结算状态"
+}

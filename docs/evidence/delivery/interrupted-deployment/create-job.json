@@ -1,0 +1,21 @@
+{
+  "jobId": "0a4ec6d9-ed37-4ca2-9f04-54f46db507b1",
+  "gameId": "31b94431-addb-4df7-ac9b-7d5f1ca65358",
+  "versionId": "fa9f4f7a-b042-469f-b357-458aedec8c1e",
+  "status": "failed",
+  "baseVersionId": null,
+  "stage": "planning",
+  "historyFrom": null,
+  "cancelRequested": false,
+  "deadlineAt": "2026-12-08T08:57:31.227Z",
+  "createdAt": "2026-12-08T08:47:31.227Z",
+  "finishedAt": "2026-12-08T08:47:36.490Z",
+  "modelCalls": 1,
+  "repairCount": 0,
+  "errorCode": "worker_stopping",
+  "errorSummary": "执行器已停止，请重试任务",
+  "usage": {
+    "reportedTokens": 0,
+    "unknownRequests": 1
+  }
+}

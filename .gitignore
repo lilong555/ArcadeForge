@@ -9,3 +9,6 @@ test-results/
 *.log
 .local/
 ArcadeForge_v2_工程文档包.zip
+delivery/release.json
+__pycache__/
+*.pyc

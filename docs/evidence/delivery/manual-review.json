@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-08T08:43:49.511824+00:00",
+  "kind": "user_reported_acceptance",
+  "oauth": {
+    "provider": "github",
+    "result": "用户回复「登陆成功」"
+  },
+  "moonGreenhouse": {
+    "firstPlay": "用户截图：种晶 6/6，碰撞 0/3，剩余 29 秒",
+    "reportedIssue": "结算后鼠标点击与 Enter 重开失效",
+    "retest": "用户回复「ok了」，确认刷新后重开正常"
+  },
+  "otherGames": "已完成自动化试玩；本轮未收到其他游戏的独立人工签收"
+}

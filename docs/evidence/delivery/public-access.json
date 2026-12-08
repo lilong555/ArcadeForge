@@ -1,0 +1,16 @@
+{
+  "kind": "cloud_delivery_page_browser",
+  "at": "2026-12-08T08:59:33.955Z",
+  "origin": "https://arcade.liyinlong.me",
+  "githubLoginVisible": true,
+  "video": {
+    "duration": 206.6,
+    "played": true,
+    "seekToSeconds": 200,
+    "rangeStatus": 206
+  },
+  "mobileWidth": 390,
+  "mobileNoOverflow": true,
+  "runtimeBusinessRoute": 404,
+  "errors": []
+}

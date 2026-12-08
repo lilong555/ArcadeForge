@@ -1,0 +1,21 @@
+{
+  "jobId": "8136691e-2cf9-4a9e-bfdf-c6caab8ca5bc",
+  "gameId": "b179520a-8e7f-4df0-8a8b-65af5bc6ef7b",
+  "versionId": "3265b2e5-f299-4bc1-8a5c-788257645722",
+  "status": "failed",
+  "baseVersionId": null,
+  "stage": "planning",
+  "historyFrom": null,
+  "cancelRequested": false,
+  "deadlineAt": "2026-12-08T08:48:11.834Z",
+  "createdAt": "2026-12-08T08:38:11.834Z",
+  "finishedAt": "2026-12-08T08:38:27.604Z",
+  "modelCalls": 5,
+  "repairCount": 0,
+  "errorCode": "role_budget",
+  "errorSummary": "architect 未在预算内完成交接",
+  "usage": {
+    "reportedTokens": 10566,
+    "unknownRequests": 0
+  }
+}

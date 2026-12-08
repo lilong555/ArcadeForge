@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ArcadeForge 云端演示、完整视频、公开源码与验收材料。">
+  <title>ArcadeForge · 交付</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;background:#10101a;color:#eeeaf8}
+    *{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:48px 24px 64px}
+    header{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:48px}a{color:#c5b5ff;text-underline-offset:5px}nav{display:flex;gap:24px;flex-wrap:wrap}
+    .brand{font-weight:700;letter-spacing:-.5px;font-size:23px;text-decoration:none;color:#eeeaf8}.eyebrow{color:#b7a0f6;font-size:14px;letter-spacing:2px}
+    h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px;margin:12px 0 18px}p{line-height:1.85;color:#c0bbce;max-width:850px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 34px}.button{padding:12px 20px;border:1px solid #4c4262;border-radius:10px;text-decoration:none;background:#252034;font-weight:600}.primary{background:#c4b2fb;color:#171126;border-color:#c4b2fb}
+    video{display:block;width:100%;max-height:740px;background:#08080f;border:1px solid #373040;border-radius:14px}.caption{font-size:14px;margin:12px 0 32px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#191723;border:1px solid #343040;border-radius:14px;padding:22px}.card h2{font-size:19px;margin:0 0 12px}.card p{font-size:14px;margin:0}.card strong{color:#e2dcf3}
+    footer{border-top:1px solid #343040;margin-top:40px;padding-top:24px;font-size:14px;color:#aaa2bc}code{overflow-wrap:anywhere;color:#dad2eb}a:focus-visible{outline:3px solid #ad8fff;outline-offset:5px}
+    @media(max-width:700px){main{padding:28px 18px 44px}header{align-items:flex-start;flex-direction:column;margin-bottom:32px}.grid{grid-template-columns:1fr}nav{gap:18px}}
+  </style>
+</head>
+<body><main>
+  <header><a class="brand" href="/">✦ ArcadeForge</a><nav aria-label="交付导航"><a href="/">在线试玩</a><a href="https://github.com/lilong555/ArcadeForge">公开源码</a><a href="https://github.com/lilong555/ArcadeForge/blob/delivery-v1/templates/submission.md">提交说明</a></nav></header>
+  <span class="eyebrow">从创意到可分享的游戏</span>
+  <h1>ArcadeForge 交付演示</h1>
+  <p>上传图片与玩法规则，与主创对话，观察真实 Agent 协作，试玩生成的游戏，再发布与迭代。主站和游戏资源使用独立 HTTPS 域名；GitHub 登录已完成真实授权验证。</p>
+  <div class="actions"><a class="button primary" href="/">进入游戏大厅</a><a class="button" href="https://github.com/lilong555/ArcadeForge/tree/delivery-v1">查看交付版本</a><a class="button" href="arcadeforge-demo.mp4" download>下载演示视频</a></div>
+  <video controls preload="metadata" aria-label="ArcadeForge 完整交付演示"><source src="arcadeforge-demo.mp4" type="video/mp4">请<a href="arcadeforge-demo.mp4">下载演示视频</a>。</video>
+  <p class="caption">实际云端录屏，含多模态生成、试玩、发布、多轮修改、旧版保留与结算重开。加速片段在画面中标注倍速，修复证据注明故障注入来源。</p>
+  <div class="grid">
+    <section class="card"><h2>完整源码与复现</h2><p>公开 Git 仓库、六篇系统文档、Compose 配置及文档同步 Skill。清洁数据卷启动自动完成迁移、建桶和三款示例导入。</p></section>
+    <section class="card"><h2>实际验收</h2><p><strong>15 项单测、13 项浏览器测试、4 项 Verifier、7 个数据库场景</strong>。保留真实模型、自动修复、冷启动、重启与云端运行证据。</p></section>
+    <section class="card"><h2>评审入口</h2><p>访客直接试玩；创作使用获准账户。完整完成度、样例来源、人工签收、Mock 标记和一周计划见<a href="https://github.com/lilong555/ArcadeForge/blob/delivery-v1/templates/submission.md">最终提交说明</a>。</p></section>
+  </div>
+  <footer>主站 <code>arcade.liyinlong.me</code> · 游戏资源 <code>games.liyinlong.me</code><br><a href="release.json">版本与视频摘要</a> · <a href="https://github.com/lilong555/ArcadeForge/tree/delivery-v1/docs/evidence/delivery">完整验收证据</a></footer>
+</main></body></html>
