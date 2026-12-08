@@ -2,11 +2,13 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import type { ChatAttachment, ChatMessage, CreateJobRequest, CreateJobResponse, GameSpec, HistoryStart, JobStage, PreviewAccess, SSEEvent } from '@arcadeforge/contracts';
+import { limits } from '@arcadeforge/contracts';
 import { api, ApiError, post, problem } from './api.js';
 import type { Game } from './api.js';
 import { Scene } from './scene.js';
 import { CrewDialog } from './crew.js';
 import { createJobPath, draftKey, readCreateEntry, readSession, rememberCreateEntry, writeSession } from './create-session.js';
+import { CreationSteps, Gamepad } from './ui.js';
 
 type Attachment = ChatAttachment;
 interface DraftContent { message: string; attachments: Attachment[]; usage: string }
@@ -20,7 +22,11 @@ interface Job extends CreateJobResponse { stage: JobStage | null; cancelRequeste
   baseVersionId?: string | null; baseVersionNo?: number | null; historyFrom?: HistoryStart | null; gameTitle?: string; requestExcerpt?: string; createdAt?: string }
 const jobText = { pending: '等待创作', running: '创作中', succeeded: '草稿可试玩', failed: '生成失败', canceled: '已停止' };
 const milestones = ['正在构思玩法', '正在制作游戏', '正在准备试玩'];
-const ideas = ['做一个躲陨石的太空游戏', '做一个翻转花灯的解谜游戏', '做一个靠跳跃收集星星的游戏'];
+const ideas = [
+  { title: '太空闪避', detail: '驾驶飞船，穿过陨石带', message: '做一个躲陨石的太空游戏，用方向键驾驶飞船，收集星星得分，坚持 60 秒获胜。' },
+  { title: '花灯解谜', detail: '翻转花灯，点亮整片夜空', message: '做一个翻转花灯的解谜游戏，点击花灯时切换自己和相邻花灯的亮暗，在限定步数内点亮全部花灯。' },
+  { title: '星星跳跃', detail: '把握时机，跃向下一颗星', message: '做一个靠跳跃收集星星的游戏，点击画面或按空格跳跃，避开障碍，收集 10 颗星星获胜。' },
+];
 const stageMilestone: Record<JobStage, number> = { ingesting: 0, planning: 0, building: 1, static_check: 2,
   browser_check: 2, visual_review: 2, repairing: 2, uploading: 2, finalizing: 2 };
 const completed: Partial<Record<SSEEvent['kind'], Job['status']>> = {
@@ -120,6 +126,11 @@ export function CreateWorkspace({ userId }: { userId: string }) {
   const [previewReload, setPreviewReload] = useState(0);
   const [createEnabled, setCreateEnabled] = useState<boolean>();
   const [uploading, setUploading] = useState(false);
+  const uploadBusy = useRef(false);
+  const [uploadStatus, setUploadStatus] = useState('');
+  const [attachmentError, setAttachmentError] = useState('');
+  const [dragging, setDragging] = useState(false);
+  const dragDepth = useRef(0);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [publication, setPublication] = useState(false);
@@ -129,6 +140,9 @@ export function CreateWorkspace({ userId }: { userId: string }) {
   const mounted = useRef(false);
   const stagePanel = useRef<HTMLElement>(null);
   const composeInput = useRef<HTMLTextAreaElement>(null);
+  const chatLog = useRef<HTMLDivElement>(null);
+  const followChat = useRef(true);
+  const publishTitle = useRef<HTMLInputElement>(null);
   const ready = versions.find(item => item.id === selected && item.status === 'ready');
 
   const refresh = useCallback(async (preferredVersion?: string) => {
@@ -190,6 +204,12 @@ export function CreateWorkspace({ userId }: { userId: string }) {
     mounted.current = true;
     return () => { mounted.current = false; };
   }, []);
+
+  useEffect(() => { followChat.current = true; }, [requestedJob]);
+  useEffect(() => {
+    if (followChat.current && chatLog.current) chatLog.current.scrollTop = chatLog.current.scrollHeight;
+  }, [messages, job?.stage, job?.status]);
+  useEffect(() => { if (publication) publishTitle.current?.focus(); }, [publication]);
   useEffect(() => {
     let current = true;
     void api<{ createEnabled: boolean }>('/config').then(data => { if (current) setCreateEnabled(data.createEnabled); }).catch(error => { if (current) setError(problem(error)); });
@@ -317,16 +337,36 @@ export function CreateWorkspace({ userId }: { userId: string }) {
   }
 
   async function uploadSelected(files: FileList | File[]) {
-    if (uploading || submitting || !files.length) return;
-    setError('');
+    if (uploadBusy.current || submitting || busy || !createEnabled || !files.length) return;
+    setAttachmentError('');
+    setUploadStatus('');
+    const selectedFiles = Array.from(files);
+    let images = composerRef.current.attachments.filter(attachment => attachment.kind === 'image').length;
+    let documents = composerRef.current.attachments.filter(attachment => attachment.kind === 'document').length;
+    for (const file of selectedFiles) {
+      const document = /\.(md|txt|json)$/i.test(file.name);
+      if (!document && !/\.(png|jpe?g|webp)$/i.test(file.name)) {
+        setAttachmentError(`「${file.name}」格式暂未支持。请选择 PNG、JPEG、WebP 图片或 MD、TXT、JSON 文档。`); return;
+      }
+      if (!file.size || file.size > (document ? limits.documentBytes : limits.imageBytes)) {
+        setAttachmentError(`「${file.name}」${file.size ? `超过大小限制：${document ? '文档最大 256 KiB' : '图片最大 5 MiB'}` : '内容为空'}，请选择其他文件。`); return;
+      }
+      if (document) documents++; else images++;
+    }
+    if (images > limits.imageCount || documents > limits.documentCount) {
+      setAttachmentError(`每次创作最多添加 ${limits.imageCount} 张图片和 ${limits.documentCount} 份文档，请减少文件后重试。`); return;
+    }
+    uploadBusy.current = true;
     setUploading(true);
     try {
-      for (const file of Array.from(files).slice(0, 8 - attachments.length)) {
+      for (const [index, file] of selectedFiles.entries()) {
+        if (mounted.current) setUploadStatus(`正在上传 ${index + 1}/${selectedFiles.length}：${file.name}`);
         const attachment = await upload(file, /\.(md|txt|json)$/i.test(file.name) ? '玩法规则' : usage);
-        updateComposer(previous => ({ ...previous, attachments: [...previous.attachments, attachment].slice(0, 8) }));
+        updateComposer(previous => ({ ...previous, attachments: [...previous.attachments, attachment] }));
       }
-    } catch (error) { setError(problem(error)); }
-    finally { setUploading(false); }
+      if (mounted.current) setUploadStatus(`已添加 ${selectedFiles.length} 个附件`);
+    } catch (error) { if (mounted.current) { setAttachmentError(problem(error)); setUploadStatus('可重新添加剩余文件，附件列表中的素材会继续保留。'); } }
+    finally { uploadBusy.current = false; if (mounted.current) setUploading(false); }
   }
 
   async function send(retryOfJobId?: string) {
@@ -373,7 +413,7 @@ export function CreateWorkspace({ userId }: { userId: string }) {
     finally { setSubmitting(false); }
   }
 
-  if (entering) return <main className="shell create-page">
+  if (entering) return <main id="main-content" tabIndex={-1} className="shell create-page">
     {error ? <div className="notice" role="alert"><p>{error}</p><button className="button subtle" onClick={() => { setError(''); void refresh(); }}>重试</button></div>
       : <div className="notice" role="status">正在打开创作台…</div>}
   </main>;
@@ -383,15 +423,17 @@ export function CreateWorkspace({ userId }: { userId: string }) {
     ? <JobProgress job={job} reconnecting={reconnecting} submitting={submitting || !createEnabled || Boolean(composer.history) || Boolean(otherActiveJob)}
       stop={() => void stopJob(job.jobId)} retry={() => void send(job.jobId)} /> : null;
 
-  return <main className="shell create-page">
-    <header className="create-heading"><h1>{game?.status === 'published' ? game.title : '创作台'}</h1>
+  return <main id="main-content" tabIndex={-1} className="shell create-page">
+    <header className="create-heading"><div><h1>{game?.status === 'published' ? game.title : '创作台'}</h1><p>从一个点子开始，边玩边打磨。</p></div>
       {gameId && <Link className="button subtle" to="/create?new=1">新建游戏</Link>}
     </header>
+    <CreationSteps compact current={publication || (ready && ready.id === game?.publishedVersionId) ? 2 : ready || busy ? 1 : 0} />
+    <nav className="studio-jump" aria-label="创作区域"><a href="#studio-conversation">编写玩法</a><a href="#studio-stage">查看草稿{ready ? ` v${ready.versionNo}` : ''}</a></nav>
     {createEnabled === false && <div className="notice">本环境的创作模型尚未配置。已发布游戏仍可试玩。</div>}
     {error && <div className="notice error-inline" role="alert">{error}</div>}
     {crewOpen && job && <CrewDialog key={job.jobId} jobId={job.jobId} status={job.status} close={() => setCrewOpen(false)} />}
     <div className="studio">
-      <section className="conversation" aria-label="创作对话">
+      <section id="studio-conversation" tabIndex={-1} className="conversation" aria-label="创作对话">
         <header className="studio-panel-header">
           <h2>主创对话</h2>
           <div className="crew-tools">
@@ -399,13 +441,16 @@ export function CreateWorkspace({ userId }: { userId: string }) {
             <CreateHistory jobs={jobs} selectedJobId={currentJobId} onSelect={cancelHistory} />
           </div>
         </header>
-        <div className="chat-log" aria-label="聊天记录">
-          {messages.length === 0 && <div className="chat-empty"><span aria-hidden="true">✦</span><strong>想做什么游戏？</strong><p>说一个点子，主创会安排团队把它变成可玩的游戏。</p>
+        <div ref={chatLog} className="chat-log" aria-label="聊天记录" onScroll={event => {
+          const element = event.currentTarget;
+          followChat.current = element.scrollHeight - element.scrollTop - element.clientHeight < 72;
+        }}>
+          {messages.length === 0 && <div className="chat-empty"><strong>想做什么游戏？</strong><p>从一个点子开始，也可以选个灵感再改写。</p>
             {!gameId && !message.trim() && <div className="idea-starters">{ideas.map(idea =>
-              <button key={idea} type="button" className="button subtle" onClick={() => {
-                updateComposer(previous => ({ ...previous, message: idea }));
+              <button key={idea.title} type="button" className="button subtle" onClick={() => {
+                updateComposer(previous => ({ ...previous, message: idea.message }));
                 composeInput.current?.focus();
-              }}>{idea}</button>)}</div>}
+              }}><strong>{idea.title}</strong><span>{idea.detail}</span></button>)}</div>}
           </div>}
           {messages.map(item => <Fragment key={item.id}><article className={`chat-message ${item.role}`} data-history-selected={composer.history?.messageId === item.id || undefined}
             aria-label={`${item.role === 'user' ? '你的要求' : '主创回复'}${item.versionNo ? ` · v${item.versionNo}` : ''}`}>
@@ -427,8 +472,11 @@ export function CreateWorkspace({ userId }: { userId: string }) {
           </article>{item.id === jobMessage?.id && progress}</Fragment>)}
           {!jobMessage && progress}
         </div>
-        <form className="composer" onSubmit={event => { event.preventDefault(); void send(); }} onDragOver={event => event.preventDefault()}
-          onDrop={event => { event.preventDefault(); if (createEnabled && !busy) void uploadSelected(event.dataTransfer.files); }}>
+        <form className="composer" data-dragging={dragging || undefined} onSubmit={event => { event.preventDefault(); void send(); }}
+          onDragEnter={event => { event.preventDefault(); if (event.dataTransfer.types.includes('Files') && createEnabled && !busy && !uploading && !submitting) { dragDepth.current++; setDragging(true); } }}
+          onDragOver={event => event.preventDefault()} onDragLeave={() => { dragDepth.current = Math.max(0, dragDepth.current - 1); if (!dragDepth.current) setDragging(false); }}
+          onDrop={event => { event.preventDefault(); dragDepth.current = 0; setDragging(false); void uploadSelected(event.dataTransfer.files); }}>
+          {dragging && <div className="drop-hint">松开以添加图片或规则文档</div>}
           {composer.history ? <section className="composer-history" aria-label="历史创作起点">
             <div><strong>{composer.history.mode === 'edit' ? '编辑历史要求' : '从这次回复继续'}{composer.history.sourceVersionNo ? ` · v${composer.history.sourceVersionNo}` : ''}</strong></div>
             <p className="history-excerpt">{composer.history.excerpt}</p>
@@ -436,13 +484,24 @@ export function CreateWorkspace({ userId }: { userId: string }) {
           </section> : ready && <p className="composer-base">基于 v{ready.versionNo} · {ready.gameSpec?.title || game?.title}
             {versions.some(version => version.status === 'ready' && version.versionNo > ready.versionNo) && <button type="button" className="button text-button"
               onClick={() => selectVersion(versions.filter(version => version.status === 'ready').sort((a, b) => b.versionNo - a.versionNo)[0].id)}>使用最新草稿</button>}</p>}
-          <label className="composer-field">玩法说明<textarea ref={composeInput} value={message} onChange={event => updateComposer(previous => ({ ...previous, message: event.target.value }))} maxLength={12000} placeholder="你想玩一款什么样的游戏？" rows={4} required/></label>
+          <label className="composer-field">玩法说明<textarea name="message" autoComplete="off" aria-describedby="composer-hint" ref={composeInput} value={message}
+            onChange={event => updateComposer(previous => ({ ...previous, message: event.target.value }))}
+            onKeyDown={event => {
+              if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                if (createEnabled && message.trim() && !busy && !submitting && !uploading) event.currentTarget.form?.requestSubmit();
+              }
+            }} maxLength={12000} placeholder="例如：驾驶飞船躲开陨石，收集 10 颗星星获胜…" rows={4} required/></label>
           {otherActiveJob && <p className="composer-base">创作任务正在进行，完成后可提交。<Link to={createJobPath(otherActiveJob.gameId, otherActiveJob.jobId)}>查看进度 ↗</Link></p>}
-          {attachments.length > 0 && <ul className="attachment-list">{attachments.map(attachment => <li key={attachment.assetId}>
-            <span>{attachment.originalName}</span><button type="button" className="button text-button" onClick={() => updateComposer(previous => ({ ...previous, attachments: previous.attachments.filter(item => item.assetId !== attachment.assetId) }))}>移除</button>
+          {attachments.length > 0 && <ul className="attachment-list" aria-label="已添加附件">{attachments.map(attachment => <li key={attachment.assetId}>
+            {attachment.kind === 'image' ? <img src={`/api/assets/${attachment.assetId}/content`} alt="" width="40" height="40" /> : <span className="attachment-file" aria-hidden="true">文</span>}
+            <div><a href={`/api/assets/${attachment.assetId}/content`} target="_blank" rel="noreferrer">{attachment.originalName}</a><span>{attachment.usage}</span></div>
+            <button type="button" className="button text-button" disabled={submitting} aria-label={`移除 ${attachment.originalName}`} onClick={() => { setUploadStatus(''); updateComposer(previous => ({ ...previous, attachments: previous.attachments.filter(item => item.assetId !== attachment.assetId) })); }}>移除</button>
           </li>)}</ul>}
+          {uploadStatus && <p className="upload-status" role="status">{uploadStatus}</p>}
+          {attachmentError && <p id="attachment-error" className="error-inline" role="alert">{attachmentError}</p>}
           <div className="composer-tools"><label className="file-picker button subtle">{uploading ? '上传中…' : '添加附件'}
-            <input type="file" multiple disabled={!createEnabled || uploading || submitting || busy || attachments.length >= 8}
+            <input type="file" multiple aria-invalid={Boolean(attachmentError)} aria-describedby={`attachment-hint${attachmentError ? ' attachment-error' : ''}`} disabled={!createEnabled || uploading || submitting || busy || attachments.length >= limits.imageCount + limits.documentCount}
               accept=".png,.jpeg,.jpg,.webp,.md,.txt,.json" onChange={event => { const files = Array.from(event.target.files ?? []); event.target.value = ''; void uploadSelected(files); }} />
           </label><select aria-label="图片用途" title="图片用途" value={usage} onChange={event => updateComposer(previous => ({ ...previous, usage: event.target.value }))}>
             <option>参考素材</option><option>作为游戏内贴图</option><option>风格参考</option>
@@ -452,9 +511,10 @@ export function CreateWorkspace({ userId }: { userId: string }) {
               <button className="button primary" disabled={!createEnabled || !message.trim() || busy || submitting || uploading}>{submitting ? '正在发送…'
                 : composer.history?.mode === 'edit' ? '保存并重新生成' : composer.history ? '继续创作' : '发送创作'}</button>
             </div></div>
+          <div className="composer-hints"><p id="composer-hint">Enter 换行 · Ctrl / ⌘ + Enter 发送</p><details><summary>附件说明</summary><p id="attachment-hint">支持拖放。最多 5 张 PNG / JPEG / WebP 图片（每张 5 MiB），3 份 MD / TXT / JSON 文档（每份 256 KiB）。</p></details></div>
         </form>
       </section>
-      <section className="studio-stage" ref={stagePanel} tabIndex={-1} aria-label="草稿舞台">
+      <section id="studio-stage" className="studio-stage" ref={stagePanel} tabIndex={-1} aria-label="草稿舞台">
         <header className="studio-panel-header"><h2>草稿舞台</h2>{versions.length > 0 && <label>版本 <select value={selected} disabled={Boolean(composer.history)} onChange={event => selectVersion(event.target.value)}>
           <option value="" disabled>选择可玩版本</option>{versions.map(version => <option value={version.id} key={version.id} disabled={version.status !== 'ready'}>
             {`v${version.versionNo} · ${version.id === game?.publishedVersionId ? '已发布' : version.status === 'ready' ? '草稿' : version.status === 'failed' ? '失败' : '生成中'}`}
@@ -462,15 +522,16 @@ export function CreateWorkspace({ userId }: { userId: string }) {
         </select></label>}</header>
         <div className="studio-stage-body">
           {gameId && preview && preview.versionId === selected ? <Scene key={selected} gameId={gameId} access={preview.access} />
-            : <div className="studio-empty"><p>{previewError || (ready ? '加载当前草稿…' : composer.history && !composer.history.baseVersionId ? '这次从最初的创意开始，生成后在这里试玩。' : '草稿完成后可在这里试玩。')}</p>
+            : <div className="studio-empty"><Gamepad /><strong>{ready ? '准备你的游戏舞台' : busy ? '创意正在变成游戏' : '你的下一款作品，从这里开始'}</strong><p>{previewError || (ready ? '加载当前草稿…' : composer.history && !composer.history.baseVersionId ? '这次从最初的创意开始，生成后在这里试玩。' : '草稿完成后可在这里试玩。')}</p>
               {previewError && <button className="button subtle" onClick={() => setPreviewReload(value => value + 1)}>重试预览</button>}</div>}
-          {ready && <div className="publish-tools"><button className="button primary" onClick={() => setPublication(value => !value)}>
-            {publication ? '关闭发布表单' : '发布此版本'}</button>{published && <Link to={published} className="button subtle">打开已发布游戏 ↗</Link>}</div>}
-          {publication && ready && <form key={ready.id} className="publication" onSubmit={event => void publish(event)}>
-            <label>游戏标题<input name="title" required maxLength={100} defaultValue={ready.gameSpec?.title ?? game?.title} /></label>
+          {ready && <div className="publish-tools"><button className="button primary" disabled={submitting} aria-expanded={publication} aria-controls="publication-form" onClick={() => setPublication(value => !value)}>
+            {publication ? '关闭发布表单' : '发布此版本'}</button><span className="publish-hint">{ready.id === game?.publishedVersionId ? `v${ready.versionNo} 已在大厅公开` : `试玩满意后，将 v${ready.versionNo} 分享到大厅`}</span></div>}
+          {published && <p className="published-message" role="status">发布成功。<Link to={published}>打开已发布游戏 ↗</Link></p>}
+          {publication && ready && <form id="publication-form" key={ready.id} className="publication" onSubmit={event => void publish(event)}>
+            <label>游戏标题<input ref={publishTitle} name="title" autoComplete="off" required maxLength={100} defaultValue={ready.gameSpec?.title ?? game?.title} /></label>
             <label>简介<textarea name="description" required maxLength={500} defaultValue={ready.gameSpec?.summary ?? game?.description} /></label>
-            <label>标签（用逗号分隔）<input name="tags" defaultValue={game?.tags.join(', ') || ready.gameSpec?.genre} /></label>
-            <button className="button primary" disabled={submitting}>确认公开发布</button>
+            <label>标签（用逗号分隔）<input name="tags" autoComplete="off" defaultValue={game?.tags.join(', ') || ready.gameSpec?.genre} /></label>
+            <button className="button primary" disabled={submitting}>{submitting ? '正在发布…' : '确认公开发布'}</button>
           </form>}
         </div>
       </section>

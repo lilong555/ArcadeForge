@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-12-08T10:13:07.954073+00:00",
+  "sources": [
+    {
+      "name": "Anthropic frontend-design",
+      "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+      "gitBlob": "a5333457c414d20d625f307df945842c0952ecc3",
+      "applied": [
+        "真实游戏主视觉",
+        "层级与明确操作",
+        "空态引导",
+        "桌面与手机截图复核"
+      ]
+    },
+    {
+      "name": "Vercel web-design-guidelines",
+      "url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md",
+      "gitBlob": "6e67f6e080d104973fe89a7903464c74d980edca",
+      "rulesUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/references/command.md",
+      "rulesGitBlob": "3eb3a212b7b89493922ea418489d4c6f67ae8bd5",
+      "applied": [
+        "跳过导航与焦点",
+        "表单与异步反馈",
+        "图片尺寸及加载优先级",
+        "触控与减少动态效果",
+        "分页请求及恢复"
+      ]
+    }
+  ],
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "unit": {
+      "passed": 15
+    },
+    "build": "passed",
+    "composeWeb": "passed",
+    "playwright": {
+      "passed": 17,
+      "durationSeconds": 53.4
+    }
+  },
+  "evidenceTypes": {
+    "liveServices": [
+      "注册与会话",
+      "PNG 与规则文档上传、私有读取、刷新恢复",
+      "公开游戏加载、操作与重开"
+    ],
+    "mock": [
+      "分页失败与重复响应",
+      "OAuth 入口与失败登录反馈",
+      "创作开关和发送失败；调用被拦截以验证快捷键与草稿保留"
+    ],
+    "modelGeneration": "本轮界面验收未发起模型任务；已交付模型运行证据位于 ../delivery。"
+  },
+  "files": {
+    "checks": "checks.json",
+    "screenshots": "screenshots.json",
+    "browserOutput": "e2e.txt"
+  },
+  "cloud": {
+    "result": "passed",
+    "details": "cloud.json",
+    "screenshots": [
+      "cloud-home.png",
+      "cloud-home-mobile.png",
+      "cloud-auth.png",
+      "cloud-create.png",
+      "cloud-create-mobile.png"
+    ],
+    "deployedWebImage": "sha256:0c524368af80d4b3b4a02f8bdcdd36e05d092ec369fc6f6caaa8d4882770bc24",
+    "publicGamesLoadedAndRestarted": 4,
+    "servicesRunning": 7,
+    "creatorLoginAndDraftRestore": true,
+    "staticAssetsMatchLocalBuild": true
+  }
+}

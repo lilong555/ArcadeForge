@@ -1,0 +1,48 @@
+{
+  "origin": "https://arcade.liyinlong.me",
+  "checkedAt": "2026-12-08T10:14:26.631Z",
+  "connection": "正式域名与 TLS；容器浏览器经受限 CONNECT 代理及 SSH 隧道访问同一 Caddy 443 入口",
+  "games": [
+    {
+      "title": "星晶信使",
+      "id": "742b4b71-7e55-4ed8-9881-4c99d60fffef",
+      "ready": true,
+      "restart": true
+    },
+    {
+      "title": "月壤温室",
+      "id": "e89decc9-3624-42c3-9274-a52876e40566",
+      "ready": true,
+      "restart": true
+    },
+    {
+      "title": "星轨花园",
+      "id": "0bdff515-95ee-43b0-8e20-546ec747529a",
+      "ready": true,
+      "restart": true
+    },
+    {
+      "title": "霓虹快递",
+      "id": "775e04de-4fd2-43ec-8394-759961af535f",
+      "ready": true,
+      "restart": true
+    }
+  ],
+  "pageErrors": [],
+  "assets": [
+    {
+      "path": "/assets/index-ZTfoPcjh.js",
+      "sha256": "89fceaa07809c2bcd8be2b5b6d5554198cea345d2f382aff02455c953c1613c8",
+      "matchesLocalBuild": true
+    },
+    {
+      "path": "/assets/index-SMYc6-Ds.css",
+      "sha256": "04abf3f9f2e479d70133dcbb40475a32f7a4900f49c2c4eabb40f4f5e94252a3",
+      "matchesLocalBuild": true
+    }
+  ],
+  "githubEntryVisible": true,
+  "creatorLoginAndDraftRestore": true,
+  "mobileStageNavigation": true,
+  "modelJobsSubmitted": 0
+}

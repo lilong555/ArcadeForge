@@ -1,0 +1,37 @@
+{
+  "capturedAt": "2026-12-08T10:12:15.678Z",
+  "environment": "local Compose; actual API, PostgreSQL and RustFS; no model job submitted",
+  "screenshots": [
+    "home.png",
+    "home-mobile.png",
+    "auth.png",
+    "create.png",
+    "create-mobile.png",
+    "attachments-mobile.png",
+    "attachments.png"
+  ],
+  "overflow": [
+    {
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440
+    }
+  ],
+  "touchAuthOverflow": false,
+  "pageErrors": []
+}

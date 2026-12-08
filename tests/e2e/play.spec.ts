@@ -132,7 +132,7 @@ test('账户注册、刷新会话、退出和跨来源写请求', async ({ page,
   const email = `play-${crypto.randomUUID()}@localhost`;
   await page.getByLabel('昵称').fill('   ');
   await page.getByLabel('邮箱').fill(email.toUpperCase());
-  await page.getByLabel('密码').fill('Local-Arcade-Pass-23');
+  await page.getByLabel('密码', { exact: true }).fill('Local-Arcade-Pass-23');
   await page.getByRole('button', { name: '注册', exact: true }).click();
   await expect(page.getByRole('alert')).toHaveText('请输入昵称');
   await page.getByLabel('昵称').fill('本地试玩');
@@ -144,10 +144,10 @@ test('账户注册、刷新会话、退出和跨来源写请求', async ({ page,
   await expect(page.getByRole('link', { name: '登录', exact: true })).toBeVisible();
   await page.goto('/auth?next=%2F');
   await page.getByLabel('邮箱').fill(email);
-  await page.getByLabel('密码').fill('short');
+  await page.getByLabel('密码', { exact: true }).fill('short');
   await page.getByRole('button', { name: '登录', exact: true }).click();
   await expect(page.getByRole('alert')).toHaveText('邮箱或密码有误');
-  await page.getByLabel('密码').fill('Local-Arcade-Pass-23');
+  await page.getByLabel('密码', { exact: true }).fill('Local-Arcade-Pass-23');
   await page.getByRole('button', { name: '登录', exact: true }).click();
   await expect(page.getByRole('button', { name: '退出' })).toBeVisible();
   expect((await request.post('/api/auth/logout', { headers: { Origin: 'https://elsewhere.example' } })).status()).toBe(403);

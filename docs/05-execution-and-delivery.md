@@ -93,6 +93,8 @@ Caddy 从 `docker/Caddyfile` 加载两条域名路由，自动申请并续签 TL
 
 `pnpm lint && pnpm typecheck && pnpm test && pnpm build`；`pnpm test:e2e`；clean-volume Compose E2E。测试实现后补实际命令输出。建议五次里程碑 commit：骨架/远端 Play、Create/Agent/SSE、迭代/版本/发布、失败/遥测/扩展部署、文档/演示；至少三次真实有意义提交，不补造历史。完成度说明和证据模板见 06。
 
+当前前端交互验收包括 15 项单测和 17 项 Playwright 测试，lint、typecheck、build 与 Web Compose 构建均通过。浏览器覆盖分页防重复与原页重试、密码显示和错误焦点、附件真实上传与草稿恢复、输入法组字与快捷发送、320 px 布局，以及既有分支编辑、协作直播、全屏和结算重开。320、390、768、1024、1440 px 的创作页面实测无横向溢出；触控浏览器检查登录布局。分页故障、OAuth 入口和提交失败使用明确标注的 Mock；附件读写使用真实 API、数据库和 RustFS。[检查输出](evidence/interaction-design/checks.json) · [浏览器输出](evidence/interaction-design/e2e.txt) · [截图与视口](evidence/interaction-design/screenshots.json)
+
 ## 4. 4 分 50 秒演示脚本
 
 | 时间 | 展示 | 可验证点 |

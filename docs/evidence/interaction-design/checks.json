@@ -1,0 +1,27 @@
+[
+  {
+    "command": "pnpm lint",
+    "exitCode": 0,
+    "startedAt": "2026-12-08T10:10:49.072199+00:00"
+  },
+  {
+    "command": "pnpm typecheck",
+    "exitCode": 0,
+    "startedAt": "2026-12-08T10:10:50.628770+00:00"
+  },
+  {
+    "command": "pnpm test",
+    "exitCode": 0,
+    "startedAt": "2026-12-08T10:10:56.408505+00:00"
+  },
+  {
+    "command": "pnpm build",
+    "exitCode": 0,
+    "startedAt": "2026-12-08T10:11:00.581415+00:00"
+  },
+  {
+    "command": "docker compose up --build -d --no-deps web",
+    "exitCode": 0,
+    "startedAt": "2026-12-08T10:11:07.985276+00:00"
+  }
+]
