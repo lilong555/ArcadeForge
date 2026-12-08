@@ -2,7 +2,7 @@
 
 ## 1. 研发与产品 Agent 分开
 
-研发工具（Codex、Claude Code、Gemini、Cursor、Open Design、OpenClaw、Hermes、Pi Agent 等按实际使用）负责设计、编码、review、测试、视觉打磨和文档同步。产品运行时 Architect、Builder、Visual Critic、Repairer 由 Worker 真实调用模型。记录研发工具的贡献不能替代产品内 Agent 协作证据。
+研发工具（Codex、Claude Code、Gemini、Cursor、Open Design、OpenClaw、Hermes、Pi Agent 等按实际使用）负责设计、编码、review、测试、视觉打磨和文档同步。产品运行时主创和动态委托的专家由 Worker 真实调用模型。专家职责、工具能力及前序成果引用记录在持久事件中。记录研发工具的贡献不能替代产品内 Agent 协作证据。
 
 ### 分工
 
@@ -41,13 +41,18 @@
 
 ## 4. AI 协作日志与人工 Review
 
-本地交付的研发协作、真实模型请求和测试索引见 [AI 协作记录](evidence/ai-collaboration-log.md) 与 [本地验收记录](evidence/local-validation.md)。本地演示视频保存在仓库证据目录。
+本地交付的研发协作、真实模型请求和测试索引见 [AI 协作记录](evidence/ai-collaboration-log.md) 与 [本地验收记录](evidence/local-validation.md)。本地演示视频保存在仓库证据目录。协作直播的时间轴与成员详情使用实际任务事件；生成可靠性验收分别记录真实失败、受控网络测试和重新生成的草稿。历史消息编辑验收关联来源消息、实际基础版本、分支父链与新产物，数据库合成测试、浏览器 Mock 回归和真实模型运行分别记录。真实任务 `257382ca-0db6-470a-a24f-8a8e47c477de` 编辑第二条要求，从 v1 生成暖橙色飞船的 v6；旧分支、源码摘要与发布指针均经核对。[分支验收数据](evidence/history/validation.json)
+
+玩法验收使用 v6 真实产物复现胜利事件缺失，并由真实任务 `eec2ca6f-e0a1-464d-9718-0d1dcd034106` 生成 v8。独立验证器检查实际胜利与重开，创作台连续两局核对舞台结算和分数，现场详情展示完整的九项检查。角色源码上下文的容量、逐页读取与写入失效由单测覆盖；真实读取循环和成功任务保留各自证据。[试玩验收数据](evidence/gameplay/validation.json)
+
+云端 Demo 为 [https://arcade.liyinlong.me](https://arcade.liyinlong.me)，Runtime 使用独立域名 `https://games.liyinlong.me`。阿里云主机通过 Compose 运行六项服务与 Caddy，公开试玩三款示例，创作采用指定账户。真实任务 `f211d068-d063-4845-b0ab-ef40b3b33b61` 在云端完成生成、两局通关和协作记录验收。[云端生成证据](evidence/cloud/validation.json) · [证书与服务状态](evidence/cloud/runtime.json)
 
 每一阶段记录工具/模型、任务、真实 prompt 或路径、实际代码文件与测试、AI 生成/人工修改的贡献描述、commit 和阻塞。比例是有口径的估算（例如按功能工作包/代码改动与 review 记录），不要用虚构精确百分比。优先审查：
 
 - 需求：真实多模态、对话迭代、用户发布、三示例来源、SSE 与修复轨迹。
 - 架构：无后端生成 JS 执行，Verifier 与业务凭证隔离，Runtime 不暴露业务接口，单 Worker 无重叠副本。
 - 证据：真实模型/工具请求，artifact hash、版本与任务一致，测试日志与代码对应；严禁假成功、隐藏 Mock 或模拟计时。
+- 玩法验收：来源版本、正常输入路径、预期分数或胜负、实际 Runtime 事件与重开结果一致；保留原产物失败复现、新草稿验证和逐步检查，fixture 回归与真实模型任务分开记录。
 - 人工：真正试玩不同游戏、基于已发布版本完成一次迭代，检查视觉和控制；记录人工修复的原因与文件。
 
 ## 5. 最终提交材料

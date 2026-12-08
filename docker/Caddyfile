@@ -1,0 +1,18 @@
+{$APP_ORIGIN} {
+	handle_path /delivery/* {
+		root * /srv/delivery
+		file_server
+	}
+	handle {
+		reverse_proxy web:3000 {
+			flush_interval -1
+		}
+	}
+}
+
+{$RUNTIME_ORIGIN} {
+	reverse_proxy api:4100 {
+		header_up -Cookie
+		header_up -Authorization
+	}
+}

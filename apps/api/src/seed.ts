@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises';
-import { gameSpecSchema } from '@arcadeforge/contracts';
+import { assetPath, editablePath, gameSpecSchema, limits } from '@arcadeforge/contracts';
 import { json } from '@arcadeforge/db';
 import { decodeManifest, digest, makeCandidate, packageBundle, prefixFor, uploadBundle, validateEditable } from '@arcadeforge/runtime';
 import type { Services } from './context.js';
 
-interface Fixture { key: string; gameId: string; versionId: string; file: string; cover: string; tags: string[]; spec: unknown }
+interface Fixture { key: string; gameId: string; versionId: string; previousVersionIds: string[]; file: string; cover: string; tags: string[]; spec: unknown }
 const fixturePath = new URL('../../../examples/fixtures/', import.meta.url);
 
 export async function seedFixtures(services: Services) {
@@ -70,4 +70,45 @@ export async function seedImportedLive(services: Services) {
     [versionId, gameId, evidence.originalVersionNo, prefix, manifestSha256, json(manifest), json(spec), json(evidence.verification), json({ sourceJobId: evidence.sourceJobId, model: evidence.sourceModel })]);
     await client.query(`UPDATE games SET published_version_id=$2,status='published',revision=1,published_at=now() WHERE id=$1`, [gameId, versionId]);
   });
+}
+
+export async function upgradeSeedDisplay({ db, objects }: Services) {
+  const fixtures = JSON.parse(await readFile(new URL('catalog.json', fixturePath), 'utf8')) as Fixture[];
+  const displayUpgrades = fixtures.map(fixture => ({ seedKey: fixture.key, previous: fixture.previousVersionIds, version: fixture.versionId }));
+  displayUpgrades.push({ seedKey: 'live-ed3298d6-d9f6-4384-9d6f-6e72a11216f9', previous: ['cbc855f6-b7ef-4343-9971-c37e746fa051', '425b0579-8de1-4f73-8213-e8a9ae795038', 'fed572f4-dc59-4924-b81f-0424202233f5', '067d1c43-5af1-45c4-85ab-d9ef49f66107'], version: '3912da5f-db7b-48c2-b310-4b4c3e5ed9f9' });
+  for (const { seedKey, previous, version } of displayUpgrades) {
+    const { rows: [source] } = await db.pool.query<{
+      id: string; game_id: string; game_spec: unknown; artifact_prefix: string; manifest_sha256: string; provenance_kind: string; provenance_json: object;
+    }>(`SELECT v.id,v.game_id,v.game_spec,v.artifact_prefix,v.manifest_sha256,v.provenance_kind,v.provenance_json
+      FROM games g JOIN game_versions v ON v.game_id=g.id AND v.id=g.published_version_id
+      WHERE g.seed_key=$1 AND g.status='published' AND v.id=ANY($2::uuid[]) AND v.status='ready' AND v.released_at IS NOT NULL AND v.revoked_at IS NULL`, [seedKey, previous]);
+    if (!source) continue;
+    const base = source.id;
+    const spec = gameSpecSchema.parse(source.game_spec);
+    const manifestBytes = await objects.get(`${source.artifact_prefix}manifest.json`, limits.manifestBytes);
+    const manifest = decodeManifest(manifestBytes, source.manifest_sha256, source.game_id, base);
+    if (source.artifact_prefix !== prefixFor(manifest)) throw new Error(`示例 ${seedKey} 对象前缀不一致`);
+    const files = new Map<string, Buffer>();
+    for (const file of manifest.files) {
+      if (file.path !== manifest.cover && !editablePath.test(file.path) && !assetPath.test(file.path)) continue;
+      const bytes = await objects.get(`${source.artifact_prefix}${file.path}`, file.bytes);
+      if (bytes.length !== file.bytes || digest(bytes) !== file.sha256) throw new Error(`示例 ${seedKey} 文件摘要不一致`);
+      files.set(file.path, bytes);
+    }
+    const cover = files.get(manifest.cover)!;
+    files.delete(manifest.cover);
+    const candidate = await makeCandidate(source.game_id, version, spec, files);
+    const bundle = packageBundle(source.game_id, version, spec, candidate.files, cover);
+    await uploadBundle(objects, bundle);
+    await db.tx(async client => {
+      const current = await client.query(`SELECT 1 FROM games WHERE id=$1 AND published_version_id=$2 AND status='published' FOR UPDATE`, [source.game_id, base]);
+      if (!current.rowCount) return;
+      await client.query(`INSERT INTO game_versions(id,game_id,version_no,base_version_id,status,artifact_prefix,manifest_sha256,manifest_json,game_spec,provenance_kind,provenance_json,released_at)
+        SELECT $1,$2,COALESCE(MAX(version_no),0)+1,$3,'ready',$4,$5,$6::jsonb,$7::jsonb,$8,$9::jsonb,now()
+        FROM game_versions WHERE game_id=$2`,
+      [version, source.game_id, base, bundle.prefix, bundle.manifestHash, json(bundle.manifest), json(spec), source.provenance_kind,
+        json({ ...source.provenance_json, sourceVersionId: base, displayUpgrade: 'terminal_keyboard_and_pointer_restart' })]);
+      await client.query('UPDATE games SET published_version_id=$2,revision=revision+1 WHERE id=$1', [source.game_id, version]);
+    });
+  }
 }

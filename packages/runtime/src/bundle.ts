@@ -51,7 +51,10 @@ export async function makeCandidate(gameId: string, versionId: string, spec: Gam
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="arcadeforge" content="${config}"><title>ArcadeForge Runtime</title><link rel="stylesheet" href="./style.css">${hudStyle}
 <script type="module" src="./runtime-sdk.js"></script></head><body>
-<main id="stage"><canvas id="game" tabindex="0" aria-label="游戏画布"></canvas><div id="hud" aria-live="off"><strong id="hud-title"></strong><span id="hud-body"></span><span id="hud-score" hidden></span><span id="hud-hint"></span></div><button id="sound" type="button" aria-pressed="false">静音</button></main>
+<main id="stage"><canvas id="game" tabindex="0" aria-label="游戏画布"></canvas><div id="hud" aria-live="off"><strong id="hud-title"></strong><span id="hud-body"></span><span id="hud-score" hidden></span><span id="hud-hint"></span></div><button id="sound" type="button" aria-label="静音" aria-pressed="false" title="静音">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="sound-waves" d="M16 9a4.5 4.5 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/>
+</svg></button></main>
 </body></html>`));
   files.set('runtime-sdk.js', await readFile(new URL('runtime-sdk.js', publicPath)));
   files.set('style.css', await readFile(new URL('style.css', publicPath)));

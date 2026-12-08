@@ -1,4 +1,4 @@
-import type { AgentRole, JobStage } from '@arcadeforge/contracts';
+import type { AgentRole, CrewAgent, JobStage } from '@arcadeforge/contracts';
 import { endUnsuccessfulJob, json, writeEvent } from '@arcadeforge/db';
 import type { Database, JobRow } from '@arcadeforge/db';
 import { budget, WorkError } from './model.js';
@@ -79,12 +79,12 @@ export function controlJob(db: Database, job: JobRow, lifetime: AbortSignal) {
   }
 
   return { signal, check, stage, allocate, record, get step() { return step; }, close() { clearInterval(poll); clearTimeout(timeout); },
-    async startRun(role: AgentRole, model: string) {
+    async startRun(role: AgentRole, model: string, agent?: CrewAgent) {
       await check();
       return db.tx(async client => {
-        const { rows: [run] } = await client.query<{ id: string }>(`INSERT INTO agent_runs(job_id,role,status,model,prompt_version)
-          VALUES ($1,$2,'running',$3,'arcadeforge-v2.0') RETURNING id`, [job.id, role, model]);
-        await writeEvent(client, job.id, 'agent_started', `${role} 已开始`, step, { role, model }, run.id);
+        const { rows: [run] } = await client.query<{ id: string }>(`INSERT INTO agent_runs(job_id,role,status,model,prompt_version,output_json)
+          VALUES ($1,$2,'running',$3,'arcadeforge-supervisor-v1',$4::jsonb) RETURNING id`, [job.id, role, model, json({ agent })]);
+        await writeEvent(client, job.id, 'agent_started', `${role} 已开始`, step, { role, model, ...(agent ? { agentId: agent.id } : {}) }, run.id);
         return run.id;
       });
     },

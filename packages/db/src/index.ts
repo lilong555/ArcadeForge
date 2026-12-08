@@ -7,7 +7,7 @@ export type Tx = pg.PoolClient;
 export type Database = ReturnType<typeof createDatabase>;
 export const json = (value: unknown) => JSON.stringify(value);
 
-const migrations = ['001_initial.sql'];
+const migrations = ['001_initial.sql', '002_coordinator_role.sql', '003_conversation_branches.sql'];
 
 export function createDatabase(connectionString: string) {
   const pool = new pg.Pool({ connectionString, connectionTimeoutMillis: 4000, max: 12 });

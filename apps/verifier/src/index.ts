@@ -1,7 +1,7 @@
 import fastify from 'fastify';
 import { chromium } from 'playwright';
 import { z } from 'zod';
-import { actionSchema, limits, payloadPath, sha256, uuid } from '@arcadeforge/contracts';
+import { limits, payloadPath, sha256, testActionsSchema, uuid } from '@arcadeforge/contracts';
 import { verifyCandidate } from './verify.js';
 
 const sandbox = process.env.VERIFIER_CHROMIUM_SANDBOX !== 'false';
@@ -9,7 +9,7 @@ const app = fastify({ logger: { level: process.env.LOG_LEVEL ?? 'info' }, disabl
   bodyLimit: Math.ceil(limits.payloadBytes * 4 / 3) + 64 * 1024,
 });
 const schema = z.strictObject({
-  candidateHash: sha256, gameId: uuid, versionId: uuid, actions: z.array(actionSchema).max(8),
+  candidateHash: sha256, gameId: uuid, versionId: uuid, actions: testActionsSchema,
   viewport: z.strictObject({ width: z.int().min(320).max(1920), height: z.int().min(240).max(1080) }),
   files: z.array(z.strictObject({ path: z.string().max(120).regex(payloadPath), content: z.string().min(1).max(Math.ceil(limits.payloadBytes * 4 / 3) + 4),
   })).min(4).max(limits.payloadFiles - 1),

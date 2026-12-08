@@ -1,0 +1,106 @@
+{
+    "jobs": [
+        {
+            "jobId": "0320888d-718a-44ef-9aa5-73f4cf15ba36",
+            "stage": "finalizing",
+            "title": "鹈鹕骑士：王冠邮路",
+            "usage": {
+                "reportedTokens": 48943,
+                "unknownRequests": 0
+            },
+            "status": "succeeded",
+            "seconds": 73,
+            "errorCode": null,
+            "versionId": "6ead47fa-2bc4-48f7-9ebc-96de57e49e86",
+            "versionNo": 8,
+            "eventCount": 68,
+            "modelCalls": 15,
+            "repairCount": 1,
+            "verification": {
+                "checks": [
+                    {
+                        "name": "ready",
+                        "passed": true,
+                        "summary": "收到匹配版本的 READY"
+                    },
+                    {
+                        "name": "interaction",
+                        "passed": true,
+                        "summary": "运行固定操作和 GameSpec 测试动作"
+                    }
+                ],
+                "visual": {
+                    "passed": true,
+                    "defects": [
+                        {
+                            "category": "overlap",
+                            "evidence": "图2中央结算卡的上沿遮住其上方红蜡印的下半部，右侧边缘贴近并遮住最靠左可见邮车的边缘；只发生在已停止的结算画面。",
+                            "severity": "minor",
+                            "suggestion": "若需在结算时保留盘面可读性，可缩窄结算卡，或调整卡片位置避开车队及蜡印。"
+                        },
+                        {
+                            "category": "other",
+                            "evidence": "两图仅覆盖开场和失败结算；没有连续帧、拾取瞬间或暂停画面，无法判断格间平滑度、轮辐转动、斗篷摆动、蜡印呼吸和拾取粒子是否遮挡。",
+                            "severity": "minor",
+                            "suggestion": "实玩记录直行、转弯和拾取，检查车轮与拉杆衔接、粒子遮挡，并覆盖暂停续播、胜利及重开。"
+                        }
+                    ],
+                    "summary": "静帧视觉通过。图1开场：羊皮纸配色、庭院网格、城墙与旗塔清晰；鹈鹕车头、两节邮车、首枚皇冠蜡印均可辨，标题、0/12 和键位提示可读。图2操作后：显示「邮路中断」与 1/12，车头停在右墙内侧，可见车轮、红斗篷及邮车未见明显错位或裁切；结算卡遮住部分路线和蜡印，但未挡住结算文字。"
+                },
+                "repairs": 1,
+                "durationMs": 5194,
+                "candidateHash": "6789ccfcb5a47c4ab1390683ce4ca1c9b70685a73e3e7eac4ef25a1483a44607"
+            },
+            "baseVersionId": "6065045a-17e4-4efc-a1bd-0332b4d92e8a",
+            "publishedVersionId": null
+        },
+        {
+            "jobId": "233c45e2-9e25-4c39-983f-afea613d857a",
+            "stage": "finalizing",
+            "title": "星灯邮差",
+            "usage": {
+                "reportedTokens": 22165,
+                "unknownRequests": 0
+            },
+            "status": "succeeded",
+            "seconds": 39,
+            "errorCode": null,
+            "versionId": "505f403e-fed9-4d9f-b32f-cbd0fc07f663",
+            "versionNo": 5,
+            "eventCount": 44,
+            "modelCalls": 8,
+            "repairCount": 0,
+            "verification": {
+                "checks": [
+                    {
+                        "name": "ready",
+                        "passed": true,
+                        "summary": "收到匹配版本的 READY"
+                    },
+                    {
+                        "name": "interaction",
+                        "passed": true,
+                        "summary": "运行固定操作和 GameSpec 测试动作"
+                    }
+                ],
+                "visual": {
+                    "passed": true,
+                    "defects": [
+                        {
+                            "category": "other",
+                            "evidence": "第二张截图未显示胜利卡片，无法核对新标题、副文案、回车重玩提示及卡片布局。",
+                            "severity": "minor",
+                            "suggestion": "触碰星灯后、按回车重玩前补拍一张，确认「星灯送达，航程继续！」「你点亮了星灯。」和「按回车再玩一次」完整清晰，且卡片无裁切或重叠。"
+                        }
+                    ],
+                    "summary": "开场卡片的标题、说明和回车提示清晰可读，无明显裁切或重叠，也未遮挡飞船或星灯。操作后截图中开场卡片已消失，飞船和星灯仍清晰可见；未覆盖胜利状态。"
+                },
+                "repairs": 0,
+                "durationMs": 6240,
+                "candidateHash": "c2640b2fe804df44edec465bab2654389f2596ca0c3d7308d8ada8bf414427f5"
+            },
+            "baseVersionId": "580c0bf6-3757-432e-b89a-91e19d8ca987",
+            "publishedVersionId": null
+        }
+    ]
+}

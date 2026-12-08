@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { limits, manifestSchema, runtimeMessageSchema } from '@arcadeforge/contracts';
 import type { PlayAccess, PlayEvent, PlayEventType, PreviewAccess } from '@arcadeforge/contracts';
 
 interface Trace { type: PlayEventType; elapsed: number; details: string }
-interface Stage { url?: string; phase: 'manifest' | 'files' | 'initializing' | 'ready' | 'failed'; aspect?: string; error?: string }
+interface Stage { url?: string; phase: 'manifest' | 'files' | 'initializing' | 'ready' | 'failed'; aspect?: string; keyboard?: boolean; error?: string }
 const stateLabel = { manifest: '读取版本信息', files: '加载游戏文件', initializing: '初始化舞台', ready: '可玩', failed: '加载失败' };
 const eventLabel: Record<PlayEventType, string> = { load_started: '开始加载', ready: '首帧就绪', load_failed: '加载失败',
   runtime_error: '游戏异常', score: '分数', game_over: '结算', exit: '退出' };
@@ -13,6 +14,14 @@ type Telemetry = (type: PlayEventType, elapsed: number, payload?: PlayEvent['pay
 
 export function Scene({ access, gameId }: { access: Access; gameId: string }) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const autoStart = useRef(false);
+  const stageBlock = useRef<HTMLDivElement>(null);
+  const [nativeFullscreen, setNativeFullscreen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [fullscreenError, setFullscreenError] = useState('');
+  const fullscreen = nativeFullscreen || expanded;
+  const fullscreenLabel = fullscreen ? '退出全屏' : '全屏';
+  const diagnosticsId = useId();
   const [restart, setRestart] = useState(0);
   const [stage, setStage] = useState<Stage>({ phase: 'manifest' });
   const [score, setScore] = useState<number>();
@@ -26,10 +35,49 @@ export function Scene({ access, gameId }: { access: Access; gameId: string }) {
   }
 
   useEffect(() => {
+    const onChange = () => setNativeFullscreen(document.fullscreenElement === stageBlock.current);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !document.getElementById(diagnosticsId)?.matches(':popover-open')) setExpanded(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [expanded, diagnosticsId]);
+
+  async function toggleFullscreen() {
+    const element = stageBlock.current;
+    if (!element) return;
+    setFullscreenError('');
+    if (expanded) {
+      setExpanded(false);
+      return;
+    }
+    if (document.fullscreenElement === element) {
+      try { await document.exitFullscreen(); }
+      catch { setFullscreenError('请使用浏览器的全屏退出操作。'); }
+      return;
+    }
+    if (document.fullscreenEnabled && element.requestFullscreen) {
+      try {
+        await element.requestFullscreen();
+        return;
+      } catch { /* Fall back to filling the browser viewport. */ }
+    }
+    if (stageBlock.current === element) setExpanded(true);
+  }
+
+  useEffect(() => {
     let disposed = false;
     let ready = false;
     let scoreTime = -Infinity;
     let failed = false;
+    let completed = false;
+    let restarting = false;
     const started = performance.now();
     const loadId = crypto.randomUUID();
     const controller = new AbortController();
@@ -91,9 +139,15 @@ export function Scene({ access, gameId }: { access: Access; gameId: string }) {
         track('score', elapsed(), message.payload);
       }
       if (message.type === 'GAME_OVER') {
+        completed = true;
         setResult(message.payload.outcome);
         if (message.payload.score !== undefined) setScore(message.payload.score);
         track('game_over', elapsed(), message.payload);
+      }
+      if (message.type === 'RESTART' && ready && completed && !restarting) {
+        restarting = true;
+        autoStart.current = true;
+        setRestart(value => value + 1);
       }
       if (message.type === 'ERROR') failure(message.payload.code, message.payload.message, ready);
     };
@@ -132,8 +186,9 @@ export function Scene({ access, gameId }: { access: Access; gameId: string }) {
           await resource.arrayBuffer();
         }));
         if (disposed) return;
-        entry.hash = new URLSearchParams({ loadId, host: location.origin }).toString();
-        setStage({ phase: 'initializing', aspect, url: entry.href });
+        entry.hash = new URLSearchParams({ loadId, host: location.origin, ...(autoStart.current ? { autostart: '1' } : {}) }).toString();
+        autoStart.current = false;
+        setStage({ phase: 'initializing', aspect, keyboard: manifest.controls.some(control => control.kind === 'keyboard'), url: entry.href });
         timer = setTimeout(() => failure('ready_timeout', '游戏初始化超时，请重试'), 8000);
       } catch (error) {
         if (!disposed) failure(`${step}_failed`, error instanceof Error ? error.message : '无法加载游戏');
@@ -161,26 +216,44 @@ export function Scene({ access, gameId }: { access: Access; gameId: string }) {
     };
   }, [access, gameId, restart, session]);
 
-  return <div className="stage-block">
-    <div className="stage" style={{ aspectRatio: stage.aspect ?? '8 / 5' }}>
-      {stage.url && <iframe key={stage.url} ref={frame} sandbox="allow-scripts" referrerPolicy="no-referrer" title="游戏舞台" src={stage.url} />}
-      {stage.phase !== 'ready' && <div className="stage-status" role="status">
-        <span className={`status-light ${stage.phase === 'failed' ? 'failed' : ''}`} />
-        <strong>{stateLabel[stage.phase]}</strong>{stage.error && <span>{stage.error}</span>}
-        {stage.phase === 'failed' && <button className="button primary" onClick={() => setRestart(value => value + 1)}>重试</button>}
-      </div>}
+  return <div ref={stageBlock} className="stage-block" data-expanded={expanded ? '' : undefined}
+    style={{ '--stage-aspect': stage.aspect ?? '8 / 5' } as CSSProperties}>
+    <div className="stage-window">
+      <div className="stage">
+        {stage.url && <iframe key={stage.url} ref={frame} sandbox="allow-scripts" referrerPolicy="no-referrer" title="游戏舞台" src={stage.url} />}
+        {stage.phase !== 'ready' && <div className="stage-status" role="status">
+          <span className={`status-light ${stage.phase === 'failed' ? 'failed' : ''}`} />
+          <strong>{stateLabel[stage.phase]}</strong>{stage.error && <span>{stage.error}</span>}
+          {stage.phase === 'failed' && <button className="button primary" onClick={() => setRestart(value => value + 1)}>重试</button>}
+        </div>}
+      </div>
     </div>
     <div className="stage-toolbar">
-      <span>{result ? result === 'win' ? '挑战成功' : '挑战结束' : stateLabel[stage.phase]}{score !== undefined && ` · 分数 ${score}`}</span>
-      <div className="actions"><button className="button subtle" disabled={stage.phase !== 'ready'} onClick={() => frame.current?.focus()}>聚焦舞台</button>
-        <button className="button subtle" onClick={() => setRestart(value => value + 1)}>重新开始</button></div>
+      <div><span>{result ? result === 'win' ? '挑战成功' : '挑战结束' : stateLabel[stage.phase]}{score !== undefined && ` · 分数 ${score}`}</span>
+        {stage.phase === 'ready' && stage.keyboard && <span className="stage-keyboard-hint">{result ? '按 Enter 或点击画面再来一局' : '点击画面后使用键盘'}</span>}
+        {fullscreenError && <span className="stage-keyboard-hint" role="status">{fullscreenError}</span>}</div>
+      <div className="stage-actions">
+        <button className="button subtle" onClick={() => setRestart(value => value + 1)}>重新开始</button>
+        <button type="button" className="button stage-info" aria-label={fullscreenLabel} title={fullscreenLabel}
+          disabled={!fullscreen && stage.phase !== 'ready'} onClick={() => void toggleFullscreen()}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8"
+            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d={fullscreen ? 'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5' : 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5'} />
+          </svg>
+        </button>
+        <button className="button stage-info" popoverTarget={diagnosticsId} aria-label="运行诊断" title="运行诊断">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>
+          </svg>
+        </button>
+      </div>
     </div>
-    <details className="diagnostics">
-      <summary>运行诊断</summary>
+    <aside id={diagnosticsId} className="diagnostics" popover="auto" aria-label="运行诊断">
+      <h3>运行诊断</h3>
       <dl><dt>版本</dt><dd><code>{access.versionId}</code></dd><dt>首帧</dt><dd>{firstFrame === undefined ? '等待首帧' : `${firstFrame} ms`}</dd>
         {session && <><dt>远端清单</dt><dd><a href={session.manifestUrl} target="_blank" rel="noreferrer">查看 manifest.json</a></dd></>}
       </dl>
       <ol>{events.map((event, index) => <li key={index}><code>{event.elapsed} ms</code> {eventLabel[event.type]}{event.details && ` · ${event.details}`}</li>)}</ol>
-    </details>
+    </aside>
   </div>;
 }

@@ -1,0 +1,115 @@
+{
+  "services": [
+    {
+      "name": "arcadeforge-web-1",
+      "imageId": "sha256:33b7e59046c025fa0c5d1d097d48938a959ada1433e3a112f3adf46df22fb5a6",
+      "state": "running",
+      "health": null,
+      "restartCount": 0
+    },
+    {
+      "name": "arcadeforge-api-1",
+      "imageId": "sha256:b5ad2df84502623e76c4907d981d33a9531efde1c5137bdc32808415b5faf07a",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0
+    },
+    {
+      "name": "arcadeforge-worker-1",
+      "imageId": "sha256:0c512947978465e299087a140b4b19d6cc2600076f7202fdd40832049dc776a8",
+      "state": "running",
+      "health": null,
+      "restartCount": 0
+    },
+    {
+      "name": "arcadeforge-verifier-1",
+      "imageId": "sha256:13111150b0a424f478ed6cf50e9213defb8a595c78b406e1981274177ade833e",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0
+    },
+    {
+      "name": "arcadeforge-postgres-1",
+      "imageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0
+    },
+    {
+      "name": "arcadeforge-rustfs-1",
+      "imageId": "sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c",
+      "state": "running",
+      "health": null,
+      "restartCount": 0
+    },
+    {
+      "name": "arcadeforge-gateway-1",
+      "imageId": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+      "state": "running",
+      "health": "healthy",
+      "restartCount": 0
+    }
+  ],
+  "certificates": [
+    {
+      "host": "arcade.liyinlong.me",
+      "subjectAltName": [
+        [
+          "DNS",
+          "arcade.liyinlong.me"
+        ]
+      ],
+      "notAfter": "Mar  8 06:42:18 2027 GMT",
+      "issuer": [
+        [
+          [
+            "countryName",
+            "US"
+          ]
+        ],
+        [
+          [
+            "organizationName",
+            "Let's Encrypt"
+          ]
+        ],
+        [
+          [
+            "commonName",
+            "YE1"
+          ]
+        ]
+      ]
+    },
+    {
+      "host": "games.liyinlong.me",
+      "subjectAltName": [
+        [
+          "DNS",
+          "games.liyinlong.me"
+        ]
+      ],
+      "notAfter": "Mar  8 06:42:21 2027 GMT",
+      "issuer": [
+        [
+          [
+            "countryName",
+            "US"
+          ]
+        ],
+        [
+          [
+            "organizationName",
+            "Let's Encrypt"
+          ]
+        ],
+        [
+          [
+            "commonName",
+            "YE2"
+          ]
+        ]
+      ]
+    }
+  ]
+}

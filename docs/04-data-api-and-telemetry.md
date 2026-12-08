@@ -2,7 +2,7 @@
 
 ## 1. 十二张核心表
 
-PostgreSQL 16 使用 `packages/db/migrations/001_initial.sql`。Drizzle 运行固定迁移，参数化 `pg` 查询处理事务。UUID 为主键，时间用 UTC timestamptz，边界 JSON 数据使用共享运行时校验。下表列核心字段，常规 created_at/updated_at 省略；不为原型扩张拆表。索引以核心查询为准。
+PostgreSQL 16 使用 `packages/db/migrations/001_initial.sql` 初始化，`002_coordinator_role.sql` 扩展主创角色，`003_conversation_branches.sql` 建立消息父链和分支来源。Drizzle 运行固定迁移，参数化 `pg` 查询处理事务。UUID 为主键，时间用 UTC timestamptz，边界 JSON 数据使用共享运行时校验。下表列核心字段，常规 created_at/updated_at 省略；索引以核心查询为准。
 
 | 表 | 核心字段 | 约束与语义 |
 |---|---|---|
@@ -11,7 +11,7 @@ PostgreSQL 16 使用 `packages/db/migrations/001_initial.sql`。Drizzle 运行�
 | oauth_accounts | id, user_id, provider, provider_subject, provider_email, email_verified | unique(provider, provider_subject)；不按邮箱自动绑定。 |
 | games | id, owner_id, title, description, tags, status, published_version_id, revision, seed_key, published_at | draft/published/archived；seed_key unique，owner 索引、published_at 索引；发布指针与 version 归属一致。 |
 | game_versions | id, game_id, version_no, base_version_id, status, artifact_prefix, manifest_sha256, manifest_json, game_spec, verification_summary, provenance_kind/json, released_at, revoked_at | unique(game_id,version_no)；building/ready/failed；ready 产物不可变；fixture/live/imported_live/mock 明确区分。 |
-| chat_messages | id, game_id, role, text, attachments_json, job_id nullable, version_id nullable | user/assistant；按创建顺序读取；结果关联对应版本。 |
+| chat_messages | id, game_id, role, text, attachments_json, job_id nullable, version_id nullable, parent_message_id nullable, history_source_id nullable, history_mode nullable | user/assistant；按父链读取分支；同游戏父引用/来源外键；unique(job_id,role)；history_source_id 与 edit/continue 模式同时保存。 |
 | assets | id, owner_id, kind, status, object_key, original_name, mime, bytes, sha256, width/height nullable, usage, error_code | image/document；ready 后不改内容；owner、object_key 索引；原文件名不构造路径。 |
 | generation_jobs | id, owner_id, game_id, version_id, base_version_id, client_request_id, retry_of_job_id, input_json, status, stage, cancel_requested, deadline_at, started_at, finished_at, model_calls, repair_count, usage_json, error_code/summary | unique(owner_id,client_request_id)、unique(version_id)；输入含附件用途和历史快照；status/created_at 索引。 |
 | agent_runs | id, job_id, role, status, model, prompt_version, output_json, usage_json, duration_ms | 四种角色；独立上下文/真实执行记录，失败亦保留。 |
@@ -45,6 +45,8 @@ FROM picked WHERE j.id=picked.id RETURNING j.*;
 
 主站同源 `/api`。写接口检查 Session（注册/登录与匿名 Play 除外）、Origin、输入 Schema、owner；错误 `{error:{code,message,retryable},requestId}`。返回 401 未登录、404 资源不可见、409 状态/版本/幂等冲突、413/415 上传限制、429 活跃任务/限流、503 依赖不可用。前端错误态明确，禁止用本地模板掩盖存储或模型失败。
 
+邮箱按浏览器 `type="email"` 的格式校验，服务端移除首尾空白并转为小写。注册需要 1–48 字符的昵称和 8–128 字符的密码。登录接受 1–128 字符的密码并核对账户凭据。账户字段不符合要求时，API 返回对应字段的提示。
+
 | 方法与路径 | 请求/响应要点 |
 |---|---|
 | POST /api/auth/register | email,password,displayName → user + Cookie |
@@ -56,10 +58,10 @@ FROM picked WHERE j.id=picked.id RETURNING j.*;
 | POST /api/assets | multipart file,usage → assetId/kind/status/previewUrl；私有 GET /api/assets/:id/content |
 | GET /api/games | 仅公开已发布游戏，分页：title,description,coverUrl,author,tags,publishedAt,playUrl |
 | GET /api/games/:id | 公开游戏或 owner 草稿、revision/当前公开版本 |
-| GET /api/games/:id/chat | owner，持久对话、附件摘要、关联任务和版本 |
+| GET /api/games/:id/chat?jobId=&offset=0 | owner，指定任务祖先对话，省略 jobId 取最新任务；每页 100 条及 nextOffset；消息含附件、jobId/versionId/baseVersionId/versionNo/parentMessageId/historyFrom/createdAt |
 | GET /api/games/:id/versions | owner，版本列表与状态/来源 |
-| POST /api/jobs | `{clientRequestId,gameId?,baseVersionId?,message,assets:[{assetId,usage}],retryOfJobId?}` → 202 `{jobId,gameId,versionId,status}`；首轮 gameId/baseVersionId 空 |
-| GET /api/jobs | owner，任务历史 |
+| POST /api/jobs | `{clientRequestId,gameId?,baseVersionId?,message,assets:[{assetId,usage}],retryOfJobId?,historyFrom?:{messageId,mode:"edit"\|"continue"}}` → 202 `{jobId,gameId,versionId,status}`；首轮 gameId/baseVersionId 空 |
+| GET /api/jobs | owner，任务历史，每页 50 条及 nextOffset；含版本号、基础版本号、historyFrom、游戏名称、请求摘要及创建时间 |
 | GET /api/jobs/:id | owner，状态/阶段/取消标志/预算计数/输出/错误 |
 | GET /api/jobs/:id/events?afterSeq=0 | owner，分页历史事件（断线补读及诊断） |
 | GET /api/jobs/:id/stream?afterSeq=0 | owner，SSE，见下节 |
@@ -69,13 +71,19 @@ FROM picked WHERE j.id=picked.id RETURNING j.*;
 | POST /api/games/:id/play-sessions | 允许匿名，限流；返回固定 versionId/runtimeUrl/manifestUrl/manifestSha256/playSessionId/clientToken/controlsHint |
 | POST /api/play-sessions/:id/events | Bearer clientToken；批量或单 `{seq,eventType,elapsedMs,payload}`，返回去重确认 |
 
-`retryOfJobId` 指终态失败/取消的同 owner 同 Game 任务，新任务可复用原输入；baseVersionId 表示实际编辑来源（必须同游戏 ready）。迭代不得将历史、代码或资产从其他用户游戏偷渡。消息和附件均保存；模型输出的游戏元数据为发布表单默认值，用户确认后保存。日志只写脱敏摘要，不输出密钥、cookie 或预览 token。
+`historyFrom` 要求同时提供 gameId，并与 retryOfJobId 互斥。edit 选择用户消息，基础版本取原任务，父消息取原消息的父引用；continue 选择主创回复，基础版本取该回复产物，父消息取该回复。显式 baseVersionId 冲突返回 409，来源不可见或基础版本不可用返回 404。每次追加一条新用户消息，历史来源独立保存；Worker 完成后将主创回复接在本次用户消息之后。API 用递归查询冻结最近十二条祖先消息，按根到叶排序。
+
+`retryOfJobId` 指终态失败/取消的同 owner 同 Game 任务。重试继承原任务的基础版本、父消息和分支来源，沿原父链提取上下文，并复用原文与附件（可显式提供新文案和附件）。旧任务重试也采用迁移后的父链。baseVersionId 表示实际源码来源，须同游戏 ready 且有效。消息和附件均保存；模型输出的游戏元数据为发布表单默认值，用户确认后保存。日志只写脱敏摘要。
 
 Runtime 第二监听器仅 `GET/HEAD /g/:gameId/v/:versionId/:path` 和 `/preview/:token/g/:gameId/v/:versionId/:path`；按 DB 版本映射 RustFS，固定 manifest 自举，其他文件必须在 files 中；已发布/短期预览校验、MIME/CORS/CSP 见 03。不提供任意 URL 代理或目录枚举。
 
 ## 4. SSE 持久进度
 
-`SSEEvent` 类型见共享契约；每条包含 seq/jobId/runId?/kind/stage?/summary/payload?/createdAt。事件 kind: `job_accepted/stage_started/agent_started/tool_completed/verification_failed/verification_passed/visual_reviewed/repair_started/artifact_committed/job_succeeded/job_failed/job_canceled`。payload 只放有限的 tool、改动路径、错误码、截图 ID、修复轮数和可读摘要，非隐藏推理内容。
+`GameSpec.testActions` 支持 `key_press`、`key_hold`、`pointer_click`、`wait`、`expect_score` 和 `expect_game_over`，最多 12 项。`wait` 的 durationMs 为 50–2000；`expect_score.minimum` 为有限正数且最大 1e9；`expect_game_over.outcome` 为 win/lose，并位于计划末尾。旧 GameSpec 的基础操作记录保持可读；新设计与旧设计首次补充使用更严格的 `gameplayTestSchema`，要求至少一项输入和结果断言，持续按键及等待累计最多 12 秒。
+
+Verifier 报告保留既有 `checks` 与 `errors` 字段，每条检查含 name、passed、summary。检查覆盖 ready、逐步操作与断言、interaction、restart_ready、restart_reset 和 restart。结果以 `verification_passed/verification_failed` 的 `payload.checks` 持久化并推送，创作现场的试玩成员显示对应检查与错误。成功版本的 verification_summary 保存同一检查报告。结果断言失败返回 `gameplay_expectation_failed`，包含具体步骤、期望值与观测值；主创和调整专家获得相同反馈。
+
+`SSEEvent` 类型见共享契约；每条包含 seq/jobId/runId?/kind/stage?/summary/payload?/createdAt。事件 kind: `job_accepted/stage_started/agent_started/agent_finished/crew_spawned/crew_handoff/tool_completed/verification_failed/verification_passed/visual_reviewed/repair_started/artifact_committed/job_succeeded/job_failed/job_canceled`。payload 保存限长的工具、角色、改动路径、错误码、截图 ID、修复轮数、交接产物及可读摘要。`crew_spawned` 记录任务内唯一的 `agent-N` 身份、名称、职责、验收条件、工具能力和前序任务 ID。角色事件中的 `agentId` 关联具体专家实例，`agent_runs.output_json.agent` 保留完整委托。`crew_handoff` 记录发出方、接收方、实际交接内容的简述及可选证据引用。创作现场通过已有的任务事件查询和 SSE 恢复记录，历史任务按实际存在的角色事件展示。协作直播按 `createdAt` 和有序 `seq` 还原同一画面的历史状态，任务终态以持久终态事件更新；已有序号用于去重。播放器通过受限数据通道原地接收状态，暂停持续接收后续记录。成员详情只使用播放位置已出现的事件，工具失败的 `detail` 和静态检查 `errors` 提供具体反馈。
 
 ```text
 id: 42
@@ -85,13 +93,13 @@ data: {"seq":42,"jobId":"...","kind":"verification_failed","stage":"browser_chec
 ```
 
 - Fastify SSE `Content-Type: text/event-stream`、no-cache、保持连接；Web 反代禁缓冲/压缩，定期发送 comment heartbeat。EventSource 同源带 session；不把登录 token 拼到 URL。
-- 服务端先按 `(job_id,seq>cursor)` 查询持久历史，再持续查询新事件并送出，或 DB 通知唤醒查询；通知不是真相源。终态后读完 terminal event 再关闭。`Last-Event-ID` 与 afterSeq 取实际已接收边界；重连继续补齐，前端按 jobId+seq 去重。刷新先拿 snapshot 与历史（从已存实际 cursor 或 0），不能跳过未收到事件。
+- 服务端先按 `(job_id,seq>cursor)` 查询持久历史，再持续查询新事件并送出，或 DB 通知唤醒查询；通知不是真相源。终态后读完 terminal event 再关闭。`Last-Event-ID` 与 afterSeq 取实际已接收边界；重连继续补齐，前端按 jobId+seq 去重。创作台刷新或返回时重新读取任务状态，运行中的任务从持久 SSE 补读，界面阶段只向前更新。终态到达后重新读取对话和版本。
 - seq 用数据库自增 ID，而非每任务行锁计数器。**保证同一 Job 事件只由一个活跃写者顺序提交**：创建事务先写 accepted；pending 取消在领取前由 API 终止；领取后只有 Worker 写事件，运行中 API 仅置 cancel_requested；Worker 启动处理旧任务时旧进程已经退出。跨 Job seq 的间隔无关。所有终态更新与最后事件同事务，避免同 Job 乱序提交导致 afterSeq 漏读。
 - 网络中断保留对话/最后草稿，提示重连；不将传输失败标成 Job failed。诊断报告与截图通过 owner 授权的 `/api/jobs/:id/evidence/:evidenceId` 读取，SSE 只传 ID/摘要。
 
 ## 5. Play 加载优化与诊断抽屉
 
-从 Home 进入 Play 时由 API 返回固定版本的 manifest 与 runtime URL。根据 manifest 立即并行预取入口及声明图片（同版本、无凭据、CORS），浏览器缓存复用；SDK 加载图片并报告真实 READY。主站显示「元信息 / 游戏文件 / 初始化 / 可玩」四阶段，不用虚构百分比。公开静态 payload 使用版本化 immutable 缓存，入口和 manifest 重校验；预览不缓存。资源失败显示重试与返回，重启换 loadId。
+从 Home 进入 Play 时由 API 返回固定版本的 manifest 与 runtime URL。根据 manifest 立即并行预取入口及声明图片（同版本、无凭据、CORS），浏览器缓存复用；SDK 加载图片并报告真实 READY。主站显示「元信息 / 游戏文件 / 初始化 / 可玩」四阶段，不用虚构百分比。公开静态 payload 使用版本化 immutable 缓存，入口和 manifest 重校验；预览不缓存。资源失败显示重试与返回，重启换 loadId。结算后的 Enter 与画布点击通过受校验的 RESTART 消息触发同一重开流程，清空宿主分数与结算并开始新一局。
 
 | 指标/事件 | 计算或语义 |
 |---|---|

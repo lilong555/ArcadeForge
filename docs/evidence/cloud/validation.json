@@ -1,0 +1,100 @@
+{
+  "kind": "real_model_cloud",
+  "at": "2026-12-08T07:48:26.098Z",
+  "appOrigin": "https://arcade.liyinlong.me",
+  "runtimeOrigin": "https://games.liyinlong.me",
+  "jobId": "f211d068-d063-4845-b0ab-ef40b3b33b61",
+  "gameId": "79f4da3e-2278-4613-b5de-d0324c9795cf",
+  "versionId": "a456db97-aa44-4efe-b6b5-7969d34fbf8f",
+  "status": "succeeded",
+  "modelCalls": 9,
+  "repairCount": 0,
+  "usage": {
+    "reportedTokens": 26423,
+    "unknownRequests": 0
+  },
+  "createdAt": "2026-12-08T07:45:27.734Z",
+  "finishedAt": "2026-12-08T07:48:12.272Z",
+  "testActions": [
+    {
+      "key": "ArrowRight",
+      "kind": "key_hold",
+      "durationMs": 1700
+    },
+    {
+      "kind": "expect_game_over",
+      "outcome": "win"
+    }
+  ],
+  "verification": {
+    "round": 0,
+    "checks": [
+      {
+        "name": "ready",
+        "passed": true,
+        "summary": "收到匹配版本的 READY"
+      },
+      {
+        "name": "step_1",
+        "passed": true,
+        "summary": "第 1 步：按住 ArrowRight 1700 ms"
+      },
+      {
+        "name": "step_2",
+        "passed": true,
+        "summary": "第 2 步：期望胜利结算，实际胜利"
+      },
+      {
+        "name": "interaction",
+        "passed": true,
+        "summary": "按真实操作核对预期分数或胜负结果"
+      },
+      {
+        "name": "restart_ready",
+        "passed": true,
+        "summary": "重新加载收到新实例的 READY"
+      },
+      {
+        "name": "restart_reset",
+        "passed": true,
+        "summary": "重开后的分数与首局初始值一致，结算状态已清空"
+      },
+      {
+        "name": "restart_step_1",
+        "passed": true,
+        "summary": "重开后 · 第 1 步：按住 ArrowRight 1700 ms"
+      },
+      {
+        "name": "restart_step_2",
+        "passed": true,
+        "summary": "重开后 · 第 2 步：期望胜利结算，实际胜利"
+      },
+      {
+        "name": "restart",
+        "passed": true,
+        "summary": "重新开始后再次完成相同试玩路径"
+      }
+    ],
+    "errors": [],
+    "evidence": [
+      {
+        "id": "round-0-first.png",
+        "label": "进入游戏时"
+      },
+      {
+        "id": "round-0-after.png",
+        "label": "操作之后"
+      }
+    ],
+    "candidateHash": "cd81b88ea99023d9b4df269879aa0ac9082297ed150d766af3f00efde3618323"
+  },
+  "eventCount": 55,
+  "browser": {
+    "firstPlay": "win",
+    "restart": "win",
+    "score": 1,
+    "secureCookie": true,
+    "published": false,
+    "pageErrors": []
+  }
+}

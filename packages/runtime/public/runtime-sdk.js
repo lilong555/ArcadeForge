@@ -3,6 +3,7 @@ const { gameId, versionId, viewport, assets } = config;
 const parameters = new URLSearchParams(location.hash.slice(1));
 const loadId = parameters.get('loadId');
 const host = parameters.get('host');
+const autoStart = parameters.get('autostart') === '1';
 const canvas = document.getElementById('game');
 const sound = document.getElementById('sound');
 const ctx = canvas.getContext('2d');
@@ -25,9 +26,47 @@ let musicIndex = 0;
 let ended = false;
 let failed = false;
 let disposed = false;
+let restartRequested = false;
+
+let pixelDensity;
+const canvasResize = new window.ResizeObserver(refreshCanvas);
+
+function fitViewport(rect) {
+  return Math.min(rect.width / viewport.width, rect.height / viewport.height);
+}
+
+function syncCanvas() {
+  const scale = Math.min(3840 / viewport.width, 2160 / viewport.height,
+    fitViewport(canvas.getBoundingClientRect()) * window.devicePixelRatio);
+  if (scale <= 0) return false;
+  const width = Math.max(1, Math.round(viewport.width * scale));
+  const height = Math.max(1, Math.round(viewport.height * scale));
+  if (width === canvas.width && height === canvas.height) return false;
+  canvas.width = width;
+  canvas.height = height;
+  ctx.setTransform(width / viewport.width, 0, 0, height / viewport.height, 0, 0);
+  return true;
+}
+
+function refreshCanvas() {
+  if (disposed || !syncCanvas() || !ended) return;
+  try { game.render(); } catch (error) { fail('runtime_error', error); }
+}
+
+function trackPixelDensity() {
+  pixelDensity = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+  pixelDensity.addEventListener('change', onPixelDensityChange, { once: true });
+}
+
+function onPixelDensityChange() {
+  if (disposed) return;
+  trackPixelDensity();
+  refreshCanvas();
+}
 
 canvas.width = viewport.width;
 canvas.height = viewport.height;
+syncCanvas();
 
 function emit(type, payload) {
   parent.postMessage({ protocol: 'arcadeforge-runtime', schemaVersion: 1, gameId, versionId, loadId, type, payload }, host);
@@ -51,6 +90,8 @@ function dispose() {
   if (disposed) return;
   disposed = true;
   cancelAnimationFrame(frame);
+  canvasResize.disconnect();
+  pixelDensity?.removeEventListener('change', onPixelDensityChange);
   stopMusic();
   game?.dispose?.();
 }
@@ -62,6 +103,7 @@ function fail(code, error) {
   try { dispose(); } catch { /* Keep the original error visible. */ }
   const message = String(error?.message ?? error).slice(0, 300);
   setHud({ title: '游戏加载失败', body: message, score: '', hint: '' });
+  ctx.resetTransform();
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   emit('ERROR', { code, message });
 }
@@ -105,16 +147,24 @@ function unlockSound() {
 
 function setPointer(event) {
   const rect = canvas.getBoundingClientRect();
-  const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height) || 1;
-  const left = rect.left + (rect.width - canvas.width * scale) / 2;
-  const top = rect.top + (rect.height - canvas.height * scale) / 2;
-  pointer.x = Math.max(0, Math.min(canvas.width, (event.clientX - left) / scale));
-  pointer.y = Math.max(0, Math.min(canvas.height, (event.clientY - top) / scale));
+  const scale = fitViewport(rect) || 1;
+  const left = rect.left + (rect.width - viewport.width * scale) / 2;
+  const top = rect.top + (rect.height - viewport.height * scale) / 2;
+  pointer.x = Math.max(0, Math.min(viewport.width, (event.clientX - left) / scale));
+  pointer.y = Math.max(0, Math.min(viewport.height, (event.clientY - top) / scale));
+}
+
+function requestRestart() {
+  if (!ended || failed || disposed || restartRequested) return false;
+  restartRequested = true;
+  emit('RESTART', {});
+  return true;
 }
 
 canvas.addEventListener('pointerdown', event => {
   if (!event.isPrimary) return;
   canvas.focus();
+  if (event.button === 0 && requestRestart()) return;
   setPointer(event);
   canvas.setPointerCapture(event.pointerId);
   pointer.down = true;
@@ -126,6 +176,10 @@ for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   canvas.addEventListener(event, eventData => { if (eventData.isPrimary) pointer.down = false; });
 }
 canvas.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.repeat && requestRestart()) {
+    event.preventDefault();
+    return;
+  }
   if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) event.preventDefault();
   unlockSound();
   if (!keysDown.has(event.key)) keysPressed.add(event.key);
@@ -137,7 +191,7 @@ sound.addEventListener('click', () => {
   muted = !muted;
   if (audioVolume) audioVolume.gain.value = muted ? 0 : 0.27;
   sound.setAttribute('aria-pressed', String(muted));
-  sound.textContent = muted ? '开声音' : '静音';
+  sound.title = muted ? '恢复声音' : '静音';
   if (!muted) unlockSound();
   music();
 });
@@ -193,7 +247,13 @@ try {
   });
   if (typeof game?.update !== 'function' || typeof game?.render !== 'function') throw new Error('createGame 必须返回 update 和 render');
   game.render();
+  canvasResize.observe(canvas);
+  trackPixelDensity();
   emit('READY', {});
+  if (autoStart && !ended) {
+    canvas.focus();
+    keysPressed.add('Enter');
+  }
   if (!ended) frame = requestAnimationFrame(tick);
 } catch (error) {
   if (host && loadId) fail('initialization_failed', error);

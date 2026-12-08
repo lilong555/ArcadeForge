@@ -1,0 +1,45 @@
+services:
+  postgres:
+    restart: unless-stopped
+  rustfs:
+    restart: unless-stopped
+  api:
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      COOKIE_SECURE: 'true'
+  web:
+    restart: unless-stopped
+  worker:
+    restart: unless-stopped
+  verifier:
+    restart: unless-stopped
+    environment:
+      VERIFIER_CHROMIUM_SANDBOX: 'true'
+  gateway:
+    image: ${CADDY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Set the public HTTPS site origin}
+      RUNTIME_ORIGIN: ${RUNTIME_ORIGIN:?Set the separate HTTPS game origin}
+    ports:
+      - '${GATEWAY_BIND_ADDRESS:-0.0.0.0}:${GATEWAY_HTTP_PORT:-80}:80'
+      - '${GATEWAY_BIND_ADDRESS:-0.0.0.0}:${GATEWAY_HTTPS_PORT:-443}:443'
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./delivery:/srv/delivery:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [app_net]
+    depends_on:
+      api: {condition: service_healthy}
+      web: {condition: service_started}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:2019/config/']
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  caddy_data: {}
+  caddy_config: {}

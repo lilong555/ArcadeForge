@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { RoleMemory } from '../../apps/worker/src/role-memory.ts';
+
+test('读取源码后保留未解决的检查反馈，实际修改后允许复验', () => {
+  const memory = new RoleMemory();
+  memory.remember('run_static_check', { ok: false, code: 'static_check_failed', summary: '候选需要修改', data: [{ code: 'parse_error', message: 'game.js:27 Unexpected token' }] });
+  memory.remember('read_file', { ok: true, code: 'ok', summary: '已读取源码', data: { content: 'private source' } }, 'game.js');
+  memory.remember('list_files', { ok: true, code: 'ok', summary: '候选文件已列出' });
+  assert.match(memory.recap(), /game.js:27 Unexpected token/);
+  assert.doesNotMatch(memory.recap(), /private source/);
+  assert.equal(memory.allows('run_static_check'), false); assert.equal(memory.allows('finish_build'), false);
+  assert.equal(memory.allows('patch_file'), true); assert.equal(memory.allows('read_file'), true);
+  memory.remember('patch_file', { ok: false, code: 'ambiguous_replacement', summary: '片段不唯一' }, 'game.js');
+  assert.equal(memory.allows('run_static_check'), false);
+  memory.remember('patch_file', { ok: true, code: 'ok', summary: '文件已写入' }, 'game.js');
+  assert.equal(memory.allows('run_static_check'), true);
+  memory.remember('run_static_check', { ok: true, code: 'ok', summary: '静态检查通过' });
+  assert.doesNotMatch(memory.recap().split('Latest static feedback:')[1], /Unexpected token/);
+  assert.equal(memory.allows('finish_build'), true);
+  memory.remember('set_test_actions', { ok: true, code: 'ok', summary: '试玩路径', data: [
+    { kind: 'key_hold', key: 'ArrowRight', durationMs: 1800 }, { kind: 'expect_game_over', outcome: 'win' },
+  ] });
+  for (let index = 0; index < 10; index++) memory.remember('read_file', { ok: true, code: 'ok', summary: '源码' }, 'game.js');
+  assert.match(memory.recap(), /Fixed gameplay test:.*expect_game_over.*win/);
+});
+
+test('交替读取源码和示例时保留两者，成功写入后失效旧源码并限制上下文大小', () => {
+  const memory = new RoleMemory();
+  const read = (path: string, content: string, offset = 0) => memory.remember('read_file', { ok: true, code: 'ok', summary: '源码', data: { content, offset } }, path);
+  read('game.js', 'const sourceMarker = 1;');
+  memory.remember('read_reference', { ok: true, code: 'ok', summary: 'SDK 示例', data: 'const sdkMarker = 1;' });
+  assert.match(memory.workspaceContext(), /sourceMarker/);
+  assert.match(memory.workspaceContext(), /sdkMarker/);
+  assert.equal(memory.allows('read_reference'), false);
+  memory.remember('patch_file', { ok: false, code: 'ambiguous_replacement', summary: '片段不唯一' }, 'game.js');
+  assert.match(memory.workspaceContext(), /sourceMarker/);
+  memory.remember('patch_file', { ok: true, code: 'ok', summary: '已写入' }, 'game.js');
+  assert.doesNotMatch(memory.workspaceContext(), /sourceMarker/);
+  assert.match(memory.workspaceContext(), /sdkMarker/);
+  read('game.js', 'updatedMarker');
+  read('game.js', 'tailMarker', 18000);
+  assert.match(memory.workspaceContext(), /updatedMarker.*tailMarker/);
+  for (let index = 0; index < 6; index++) read(`src/file${index}.js`, 'x'.repeat(18000));
+  assert.ok(memory.workspaceContext().length < 41000);
+  assert.equal(memory.allows('read_reference'), true);
+});

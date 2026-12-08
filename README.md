@@ -1,6 +1,12 @@
 # ArcadeForge
 
-ArcadeForge 是一个对话式 Web 游戏创作平台。玩家可直接打开游戏大厅试玩，创作者可上传图片和规则文档，用对话生成游戏、查看验证过程、试玩草稿，再显式发布版本。
+ArcadeForge 是一个对话式 Web 游戏创作平台。玩家可直接打开游戏大厅试玩，创作者可上传图片和规则文档，向主创说出创意，试玩生成的草稿，再显式发布版本。主创按当前目标召集专家并接收实际检查反馈。「创作现场」以可交互的协作直播呈现团队工作：同一时间轴支持暂停、调速和拖动，播放追上最新进度后自动继续直播。点击 Agent 查看任务、操作与交接，详情随播放位置更新。
+
+历史要求支持「编辑」，主创回复支持「从这里继续」。点击编辑可修改当时的要求和附件，再选择「取消」或「保存并重新生成」。保存后生成新的对话分支，任务历史可随时打开原分支。编辑中的文字和起点随当前标签页保存，取消可恢复此前未发送的草稿与舞台版本。
+
+生成的草稿经过真实浏览器试玩，按设计的操作路径核对分数或胜负，再重新开始复测。主创根据具体失败步骤安排自动调整；「创作现场」中的试玩成员可展开查看操作和结果。
+
+在线 Demo：[https://arcade.liyinlong.me](https://arcade.liyinlong.me)。访客可直接试玩三款游戏，创作由获准的账户登录使用。游戏资源通过独立的 `https://games.liyinlong.me` 加载。
 
 ## 本地启动
 
@@ -23,6 +29,16 @@ docker compose ps
 
 模型未配置时仍可注册、登录、浏览和试玩示例。启用本地 OAuth 时，使用 `.env` 中对应服务商的配置。真实示例的请求、验证报告和对象摘要见 [生成来源](examples/imported-live/provenance.json)。
 
+## 云端部署
+
+云主机运行同一套服务，并由 Caddy 提供主站和游戏 Runtime 的 HTTPS 入口。将两个域名解析到主机，开放 TCP 80/443，按 [云端部署配置](docs/05-execution-and-delivery.md#云端-demo-部署) 创建独立的 `.env.cloud`，然后启动：
+
+```bash
+docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml up --build -d --wait
+```
+
+`compose.cloud.yml` 启用自动证书、持久化证书存储、Secure Cookie 和服务重启。公开试玩读取内置的三款游戏，创作权限由 `CREATE_ALLOWED_EMAILS` 指定。游戏 Runtime 使用单独的域名和监听器。
+
 ## 验证
 
 使用 Node.js 22.15+ 和 Corepack。运行浏览器验收前保持本地 Compose 服务在线。
@@ -36,6 +52,7 @@ pnpm test
 pnpm build
 pnpm exec playwright install --only-shell chromium
 pnpm test:e2e
+pnpm test:verifier
 ```
 
 `pnpm probe:model` 验证文本、图片、原生函数和结构化返回。`pnpm probe:storage` 使用显式 `DATABASE_URL`、`S3_ENDPOINT` 与 S3 凭证环境变量检查迁移和对象读写。`PLAYWRIGHT_BASE_URL` 可指向另一组本地验收端口。

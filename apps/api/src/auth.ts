@@ -7,10 +7,21 @@ import { checkOrigin, HttpError, rateLimiter } from './context.js';
 import type { Services } from './context.js';
 
 const sessionCookie = 'arcadeforge_session';
-const emailSchema = z.string().trim().toLowerCase().max(254).email();
-const passwordSchema = z.string().min(8).max(128);
-const register = z.strictObject({ email: emailSchema, password: passwordSchema, displayName: z.string().trim().min(1).max(48) });
-const login = z.strictObject({ email: emailSchema, password: passwordSchema });
+const emailSchema = z.string({ error: '请输入邮箱地址' }).trim().toLowerCase()
+  .max(254, '邮箱地址最多 254 个字符').regex(z.regexes.html5Email, '请输入有效的邮箱地址，例如 player@example.com');
+const loginPassword = z.string({ error: '请输入密码' }).min(1, '请输入密码').max(128, '密码最多 128 个字符');
+const login = z.strictObject({ email: emailSchema, password: loginPassword });
+const register = login.extend({
+  password: loginPassword.min(8, '注册密码至少需要 8 个字符'),
+  displayName: z.string({ error: '请输入昵称' }).trim().min(1, '请输入昵称').max(48, '昵称最多 48 个字符'),
+});
+
+function authInput<T>(schema: z.ZodType<T>, body: unknown): T {
+  const result = schema.safeParse(body);
+  if (result.success) return result.data;
+  throw new HttpError(400, 'invalid_input', result.error.issues.find(issue => issue.path.length === 1)?.message ?? '请输入账户信息');
+}
+
 const fakeHash = `scrypt:${Buffer.alloc(16).toString('hex')}:${Buffer.alloc(64).toString('hex')}`;
 export interface User { id: string; email: string; displayName: string }
 interface UserRow { id: string; email_norm: string; display_name: string; password_hash: string | null }
@@ -65,7 +76,7 @@ export function authRoutes(app: FastifyInstance, services: Services) {
   app.post('/api/auth/register', async (request, reply) => {
     checkOrigin(request, config);
     throttle(request.ip);
-    const input = register.parse(request.body);
+    const input = authInput(register, request.body);
     const stored = await hashPassword(input.password);
     const result = await db.tx(async client => {
       const { rows: [row] } = await client.query<UserRow>(`INSERT INTO users(email_norm,password_hash,display_name)
@@ -79,7 +90,7 @@ export function authRoutes(app: FastifyInstance, services: Services) {
   app.post('/api/auth/login', async (request, reply) => {
     checkOrigin(request, config);
     throttle(request.ip);
-    const input = login.parse(request.body);
+    const input = authInput(login, request.body);
     const { rows: [row] } = await db.pool.query<UserRow>('SELECT * FROM users WHERE email_norm=$1', [input.email]);
     if (!await verifyPassword(input.password, row?.password_hash) || !row) throw new HttpError(401, 'invalid_credentials', '邮箱或密码有误');
     setSession(reply, await db.tx(client => newSession(client, request, row.id, config.sessionTtl)), config);

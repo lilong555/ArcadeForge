@@ -68,14 +68,17 @@ try {
   await page.getByRole('link', { name: '← 游戏大厅' }).click();
   await page.getByRole('heading', { name: '月壤温室' }).click();
   await expect(page.locator('.stage-toolbar')).toContainText('可玩');
-  await page.getByText('运行诊断').click();
-  await page.locator('.diagnostics').scrollIntoViewIfNeeded();
+  const diagnostics = page.getByRole('button', { name: '运行诊断' });
+  await diagnostics.click();
   const firstFrame = () => page.locator('.diagnostics dd').nth(1).textContent();
   samples.push({ sample: '首次打开，浏览器会话已访问首页', elapsed: await firstFrame() });
   await pressPause();
+  await page.keyboard.press('Escape');
   await page.getByRole('button', { name: '重新开始' }).click();
   await expect(page.locator('.stage-toolbar')).toContainText('可玩');
+  await diagnostics.click();
   samples.push({ sample: '同一上下文重启', elapsed: await firstFrame() });
+  await page.keyboard.press('Escape');
   await frame.locator('canvas').focus();
   await page.keyboard.press('Enter');
   await page.keyboard.down('ArrowUp');
@@ -116,12 +119,11 @@ try {
   } finally { await guest.close(); }
 
   await page.goto(`/create/${state.gameId}?job=${repairJobId}`);
-  await expect(page.getByText('修复已写入候选文件')).toBeVisible();
+  await expect(page.getByRole('button', { name: '试玩此版本' }).last()).toBeVisible();
   await expect(page.locator('.stage-toolbar')).toContainText('可玩');
   await expect(page.getByRole('combobox', { name: '版本', exact: true })).toHaveValue(fixedJob.versionId);
-  const before = page.getByText('浏览器发现异常', { exact: true });
-  await before.scrollIntoViewIfNeeded();
-  await screenshot('repair-timeline.png');
+  await page.getByRole('button', { name: '试玩此版本' }).last().scrollIntoViewIfNeeded();
+  await screenshot('conversation-result.png');
   await pressPause(1600);
   const select = page.getByRole('combobox', { name: '版本', exact: true });
   await select.selectOption(originalJob.versionId);

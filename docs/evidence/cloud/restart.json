@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-08T07:53:06.887Z",
+  "kind": "cloud_browser_after_service_restart",
+  "publicGameCount": 3,
+  "allCoversLoaded": true,
+  "authenticated": true,
+  "jobId": "f211d068-d063-4845-b0ab-ef40b3b33b61",
+  "status": "succeeded",
+  "modelCalls": 9,
+  "draftOutcome": "win",
+  "score": 1
+}

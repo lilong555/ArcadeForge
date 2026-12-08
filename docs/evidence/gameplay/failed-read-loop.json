@@ -1,0 +1,111 @@
+{
+  "kind": "real_model",
+  "jobId": "593849ee-94ba-4650-81b9-caf1d820854a",
+  "baseVersionId": "a5a75287-7207-44d7-b9bf-2ba399bc2fb0",
+  "status": "failed",
+  "errorCode": "role_budget",
+  "modelCalls": 19,
+  "usage": {
+    "reportedTokens": 105251,
+    "unknownRequests": 0
+  },
+  "createdAt": "2026-12-08T06:36:10.797204+00:00",
+  "finishedAt": "2026-12-08T06:36:53.909753+00:00",
+  "tools": [
+    {
+      "seq": 814,
+      "tool": "delegate_task",
+      "code": "ok"
+    },
+    {
+      "seq": 820,
+      "tool": "read_file",
+      "code": "ok"
+    },
+    {
+      "seq": 821,
+      "tool": "read_reference",
+      "code": "ok"
+    },
+    {
+      "seq": 822,
+      "tool": "read_file",
+      "code": "ok"
+    },
+    {
+      "seq": 823,
+      "tool": "read_reference",
+      "code": "ok"
+    },
+    {
+      "seq": 824,
+      "tool": "read_file",
+      "code": "ok"
+    },
+    {
+      "seq": 825,
+      "tool": "read_reference",
+      "code": "ok"
+    },
+    {
+      "seq": 826,
+      "tool": "read_file",
+      "code": "ok"
+    },
+    {
+      "seq": 827,
+      "tool": "read_reference",
+      "code": "ok"
+    },
+    {
+      "seq": 828,
+      "tool": "read_file",
+      "code": "ok"
+    },
+    {
+      "seq": 829,
+      "tool": "read_reference",
+      "code": "ok"
+    },
+    {
+      "seq": 830,
+      "tool": "read_file",
+      "code": "ok"
+    },
+    {
+      "seq": 831,
+      "tool": "read_reference",
+      "code": "ok"
+    },
+    {
+      "seq": 832,
+      "tool": "read_file",
+      "code": "ok"
+    },
+    {
+      "seq": 833,
+      "tool": "read_reference",
+      "code": "ok"
+    },
+    {
+      "seq": 834,
+      "tool": "read_file",
+      "code": "ok"
+    },
+    {
+      "seq": 835,
+      "tool": "read_reference",
+      "code": "ok"
+    },
+    {
+      "seq": 836,
+      "tool": "read_file",
+      "code": "ok"
+    },
+    {
+      "seq": 837,
+      "tool": "read_reference",
+      "code": "ok"
+    }
+  ]
+}

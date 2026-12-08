@@ -1,0 +1,103 @@
+{
+  "kind": "real_model",
+  "at": "2026-12-08T07:25:19.512Z",
+  "jobId": "eec2ca6f-e0a1-464d-9718-0d1dcd034106",
+  "gameId": "83c164c0-10f9-400a-98d9-e4bf4b296428",
+  "versionId": "be1596df-a7da-4023-a618-e7b03a3d21b6",
+  "versionNo": 8,
+  "baseVersionId": "a5a75287-7207-44d7-b9bf-2ba399bc2fb0",
+  "prompt": "请完善《星灯邮差》的通关反馈：飞船碰到星星时显示胜利，并让舞台同步显示挑战成功和得分。结束画面提示使用舞台的「重新开始」，重开后能再次碰星获胜。保留暖橙飞船、星空美术、碰星目标、方向键操作与原有难度。请实际试玩验证胜利和重新开始。",
+  "status": "succeeded",
+  "modelCalls": 12,
+  "repairCount": 0,
+  "usage": {
+    "reportedTokens": 58956,
+    "unknownRequests": 0
+  },
+  "createdAt": "2026-12-08T06:38:11.584Z",
+  "finishedAt": "2026-12-08T06:39:05.868Z",
+  "testActions": [
+    {
+      "key": "ArrowRight",
+      "kind": "key_hold",
+      "durationMs": 1900
+    },
+    {
+      "kind": "expect_game_over",
+      "outcome": "win"
+    }
+  ],
+  "verification": {
+    "round": 0,
+    "checks": [
+      {
+        "name": "ready",
+        "passed": true,
+        "summary": "收到匹配版本的 READY"
+      },
+      {
+        "name": "step_1",
+        "passed": true,
+        "summary": "第 1 步：按住 ArrowRight 1900 ms"
+      },
+      {
+        "name": "step_2",
+        "passed": true,
+        "summary": "第 2 步：期望胜利结算，实际胜利"
+      },
+      {
+        "name": "interaction",
+        "passed": true,
+        "summary": "按真实操作核对预期分数或胜负结果"
+      },
+      {
+        "name": "restart_ready",
+        "passed": true,
+        "summary": "重新加载收到新实例的 READY"
+      },
+      {
+        "name": "restart_reset",
+        "passed": true,
+        "summary": "重开后的分数与首局初始值一致，结算状态已清空"
+      },
+      {
+        "name": "restart_step_1",
+        "passed": true,
+        "summary": "重开后 · 第 1 步：按住 ArrowRight 1900 ms"
+      },
+      {
+        "name": "restart_step_2",
+        "passed": true,
+        "summary": "重开后 · 第 2 步：期望胜利结算，实际胜利"
+      },
+      {
+        "name": "restart",
+        "passed": true,
+        "summary": "重新开始后再次完成相同试玩路径"
+      }
+    ],
+    "errors": [],
+    "evidence": [
+      {
+        "id": "round-0-first.png",
+        "label": "进入游戏时"
+      },
+      {
+        "id": "round-0-after.png",
+        "label": "操作之后"
+      }
+    ],
+    "candidateHash": "e003692d6d99a19924a2dcba384cdf3570e3d87952d31938ef2a5da9561b1848"
+  },
+  "events": 48,
+  "oldVersionPreserved": true,
+  "publishedPointerPreserved": true,
+  "browser": {
+    "firstPlay": "win",
+    "restart": "win",
+    "score": 1,
+    "details": true,
+    "mobile": true,
+    "consoleErrors": []
+  }
+}

@@ -11,7 +11,7 @@ import { oauthRoutes } from './oauth.js';
 import { assetRoutes } from './assets.js';
 import { jobRoutes } from './jobs.js';
 import { gameRoutes, runtimeRoutes } from './play.js';
-import { seedFixtures, seedImportedLive } from './seed.js';
+import { seedFixtures, seedImportedLive, upgradeSeedDisplay } from './seed.js';
 
 const config = configuration();
 const db = createDatabase(requireEnv('DATABASE_URL'));
@@ -53,6 +53,7 @@ try {
   if (config.seed) {
     await seedFixtures(services);
     await seedImportedLive(services);
+    await upgradeSeedDisplay(services);
   }
   const host = process.env.HOST ?? '0.0.0.0';
   await runtime.listen({ host, port: Number(process.env.RUNTIME_PORT ?? '4100') });

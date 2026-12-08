@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { assetPath, editablePath, gameSpecSchema, limits, uuid, visualReviewSchema } from '@arcadeforge/contracts';
+import { assetPath, editablePath, gameSpecSchema, gameplayTestSchema, hasGameplayAssertion, limits, uuid, visualReviewSchema } from '@arcadeforge/contracts';
 import type { AgentToolResult, GameSpec } from '@arcadeforge/contracts';
 import { digest, validateEditable } from '@arcadeforge/runtime';
 import type { AttachmentSnapshot } from '@arcadeforge/db';
@@ -44,7 +44,11 @@ export function materialTools(materials: Map<string, Material>) {
 }
 
 export const designTool = (submit: (spec: GameSpec) => AgentToolResult) => tool('submit_design',
-  'Submit the complete game design. Test keys must be supported by Playwright (e.g. ArrowLeft, Space, Enter). Use #RRGGBB palette. Bind each requested sprite by its actual asset ID.', gameSpecSchema, submit);
+  'Submit the full game design with a concrete test path ending in expect_score (positive minimum) or expect_game_over (win/lose). Tests use real controls after Enter starts the game, up to 12 actions and 12 seconds of holds/waits. Use #RRGGBB palette and actual sprite IDs.',
+  gameSpecSchema, value => {
+    const plan = gameplayTestSchema.safeParse(value.testActions);
+    return plan.success ? submit(value) : bad('missing_gameplay_test', plan.error.issues.map(issue => issue.message).join('、'));
+  });
 export const reviewTool = (submit: (review: z.infer<typeof visualReviewSchema>) => AgentToolResult) => tool('submit_visual_review',
   'Submit the visual verdict. Pass only when all recorded defects are minor. Use screenshots as evidence.', visualReviewSchema, submit);
 
@@ -81,6 +85,16 @@ export function workspaceTools(files: Map<string, Buffer>, materials: Map<string
   }
   return [
     ...materialTools(materials),
+    ...(!hasGameplayAssertion(spec.testActions) && finishName === 'finish_build' ? [tool('set_test_actions',
+      'Add a real gameplay test for this legacy design before finishing. Use ordinary controls to reach a score or win/lose result. End with expect_score or expect_game_over. The verifier starts with Enter and replays the same test after a fresh restart. Keep rules and difficulty unchanged. Tests are fixed once submitted.',
+      z.strictObject({ actions: gameplayTestSchema }), ({ actions }) => {
+        if (hasGameplayAssertion(spec.testActions)) return bad('test_plan_frozen', '试玩结果已确定，请按检查反馈调整游戏代码');
+        if (actions.some(action => action.kind === 'pointer_click' && (action.x >= spec.viewport.width || action.y >= spec.viewport.height))) {
+          return bad('invalid_test_position', '试玩点击坐标须位于画布内');
+        }
+        spec.testActions = actions;
+        return ok('试玩步骤与预期结果已保存', actions);
+      })] : []),
     tool('list_files', 'List editable files and already bound images.', z.strictObject({}), () => ok('候选文件已列出', [...files].map(([path, bytes]) => ({ path, bytes: bytes.length })))),
     tool('read_file', 'Read an editable file. Offset is in Unicode JS string positions, use nextOffset for more.',
       z.strictObject({ path: editPath, offset: z.int().min(0).max(limits.codeBytes).optional() }), ({ path, offset = 0 }) => {
@@ -89,7 +103,7 @@ export function workspaceTools(files: Map<string, Buffer>, materials: Map<string
         onRead(path);
         const content = bytes.toString('utf8');
         const excerpt = content.slice(offset, offset + 18000);
-        return ok('已读取源码', { path, content: excerpt, nextOffset: offset + excerpt.length < content.length ? offset + excerpt.length : null });
+        return ok('已读取源码', { path, offset, content: excerpt, nextOffset: offset + excerpt.length < content.length ? offset + excerpt.length : null });
       }),
     tool('write_file', 'Write game.js, hud.css, or a local src/*.js module. Arguments contain full file text.',
       z.strictObject({ path: editPath, content: fileText }), ({ path, content }) => set(path, Buffer.from(content))),

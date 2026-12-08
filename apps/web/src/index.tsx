@@ -105,8 +105,10 @@ function Auth() {
   return <main className="shell auth-layout"><section className="auth-panel"><h1>{register ? '创建账户' : '登录 ArcadeForge'}</h1>
     <form onSubmit={event => void authenticate(event)}>
       {register && <label>昵称<input name="displayName" minLength={1} maxLength={48} required autoComplete="nickname" /></label>}
-      <label>邮箱<input type="email" name="email" required autoComplete="email" /></label>
-      <label>密码<input type="password" name="password" minLength={8} maxLength={128} required autoComplete={register ? 'new-password' : 'current-password'} /></label>
+      <label>邮箱<input type="email" name="email" required maxLength={254} autoComplete="username" /></label>
+      <label>密码<input type="password" name="password" minLength={register ? 8 : undefined} maxLength={128} required autoComplete={register ? 'new-password' : 'current-password'}
+        aria-describedby={register ? 'register-password-hint' : undefined} />
+        {register && <span id="register-password-hint">至少 8 个字符</span>}</label>
       {error && <span className="error-inline" role="alert">{error}</span>}
       <button className="button primary" disabled={submitting}>{submitting ? '正在验证…' : register ? '注册' : '登录'}</button>
     </form>
@@ -143,10 +145,11 @@ function Play() {
 function Create() {
   const { user } = useContext(AccountContext);
   const location = useLocation();
+  const { gameId } = useParams();
   if (user === undefined) return <main className="shell"><div className="notice">正在检查登录状态</div></main>;
   if (!user) return <main className="shell"><div className="notice"><p>登录后即可保存草稿与创作记录。</p>
     <Link className="button primary" to={`/auth?next=${encodeURIComponent((location.pathname + location.search))}`}>登录创作</Link></div></main>;
-  return <CreateWorkspace />;
+  return <CreateWorkspace key={`${user.id}:${gameId ?? 'new'}`} userId={user.id} />;
 }
 
 function App() {
@@ -154,10 +157,10 @@ function App() {
   const [authError, setAuthError] = useState('');
   useEffect(() => {
     let active = true;
-    void api<{ user: User }>('/auth/session').then(data => { if (active) setUser(data.user); }).catch(error => {
+    void api<{ user: User }>('/auth/session').then(data => { if (active) setUser(current => current === undefined ? data.user : current); }).catch(error => {
       if (!active) return;
       if (!(error instanceof ApiError && error.status === 401)) setAuthError(problem(error));
-      setUser(null);
+      setUser(current => current === undefined ? null : current);
     });
     return () => { active = false; };
   }, []);

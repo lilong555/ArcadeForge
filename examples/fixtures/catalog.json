@@ -2,7 +2,8 @@
   {
     "key": "neon-courier",
     "gameId": "775e04de-4fd2-43ec-8394-759961af535f",
-    "versionId": "da67214e-8761-4d2f-a538-a491fd228f96",
+    "versionId": "2e14e743-7459-426a-bbf4-5e647e77f041",
+    "previousVersionIds": ["da67214e-8761-4d2f-a538-a491fd228f96", "29e6f681-f682-466a-8bfb-9ba34fba9f2e", "ff0b8f43-1e2a-4907-aab9-414033587deb", "fba68916-6947-4a00-9f4a-f7257db200ab"],
     "file": "../reference-game.js",
     "cover": "neon-courier.png",
     "tags": ["动作", "飞船"],
@@ -17,7 +18,8 @@
   {
     "key": "orbit-garden",
     "gameId": "0bdff515-95ee-43b0-8e20-546ec747529a",
-    "versionId": "52e878c4-cc37-4dee-9d1d-ececef215a85",
+    "versionId": "f947c000-e41e-4b03-9fb6-ad4cf26d362a",
+    "previousVersionIds": ["52e878c4-cc37-4dee-9d1d-ececef215a85", "87dae8ee-41c9-42d6-beb5-a556cfc74d06", "6fa7bc31-b11f-4d74-abf1-e52a444b59a0", "834a587a-53ba-4833-969e-e7abf336bc0b"],
     "file": "orbit-garden.js",
     "cover": "orbit-garden.png",
     "tags": ["解谜", "棋盘"],

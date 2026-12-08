@@ -32,12 +32,14 @@ versions/{gameId}/{versionId}/
 | `sdk.hud.set({title, body, score, hint})` | SDK 安全 textContent 渲染；可选 hud.css 样式。 |
 | `sdk.sfx.play('jump' / 'coin' / 'hit' / 'win' / 'lose')` | Web Audio 振荡器合成，无需外部音频，用户首次操作后解锁 AudioContext；提供音量/静音，背景音可用 SDK 合成循环。 |
 | `sdk.score(value)` | SCORE 更新，有限数值、节流；仅展示。 |
-| `sdk.gameOver({outcome, score})` | 停止玩法帧循环，发送 GAME_OVER；宿主提供重启。 |
+| `sdk.gameOver({outcome, score})` | 停止玩法帧循环，发送 GAME_OVER；结算后 Enter 或主键点击发送 RESTART，宿主创建并开始新实例。 |
 | `input.keysDown / keysPressed / pointer` | 持续按键、边沿触发、逻辑坐标/点击；SDK 在每帧清理边沿状态。 |
 
 TypeScript 定义见 `packages/contracts/src/index.ts`；完整可参考示例 `examples/reference-game.js`（Builder 质量标杆）。游戏应有开始画面、规则与操作提示、反馈（粒子/震动/音效）、明确结束条件和结算；不同玩法不需强求固定帧变化。
 
 ## 3. 清单、冻结和不可变版本
+
+历史消息编辑经过同一 Session、Origin、Game owner 与资产所有权校验。服务端根据来源消息推导基础版本：用户消息采用原任务的 `base_version_id`，主创回复采用其产物版本，并验证 ready 与撤销状态。请求中另带基础版本时必须与推导结果一致。消息父引用和历史来源引用使用同游戏复合外键；新分支以追加消息、任务和版本保存。读取指定任务的对话同时校验任务所有者及游戏归属，模型上下文只沿祖先链提取。原消息、旧版本与发布指针保持完整。
 
 `GameManifest` 包含 schemaVersion=1、runtimeContract=`arcadeforge.canvas2d.v1`、gameId/versionId、entrypoint、cover、viewport、controls、assets、files、totalBytes、bundleSha256。JSON Schema 见 `packages/contracts/game-manifest.schema.json`；平台检查文件路径、唯一性、必需文件、资产引用、MIME/字节与哈希。
 
@@ -47,7 +49,11 @@ TypeScript 定义见 `packages/contracts/src/index.ts`；完整可参考示例 `
 
 宿主请求 `POST /api/games/:id/play-sessions` 获得固定版本、远端 manifest/runtime URL、manifestSha256、遥测 token。预览走同一 SDK/协议，使用短期单版本签名 URL。两者的 URL 都指向 Runtime 监听器，入口由它从 RustFS 读取。宿主先检查 manifest 的版本、契约和摘要，按声明预加载图片（并行、无凭据）并挂载 iframe；SDK 自己完成必要资源加载/初始化。利用版本化 URL 的 immutable 缓存减少重复下载；不能为了提速省略错误状态。具体埋点见 04。
 
-Runtime 消息：`READY / SCORE / GAME_OVER / ERROR`，携带 protocol/schemaVersion/gameId/versionId/loadId。宿主每次挂载在 URL fragment 中传递随机 loadId 和自己的 Origin。CSP `frame-ancestors` 限制可嵌入主站，SDK 依据明确的目标 Origin 发消息；宿主检查 current iframe window、opaque origin `null`、game/version/loadId、消息 schema、大小和频率。只影响游戏 UI/非可信遥测，不授予权限。重启销毁 iframe 并重新挂载，旧 loadId 消息拒绝。
+Canvas 2D 以 `sdk.width`、`sdk.height` 为游戏逻辑坐标。SDK 根据舞台可用尺寸和设备像素比设置 Canvas 绘图像素，画布上限为 3840×2160，保持原宽高比。舞台大小与像素比变化时更新画布，指针坐标始终映射到逻辑坐标。游戏在 `render()` 设置绘制样式，SDK 管理实际画布尺寸。画布接受指针与键盘焦点，舞台右下角的扬声器图标用声波和叉号区分声音状态。
+
+试玩和草稿预览的全屏由宿主页面控制。舞台按比例放大，当前 iframe 实例保留。浏览器原生全屏不可用时，舞台铺满当前页面的可视区域。
+
+Runtime 消息：`READY / SCORE / GAME_OVER / RESTART / ERROR`，携带 protocol/schemaVersion/gameId/versionId/loadId。宿主每次挂载在 URL fragment 中传递随机 loadId 和自己的 Origin。CSP `frame-ancestors` 限制可嵌入主站，SDK 依据明确的目标 Origin 发消息；宿主检查 current iframe window、opaque origin `null`、game/version/loadId、消息 schema、大小和频率。只影响游戏 UI/非可信遥测，不授予权限。重启销毁 iframe 并重新挂载，旧 loadId 消息拒绝。RESTART 仅在当前实例已经就绪并结算后生效，每个实例接收一次；SDK 保持结算帧静止，主键点击或 Enter 触发新实例，并在新实例首帧注入一次开始输入。
 
 ## 5. 浏览器隔离与 HTTP 边界
 
@@ -70,9 +76,13 @@ frame-ancestors APP_ORIGIN; sandbox allow-scripts
 
 Verifier 在 loopback 上启动临时可信 Host 与 Runtime 静态服务，使用正式外壳、SDK、CSP/CORS 与 iframe 逻辑。Playwright context 路由只允许该次 loopback 的 Host/Runtime URL，其他请求 abort（禁 service workers）；禁止跨站跳转并记录失败，网络配置作为额外边界。浏览器执行生成代码，收集 console/pageerror、资源失败、READY 与输入动作、首帧和操作后截图。报告是 JSON + 两张有界 PNG base64；验证结束销毁 context/browser、服务和临时目录。超时由 supervisor 终止浏览器子进程，返回结构化错误。
 
+试玩结果使用共享 Runtime 消息 Schema 校验，并核对 source window、opaque origin、gameId/versionId/loadId。分数断言检查有限正数下限，胜负断言检查明确 outcome；游戏在实际操作前提前结算时返回检查失败。重开分配新的 loadId，重新加载游戏实例、核对初始状态并复测既定路径，旧消息与新实例隔离。模型可补充缺少结果检查的旧试玩计划，补充完成后和调整期间保持固定，平台始终保留启动、资源、错误和重开检查。
+
 默认 `VERIFIER_CHROMIUM_SANDBOX=true`。Compose 使用非 root、`cap_drop: ALL`、`no-new-privileges`、只读根文件系统与 tmpfs，限制为 1 CPU、1.5 GiB RAM、256 pids 和 256 MiB shm。`docker/chromium-seccomp.json` 允许 Chromium 创建用户命名空间并在其中 chroot，启动时实测浏览器沙箱。配置基于 [Playwright seccomp profile](https://github.com/microsoft/playwright/blob/v1.64.1/utils/docker/seccomp_profile.json)。宿主确实不支持 sandbox 时可**显式**设 false，记录该模式；此时仅在本机隔离开发环境、受控自备输入/人工审核候选下使用，不向不可信公众开放 Create。禁止因失败静默降级。内网网络和路由拦截不是 Chromium sandbox 的等价替代。
 
 ## 7. 生产演进与已知边界（集中）
+
+云端入口由 `compose.cloud.yml` 与 `docker/Caddyfile` 提供。Caddy 分别将主站和 Runtime 域名代理到 Web 与 Runtime 监听器，Runtime 路由移除请求中的 Cookie/Authorization。主站保持 SSE 即时刷新，证书状态持久保存在独立卷。云端覆盖配置固定启用 Secure Cookie 和 Chromium 沙箱，各服务配置自动重启。
 
 本地 48h 原型不等于生产级隔离。生成代码在浏览器中仍有逃逸漏洞、资源耗尽、可能的网络旁路/自导航风险；CSP、静态检查、截图、`READY` 和哈希不能证明安全或可玩性。Verifier 的 `internal` 网络隔绝常规外部路由，但仍连接 Worker；浏览器请求拦截不等于内核级隔离。浏览器沙箱关闭时不能承载不可信公共生成。部署云端 demo 使用 TLS、独立 Runtime hostname、限制创作账号/邀请、先人工审查发布内容、强密钥、服务无公网直连；线上模式若未配置创作者 allowlist，则拒绝开放 Create；无法满足则只部署受限试玩，报告公网 Create 限制。
 
@@ -81,3 +91,5 @@ Verifier 在 loopback 上启动临时可信 Host 与 Runtime 静态服务，使�
 生产扩展优先级：独立 API/Worker/Runtime 凭证与最小 IAM、独立 Runtime 服务和只读 DB role；真正网络隔离（防外部和横向访问）、独立容器/微虚拟机执行、资源硬配额、恶意内容审核；分布式队列租约/epoch/持久阶段检查点；更严格 CSRF、速率/成本限制、访问审计和撤回、版本化缓存治理。浏览器 SRI 可作为后续强化，本原型保留 manifest/hash 和固定外壳的完整性检查。
 
 参考：[Playwright Docker](https://playwright.dev/docs/docker)、[MDN iframe sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe)、[CSP3](https://www.w3.org/TR/CSP3/)、[RFC 6265](https://www.rfc-editor.org/rfc/rfc6265.html#section-8.5)。
+
+协作影片由可信前端根据当前用户有权读取的任务事件生成。名称与摘要按文本转义，脚本和动画模板固定，HyperFrames Player、运行库和 GSAP 随 Web 镜像本地打包。运行库以 `data-hyperframes-preview-runtime` 标记识别，数据更新由官方 `runtimedataapplied` 回执确认。播放器启用 `interactive`，节点选择消息校验来源窗口、任务 ID 与当前可见成员。宿主时钟通过限定消息传递毫秒级播放位置，避免视频帧取整遗漏相邻终态事件。影片 iframe 展示协作记录及需要 owner 权限的验证截图；游戏产物继续使用独立 Runtime 与沙箱。

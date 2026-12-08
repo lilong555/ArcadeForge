@@ -38,6 +38,38 @@ docker compose logs api worker verifier
 
 `/readyz` 由主 API 提供，迁移、建桶和示例导入完成后就绪；Verifier 的 `/healthz` 在浏览器启动探针通过后可用。`docker compose down` 保留数据；只在专门测试环境 `down -v` 做冷启动。重复启动不生成新 seed、不重复迁移、不重新调用模型。冷启动第三个示例从此前真实 Create 的导出产物导入，保留来源标识 `imported_live`。开发前期允许仅有 fixture，但最终验收必须三例，其中至少一例真实 Create；不把人工参考游戏当真实生成证据。
 
+内置示例更新 Canvas 播放器时，API 可从原公开版本读取已核验的游戏文件，打包并发布独立的示例版本。原版本文件及清单继续按原地址提供，用户作品沿用各自的显式发布流程。
+
+### 云端 Demo 部署
+
+云主机使用 Docker Engine 与 Compose v2，建议预留 4 vCPU、8 GiB 内存和 30 GiB 可用磁盘，供镜像构建和浏览器试玩使用。主机应支持 Chromium 非特权用户命名空间，并能访问模型服务和镜像仓库。两个独立域名分别作为主站和 Runtime，A/AAAA 记录指向该主机。TCP 80/443 提供证书验证及 HTTPS 访问。
+
+复制 `.env.example` 为 `.env.cloud`，设置权限 `chmod 600 .env.cloud`。部署环境使用独立的数据库密码、对象存储密钥和预览签名密钥；密码可采用 `openssl rand -hex 32` 生成，保持 PostgreSQL URL 可用。配置如下：
+
+| 变量 | 配置 |
+|---|---|
+| `APP_ORIGIN` | 主站 HTTPS origin，例如 `https://arcade.example.com` |
+| `RUNTIME_ORIGIN` | 独立游戏 HTTPS origin，例如 `https://games.example.com` |
+| `NODE_ENV` / `COOKIE_SECURE` | `production` / `true`，云端 Compose 同时固定这两个值 |
+| `POSTGRES_PASSWORD` | 本次部署独立的随机密码 |
+| `RUSTFS_ACCESS_KEY` / `RUSTFS_SECRET_KEY` | 本次部署独立的对象存储凭据 |
+| `PREVIEW_SIGNING_KEY` | 至少 32 字节的独立随机密钥 |
+| `LLM_BASE_URL` / `LLM_API_KEY` | 已授权模型地址及服务端凭据 |
+| `CREATE_ALLOWED_EMAILS` | 获准创作的账户邮箱，多个邮箱使用逗号分隔 |
+| OAuth `*_REDIRECT_URI` | 使用主站域名的实际回调地址，启用对应 provider 时配置 |
+
+```bash
+docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml config --quiet
+docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml up --build -d --wait
+docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml ps
+```
+
+Caddy 从 `docker/Caddyfile` 加载两条域名路由，自动申请并续签 TLS 证书，证书保存在 `caddy_data`。主站代理到 `web:3000`，保持 SSE 即时传输；Runtime 代理到 `api:4100`，在入口移除 Cookie 与 Authorization。数据库、对象存储和验证服务使用内部网络。已有的主站 3000 和 Runtime 4100 端口仅绑定主机 loopback。服务使用 `unless-stopped` 自动恢复，Worker 维持单实例并沿用启动时的遗留任务处理。
+
+首次启动由 API 完成迁移、建桶和三款示例导入。更新部署前确认生成队列空闲，再执行相同命令；保留同一 Compose 项目名、`.env.cloud`、`pgdata`、`s3data` 和证书卷。数据库和对象存储凭据随持久数据保留。公开验收检查 HTTPS、注册登录、三款游戏、独立 Runtime、实际生成、SSE、重新开始和显式发布，并将真实 URL 与结果写入验收记录。
+
+当前阿里云 Demo 部署在 `/opt/arcadeforge`，主站 `https://arcade.liyinlong.me`，Runtime `https://games.liyinlong.me`。主机为 2 vCPU、约 1.6 GiB RAM，配有 4 GiB swap；镜像在研发机完成构建并传输，服务器使用 `up -d --no-build --pull never --wait` 启动。该主机适合受限演示，实际浏览器和模型任务结果记录在验收证据中。七个服务使用独立的 Compose 项目及数据卷，既有 `agentcloud-runtime` 服务同时运行。
+
 ## 3. 十二条硬验收（实际执行后填写）
 
 | ID | 验收通过条件 | 证据 |
@@ -67,10 +99,20 @@ docker compose logs api worker verifier
 |---|---|---|
 | 0:00–0:35 | 首页、登录、三款游戏及 Play | 真实首页数据、远端加载、首帧诊断 |
 | 0:35–1:15 | 登录 Create，对话输入创意，上传图片与规则文档 | 附件、素材使用、Vision 和需求进入链路 |
-| 1:15–2:15 | SSE 生成、验证、Critic 两张截图、Repairer 修复前后 | 真实 Agent 轨迹、修复 diff、报告；长过程使用有明确时间标记的真实录屏剪辑 |
+| 1:15–2:15 | 创作对话的实时进度及可玩结果 | 阶段与持久事件对账，验证与修复证据单独查看；长过程使用有明确时间标记的真实录屏剪辑 |
 | 2:15–2:55 | 试玩草稿、发布；Home 出现并 Play | 草稿和公开分离、远端入口 |
 | 2:55–3:35 | 再发一句修改请求，展示 v2 和旧 v1 | 实际基于旧代码迭代、显式新发布 |
 | 3:35–4:25 | 诊断抽屉、Network、DB job/version/events、S3 文件与 worker 日志 | 真实遥测、文件/元信息/版本对账 |
 | 4:25–4:50 | Compose、仓库 commit、Skill、完成度与边界 | 可复现、AI 协作、真实 OAuth/云端实际状态与一周计划 |
 
 不要求生成一定在视频段落的秒数内完成；用真实同一 job 的录屏或清楚标记的剪辑展示，不用静态模拟进度。截图/视频需脱敏 token、邮箱与模型配置中的秘密。
+
+创作现场的影片依赖固定版本 `@hyperframes/player@0.10.22` 与 `gsap@3.14.2`，按需加载播放器。Web 构建包含本地运行库，正常播放无需外部 CDN。首次安装依赖后按现有 Compose 流程构建。
+
+协作直播验收覆盖暂停时画面与成员详情冻结、时间轴持续接收记录、倍速追赶后自动直播、终态一致性、断线恢复及窄屏点击。生成回归覆盖静态反馈跨工具保留、检查通过后的验收顺序，以及模型超时和输出未完成的有界恢复。
+
+历史对话分支由 `003_conversation_branches.sql` 建立，旧用户消息根据原任务基础版本对应的回复回填父引用，主创回复接回同任务用户消息。迁移随 API 初始化执行，Worker 在 API 就绪后启动。
+
+`docker compose exec -T api pnpm test:integration` 在临时 PostgreSQL schema 中验证迁移、消息分支、权限、幂等、重试和分页；结束清理该 schema。该套测试使用明确标注的合成记录，覆盖真实数据库和路由。浏览器回归覆盖旧消息编辑、附件复用、取消、首条消息空起点、刷新与导航恢复、失败重发及原分支切换。真实模型验收从已有历史要求创建新版本，核对基础源码、持久父链、产物及旧版本摘要，实测结果见本地验收记录。
+
+构建后运行 `pnpm test:verifier`，使用本地 Chromium 实测连续输入、胜负与得分断言、缺失结算、错误目标、开始前结算、运行异常及后续候选恢复。该测试使用明确标注的 fixture 游戏；真实产物复现和真实模型草稿分别记录。Compose 中可使用 `docker compose exec -T verifier node --test tests/verifier/gameplay.test.mjs` 在正式隔离容器复验。新增断言与重开路径同时受原 45 秒验证总时限约束。

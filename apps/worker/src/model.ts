@@ -6,7 +6,8 @@ export interface NativeTool { type: 'function'; name: string; description: strin
 export interface ModelRecord { sequence: number; durationMs: number; status?: number; requestId?: string; tokens: number | null; code?: string }
 export type ModelInput = Record<string, unknown>;
 export class WorkError extends Error {
-  constructor(readonly code: string, message: string) { super(message); }
+  readonly code: string;
+  constructor(code: string, message: string) { super(message); this.code = code; }
 }
 
 const responseSchema = z.looseObject({ output: z.array(z.looseObject({ type: z.string() })), id: z.string().optional(),
@@ -20,6 +21,7 @@ export function createModel(base: string, key: string, model: string) {
     instructions: string; input: ModelInput[]; tools: NativeTool[]; signal: AbortSignal; before: () => Promise<number>;
     record: (record: ModelRecord) => Promise<void>;
   }) {
+    let retryInput = options.input;
     for (let retry = 0; ; retry++) {
       const sequence = await options.before();
       const started = performance.now();
@@ -27,11 +29,12 @@ export function createModel(base: string, key: string, model: string) {
       let output: ModelInput[] | undefined;
       let error: WorkError | undefined;
       let retryable = false;
+      const requestTimeout = AbortSignal.timeout(budget.timeoutMs);
       try {
         const response = await fetch(url, { method: 'POST', redirect: 'error',
-          signal: AbortSignal.any([options.signal, AbortSignal.timeout(budget.timeoutMs)]),
+          signal: AbortSignal.any([options.signal, requestTimeout]),
           headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model, instructions: options.instructions, input: options.input, tools: options.tools,
+          body: JSON.stringify({ model, instructions: options.instructions, input: retryInput, tools: options.tools,
             tool_choice: 'required', parallel_tool_calls: false, reasoning: { effort: 'low' }, max_output_tokens: 8192, store: false, include: ['reasoning.encrypted_content'],
           }),
         });
@@ -48,7 +51,10 @@ export function createModel(base: string, key: string, model: string) {
           const body = parsed.data;
           if (!log.requestId && body.id && /^[a-z0-9._-]{1,120}$/i.test(body.id)) log.requestId = body.id;
           log.tokens = body.usage?.total_tokens ?? null;
-          if (body.status === 'incomplete') throw new WorkError('model_output_incomplete', '模型输出超出单次预算或未完成');
+          if (body.status === 'incomplete') {
+            retryable = true;
+            throw new WorkError('model_output_incomplete', '模型输出超出单次预算或未完成');
+          }
           output = body.output.filter(item => item.type === 'function_call' || item.type === 'message'
             || (item.type === 'reasoning' && typeof item.encrypted_content === 'string'));
         }
@@ -56,7 +62,7 @@ export function createModel(base: string, key: string, model: string) {
         if (failure instanceof WorkError) error = failure;
         else {
           retryable = true;
-          error = new WorkError('model_network_error', '连接模型超时或网络请求失败');
+          error = requestTimeout.aborted ? new WorkError('model_request_timeout', '模型单次响应超时') : new WorkError('model_network_error', '连接模型失败');
         }
       } finally {
         log.durationMs = Math.round(performance.now() - started);
@@ -66,6 +72,9 @@ export function createModel(base: string, key: string, model: string) {
       options.signal.throwIfAborted();
       if (output) return output;
       if (!retryable || retry >= 2) throw error ?? new WorkError('model_empty', '模型响应无有效内容');
+      if (error?.code === 'model_request_timeout' || error?.code === 'model_output_incomplete') {
+        retryInput = [...options.input, { role: 'developer', content: 'The last request did not complete. No tool calls from that request were executed. Continue from the acknowledged workspace state. Return one small complete tool call. For code changes, split the work into focused patches or a small local module, then continue in later calls. Avoid repeating completed edits.' }];
+      }
       await delay(500 * 2 ** retry, undefined, { signal: options.signal });
     }
   }

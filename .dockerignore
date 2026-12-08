@@ -6,6 +6,7 @@ node_modules
 **/node_modules
 **/dist
 docs/evidence
+delivery
 playwright-report
 test-results
 *.zip

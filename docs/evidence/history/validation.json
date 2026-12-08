@@ -1,0 +1,65 @@
+{
+  "kind": "real_model",
+  "at": "2026-12-08T05:44:52.218Z",
+  "gameId": "83c164c0-10f9-400a-98d9-e4bf4b296428",
+  "jobId": "257382ca-0db6-470a-a24f-8a8e47c477de",
+  "versionId": "a5a75287-7207-44d7-b9bf-2ba399bc2fb0",
+  "sourceMessageId": "688681e3-a3cf-46f9-9111-c9c931120b34",
+  "sourceVersionNo": 2,
+  "baseVersionId": "84429f14-4b0b-477f-bc68-5754c2e7e211",
+  "historyFrom": {
+    "mode": "edit",
+    "messageId": "688681e3-a3cf-46f9-9111-c9c931120b34"
+  },
+  "prompt": "只把飞船配色改成暖橙色（船身 #ffb347，船窗 #fff0cf，尾焰 #ff8c42），沿用所选基础版本的胜利提示、玩法、目标和操作。复用原设计，做一次小幅配色修改。",
+  "status": "succeeded",
+  "modelCalls": 8,
+  "repairCount": 0,
+  "usage": {
+    "reportedTokens": 24884,
+    "unknownRequests": 0
+  },
+  "createdAt": "2026-12-08T05:42:19.158Z",
+  "finishedAt": "2026-12-08T05:43:03.213Z",
+  "ancestorMessageIds": [
+    "b9312931-2a6c-4faf-8dc0-cb080505125a",
+    "8dd42a57-54c7-4416-a86a-29cf9ae5f161"
+  ],
+  "messageCount": 4,
+  "originalBaseHash": "e5faef3da00e845181b3b1adbc0cc47b18306b0a7e5c1967b09f0955f3dba47b",
+  "newCodeHash": "5e7d8e9fa51ec7ae4b0efa7857a94531cb7aa62836717919115ad71482415dbe",
+  "originalLatestHash": "e75abf155bc6e9e8f0431066727203060a5830f3ac5a4484d2d87cdbfbf02569",
+  "originalBranchPreserved": true,
+  "oldVersionHashesPreserved": true,
+  "publishedPointerPreserved": true,
+  "playResult": {
+    "canvas": "送达成功！",
+    "score": 1,
+    "baseReportsGameOver": false
+  },
+  "browserChecks": [
+    "编辑旧要求",
+    "刷新恢复起点与草稿",
+    "390 px 布局",
+    "真实提交",
+    "祖先链核对",
+    "实际游戏通关",
+    "打开原分支",
+    "原分支刷新"
+  ],
+  "consoleErrors": [],
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "unitTests": 11,
+    "integrationScenarios": 7,
+    "integrationTestsIncludingParent": 8,
+    "e2eTests": 12,
+    "build": "passed"
+  },
+  "screenshots": [
+    "edit-desktop.png",
+    "edit-mobile.png",
+    "branch-play.png"
+  ]
+}

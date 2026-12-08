@@ -1,0 +1,49 @@
+{
+  "kind": "real_artifact_replay",
+  "gameId": "83c164c0-10f9-400a-98d9-e4bf4b296428",
+  "versionId": "a5a75287-7207-44d7-b9bf-2ba399bc2fb0",
+  "versionNo": 6,
+  "codeHash": "5e7d8e9fa51ec7ae4b0efa7857a94531cb7aa62836717919115ad71482415dbe",
+  "actions": [
+    {
+      "kind": "key_hold",
+      "key": "ArrowRight",
+      "durationMs": 1800
+    },
+    {
+      "kind": "expect_game_over",
+      "outcome": "win"
+    }
+  ],
+  "candidateHash": "c669fe4c24c6904889f55de4850b4bfe25ec23afcd73b0e5f77351eeb7a9f300",
+  "passed": false,
+  "durationMs": 5896,
+  "errors": [
+    {
+      "code": "gameplay_expectation_failed",
+      "message": "第 2 步：期望胜利结算，实际尚未上报。请检查达成条件、操作响应和 sdk.gameOver 调用。"
+    }
+  ],
+  "checks": [
+    {
+      "name": "ready",
+      "passed": true,
+      "summary": "收到匹配版本的 READY"
+    },
+    {
+      "name": "step_1",
+      "passed": true,
+      "summary": "第 1 步：按住 ArrowRight 1800 ms"
+    },
+    {
+      "name": "step_2",
+      "passed": false,
+      "summary": "第 2 步：期望胜利结算，实际尚未上报"
+    },
+    {
+      "name": "interaction",
+      "passed": false,
+      "summary": "按真实操作核对预期分数或胜负结果"
+    }
+  ]
+}
