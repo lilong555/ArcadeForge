@@ -2,7 +2,7 @@
 
 研发使用 Codex 及本地 Docker、TypeScript、PostgreSQL、RustFS 和 Playwright。用户确认按工程文档推进，提供模型访问参数，并明确本轮先完成本地交付。研发工具负责实现与复核，产品运行时调用 `gpt-6.2-sol` 执行主创、Architect、Builder、Visual Critic 和 Repairer。
 
-用户要求「去网络上找一些优化用户交互设计和前端页面的设计的 skill 或者好的方法，用他们来优化项目」。Codex 通过 GitHub 读取 Anthropic frontend-design 与 Vercel web-design-guidelines 及其附带规则，审查现有草稿恢复、上传保存、SSE 清理、历史分支、舞台加载与重开流程，并应用于真实游戏主视觉、三步创作引导、附件反馈、登录表单和窄屏导航。源码位于 `apps/web/src/{index,create,ui}.tsx` 与 `style.css`；浏览器回归位于 `tests/e2e/interaction-design.spec.ts`。截图审查覆盖 320–1440 px；15 项单测、17 项浏览器回归及构建通过，来源与执行记录见 [交互验收](interaction-design/validation.json)。文档按仓库 sync-docs Skill 核对六篇设计文件，产品、上传、客户端请求、交付与协作章节及 README 同步当前行为。
+用户要求「去网络上找一些优化用户交互设计和前端页面的设计的 skill 或者好的方法，用他们来优化项目」。Codex 通过 GitHub 读取 Anthropic frontend-design 与 Vercel web-design-guidelines 及其附带规则，审查现有草稿恢复、上传保存、SSE 清理、历史分支、舞台加载与重开流程，并应用于真实游戏主视觉、三步创作引导、附件反馈、登录表单和窄屏导航。实现提交 `8bd66d0`。源码位于 `apps/web/src/{index,create,ui}.tsx` 与 `style.css`；浏览器回归位于 `tests/e2e/interaction-design.spec.ts`。截图审查覆盖 320–1440 px；15 项单测、17 项浏览器回归及构建通过，来源与执行记录见 [交互验收](interaction-design/validation.json)。文档按仓库 sync-docs Skill 核对六篇设计文件，产品、上传、客户端请求、交付与协作章节及 README 同步当前行为。
 
 | 工作包 | 实现与验收证据 |
 |---|---|

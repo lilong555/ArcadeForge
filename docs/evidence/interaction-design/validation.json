@@ -73,5 +73,6 @@
     "servicesRunning": 7,
     "creatorLoginAndDraftRestore": true,
     "staticAssetsMatchLocalBuild": true
-  }
+  },
+  "implementationCommit": "8bd66d01269f0768e696d41ac7c93a5e8e8cff7e"
 }
