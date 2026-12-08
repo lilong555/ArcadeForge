@@ -231,7 +231,7 @@ export async function runJob(services: WorkServices, job: JobRow, lifetime: Abor
     const images = [...materials.values()].filter(item => item.kind === 'image').slice(0, limits.imageCount)
       .flatMap(item => [text(`Image assetId=${item.assetId}, usage=${item.usage}`), image(item.content)]);
     const documents = [...materials.values()].filter(item => item.kind === 'document')
-      .map(item => text(`Rules ${item.assetId}: ${item.content.toString('utf8').slice(0, 14000)}`));
+      .map(item => text(`Rules ${item.assetId} (${item.originalName}; already read from storage; ${item.content.toString('utf8').length <= 14000 ? 'complete text' : 'first 14000 characters, inspect_asset can read the rest'}): ${item.content.toString('utf8').slice(0, 14000)}`));
     const files = new Map([...baseFiles].map(([path, bytes]) => [path, Buffer.from(bytes)]));
     const outputs = new Map<string, { agent: CrewAgent; result: unknown }>();
     const state: WorkState = { designed: Boolean(previous), builds: 0, verified: false, reviewed: false, tasks: 0 };
@@ -298,14 +298,14 @@ export async function runJob(services: WorkServices, job: JobRow, lifetime: Abor
         let advice: string | undefined;
         await control.stage(state.builds ? 'repairing' : 'planning', `${agent.name}正在研究当前任务`);
         result = await role(services, control, job, 'architect', [...context, ...images], [
-          ...materialTools(materials), tool('submit_analysis', 'Return a concrete recommendation for the assigned question.',
+          ...materialTools(materials, 14000), tool('submit_analysis', 'Return a concrete recommendation for the assigned question.',
             z.strictObject({ recommendation: z.string().trim().min(1).max(1400) }), value => { advice = value.recommendation; return ok('研究结论已提交'); }),
         ], () => advice, control.signal, agent);
         artifact = '研究结论'; detail = String(result).slice(0, 350);
       } else if (agent.capability === 'design') {
         let design: GameSpec | undefined;
         await control.stage('planning', `${agent.name}正在设计游戏`);
-        spec = await role(services, control, job, 'architect', [...context, ...images], [...materialTools(materials), designTool(value => {
+        spec = await role(services, control, job, 'architect', [...context, ...images], [...materialTools(materials, 14000), designTool(value => {
           if (value.assetBindings.some(binding => materials.get(binding.assetId)?.kind !== 'image')) return bad('unknown_image', '规划需要使用已授权图片');
           design = value; return ok('玩法蓝图已完成');
         })], () => design, control.signal, agent);

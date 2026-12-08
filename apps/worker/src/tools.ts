@@ -27,11 +27,14 @@ export function describeMaterials(materials: Map<string, Material>) {
   return [...materials.values()].map(({ assetId, originalName, usage, kind, mime, bytes }) => ({ assetId, originalName, usage, kind, mime, bytes }));
 }
 
-export function materialTools(materials: Map<string, Material>) {
+export function materialTools(materials: Map<string, Material>, embeddedCharacters = 0) {
+  const readable = embeddedCharacters ? [...materials.values()].filter(asset => asset.kind === 'document' && asset.content.toString('utf8').length > embeddedCharacters) : [...materials.values()];
+  if (embeddedCharacters && !readable.length) return [];
   return [
-    tool('list_assets', 'List the authorized image and document IDs and usage.', z.strictObject({}), () => ok('素材已列出', describeMaterials(materials))),
+    ...(!embeddedCharacters ? [tool('list_assets', 'List the authorized image and document IDs and usage.', z.strictObject({}), () => ok('素材已列出', describeMaterials(materials)))] : []),
     tool('inspect_asset', 'Read asset metadata or a bounded document excerpt. Use offset to continue reading.',
-      z.strictObject({ assetId: uuid, offset: z.int().min(0).max(limits.documentBytes).optional() }), ({ assetId, offset = 0 }) => {
+      z.strictObject({ assetId: embeddedCharacters ? z.enum(readable.map(asset => asset.assetId)) : uuid,
+        offset: z.int().min(embeddedCharacters).max(limits.documentBytes).optional() }), ({ assetId, offset = embeddedCharacters }) => {
         const asset = materials.get(assetId);
         if (!asset) return bad('asset_not_found', '该任务未授权此素材');
         const { content, ...metadata } = asset;
