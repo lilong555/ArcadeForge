@@ -21,6 +21,11 @@ export class RoleMemory {
       const data = result.data as { offset?: number; content?: unknown; nextOffset?: number | null };
       if (typeof data.content === 'string') this.keep({ path, offset: data.offset ?? 0, content: data.content.slice(0, 18000), nextOffset: data.nextOffset });
     }
+    if (result.ok && name === 'inspect_asset' && result.data && typeof result.data === 'object') {
+      const data = result.data as { assetId?: string; originalName?: string; offset?: number; text?: unknown; nextOffset?: number | null };
+      if (typeof data.assetId === 'string') this.keep({ path: `asset:${data.assetId}:${data.originalName ?? ''}`, offset: data.offset ?? 0,
+        content: typeof data.text === 'string' ? data.text.slice(0, 16000) : JSON.stringify(data).slice(0, 16000), nextOffset: data.nextOffset });
+    }
   }
   private keep(excerpt: { path: string; offset: number; content: string; nextOffset?: number | null }) {
     const key = `${excerpt.path}:${excerpt.offset}`;

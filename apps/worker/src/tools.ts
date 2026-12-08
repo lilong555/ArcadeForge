@@ -38,7 +38,7 @@ export function materialTools(materials: Map<string, Material>) {
         if (asset.kind === 'image') return ok('图片信息', metadata);
         const text = content.toString('utf8');
         const excerpt = text.slice(offset, offset + 16000);
-        return ok('规则文档片段', { ...metadata, text: excerpt, nextOffset: offset + excerpt.length < text.length ? offset + excerpt.length : null });
+        return ok('规则文档片段', { ...metadata, offset, text: excerpt, nextOffset: offset + excerpt.length < text.length ? offset + excerpt.length : null });
       }),
   ];
 }

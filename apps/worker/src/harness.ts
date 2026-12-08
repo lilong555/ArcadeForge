@@ -64,7 +64,8 @@ async function role<T>(services: WorkServices, control: JobControl, job: JobRow,
   const definitions = tools.map(item => item.definition);
   let handoffOnly = false;
   try {
-    for (let count = 0; count < roleCalls[agent]; count++) {
+    const calls = roleCalls[agent] + (agent === 'architect' ? Math.min(job.input_json.assets.length, limits.imageCount + limits.documentCount) : 0);
+    for (let count = 0; count < calls; count++) {
       await control.check();
       signal.throwIfAborted();
       const recap: ModelInput[] = memory.steps.length ? [{ role: 'developer', content: memory.recap() },

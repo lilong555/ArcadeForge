@@ -45,3 +45,21 @@ test('交替读取源码和示例时保留两者，成功写入后失效旧源�
   assert.ok(memory.workspaceContext().length < 41000);
   assert.equal(memory.allows('read_reference'), true);
 });
+
+test('多份附件及分页内容跨工具调用保留，源码修改保留规则，失败读取维持旧片段', () => {
+  const memory = new RoleMemory();
+  const read = (assetId: string, text: string, offset = 0) => memory.remember('inspect_asset', {
+    ok: true, code: 'ok', summary: '规则文档片段', data: { assetId, originalName: `${assetId}.txt`, text, offset, nextOffset: null },
+  });
+  read('rules-a', '胜利需要收集一颗绿色种晶');
+  read('rules-b', '分数为一，重新开始重置状态');
+  read('rules-a', '方向键移动飞船', 16000);
+  memory.remember('inspect_asset', { ok: false, code: 'asset_not_found', summary: '未授权' });
+  memory.remember('patch_file', { ok: true, code: 'ok', summary: '已写入' }, 'game.js');
+  const context = memory.workspaceContext();
+  assert.match(context, /胜利需要收集一颗绿色种晶/);
+  assert.match(context, /分数为一，重新开始重置状态/);
+  assert.match(context, /方向键移动飞船/);
+  assert.match(context, /16000/);
+  assert.doesNotMatch(context, /未授权/);
+});
