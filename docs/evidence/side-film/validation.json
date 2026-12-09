@@ -93,7 +93,15 @@
     "app": "https://arcade.liyinlong.me",
     "runtime": "https://games.liyinlong.me",
     "migrations": 4,
-    "githubAuthorizationEndpoint": 302
+    "githubAuthorizationEndpoint": 302,
+    "applicationCommit": "bcc653c",
+    "images": [
+      "[arcadeforge-api:local] sha256:e62288203efc743f18d4e0d7a59b7847ada617e6ca8f14dc771b4f4d0b194353",
+      "[arcadeforge-web:local] sha256:830c62a76bb5a7753ab41ac07f7126efe736daf44682ec09a3c5bdfa8bbea623",
+      "[arcadeforge-worker:local] sha256:61cf5b180f3a61ce3bfd013106bab3bf0d603a67932000bdb071f6b0f3cf0f5f"
+    ],
+    "cloudFilmReady": true,
+    "sample": "continuous.mp4"
   },
   "playback": "首段就绪后开始播放。模型或网络延迟耗尽缓冲时显示正在续接影片，后续片段到达后继续；回看使用已持久化的同一时间轴。",
   "testData": "unit/worker/browser 中的合成影片用于明确标注的回归与故障注入；history/live/cloud 的 film.json 来自真实模型。"
