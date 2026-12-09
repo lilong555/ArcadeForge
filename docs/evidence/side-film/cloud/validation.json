@@ -1,0 +1,27 @@
+{
+  "origin": "https://arcade.liyinlong.me",
+  "checkedAt": "2026-12-09T04:59:27.706Z",
+  "jobId": "ace85412-7f35-4a8b-801f-29d1ad64b563",
+  "gameId": "742b4b71-7e55-4ed8-9881-4c99d60fffef",
+  "connection": "正式 HTTPS 域名、证书和 Caddy；研发机通过受限 CONNECT 代理及 SSH 隧道访问",
+  "firstVisibleClips": 1,
+  "animationMoves": true,
+  "pauseFreezes": true,
+  "memberDetails": true,
+  "mobileFits": true,
+  "assets": [
+    {
+      "path": "/assets/index-W74U2r7B.js",
+      "sha256": "41ec2c3336ded85cfcb651034fea3a01eee9814e5fb5f862c7f3f7024bc8432d"
+    },
+    {
+      "path": "/assets/index-SMYc6-Ds.css",
+      "sha256": "04abf3f9f2e479d70133dcbb40475a32f7a4900f49c2c4eabb40f4f5e94252a3"
+    }
+  ],
+  "errors": [],
+  "filmStatus": "ready",
+  "clips": 4,
+  "seconds": 104,
+  "errorCode": null
+}

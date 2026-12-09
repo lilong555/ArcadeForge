@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { CreateJobResponse, SSEEvent } from '@arcadeforge/contracts';
+import { fixtureFilm } from '../fixtures/film';
 
 const gameId = 'e89decc9-3624-42c3-9274-a52876e40566';
 const jobId = '4505ac56-cd59-40cc-abfa-472b65babf4b';
@@ -28,6 +29,9 @@ test('创作进度合并后台复验，完成后显示结果和试玩入口', as
         stream.dispatchEvent(new MessageEvent('agent_event', { data: JSON.stringify(event) }));
       }
     }, { seq, jobId, kind, stage, payload, summary: '内部修复日志', createdAt: new Date().toISOString() });
+  await page.route(`**/api/jobs/${jobId}/film*`, route => route.fulfill({ json: route.request().method() === 'POST' ? { jobId } : {
+    status: 'ready', errorCode: null, clips: [{ id: 1, sourceSeq: 2, start: 0, clip: fixtureFilm()[0] }],
+  } }));
   await page.route(`**/api/jobs/${jobId}/events?afterSeq=0`, route => route.fulfill({ json: { events: [
     { seq: 1, jobId, kind: 'crew_handoff', payload: { from: 'coordinator', to: 'architect', artifact: '设计委托', detail: '用方向键拾取光点。' } },
     { seq: 2, jobId, kind: 'crew_handoff', payload: { from: 'architect', to: 'builder', artifact: '玩法蓝图', detail: '拾取光点后获胜。' } },
@@ -80,18 +84,16 @@ test('创作进度合并后台复验，完成后显示结果和试玩入口', as
   const graph = crew.locator('hyperframes-player').locator('iframe').contentFrame();
   await expect(crew.getByRole('slider', { name: '直播时间轴' })).toBeEnabled({ timeout: 20000 });
   await page.waitForFunction(() => (window as Window & { progressStreams: Map<string, EventTarget> }).progressStreams.size === 2);
-  await emit(6, 'agent_started', 'building', { role: 'builder' });
-  await expect(graph.getByRole('button', { name: '游戏制作 · 工作中' })).toHaveAttribute('data-working', 'true');
-  await emit(7, 'crew_handoff', 'static_check', { from: 'builder', to: 'verifier', artifact: '游戏候选', detail: '检查游戏并试操作。' });
-  await expect(graph.locator('#route')).toHaveText('游戏制作 → 试玩测试 · 游戏候选');
-  await page.setViewportSize({ width: 320, height: 700 });
-  await expect(graph.locator('#film')).toHaveAttribute('data-width', '620');
-  await emit(8, 'crew_handoff', 'repairing', { from: 'verifier', to: 'repairer', artifact: '问题清单', detail: '检查开场键盘响应。' });
-  await emit(9, 'crew_handoff', 'static_check', { from: 'repairer', to: 'verifier', artifact: '复验候选', detail: '重新验证。' });
-  await graph.getByRole('button', { name: /^调优 ·/ }).click();
+  await crew.getByRole('button', { name: '暂停', exact: true }).click();
+  await crew.getByRole('slider', { name: '直播时间轴' }).fill('3');
+  await graph.getByRole('button', { name: /^主创 ·/ }).click();
   const detail = crew.getByRole('complementary', { name: '成员详情' });
-  await expect(detail).toContainText('检查开场键盘响应。');
-  await expect(detail).toContainText('重新验证。');
+  await expect(detail).toContainText('用方向键拾取光点。');
+  await emit(6, 'agent_started', 'building', { role: 'builder' });
+  await emit(7, 'crew_handoff', 'static_check', { from: 'builder', to: 'verifier', artifact: '游戏候选', detail: '检查游戏并试操作。' });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await expect(graph.locator('#film')).toHaveAttribute('data-width', '1000');
+  await expect(crew.getByRole('slider', { name: '直播时间轴' })).toHaveValue('3');
   await crew.getByRole('button', { name: '关闭', exact: true }).click();
   await expect(crew).toBeHidden();
 
@@ -105,10 +107,11 @@ test('创作进度合并后台复验，完成后显示结果和试玩入口', as
   await expect(page.getByRole('region', { name: '草稿舞台' })).toBeFocused();
   expect((await preview).method()).toBe('POST');
   await page.getByRole('button', { name: '创作现场' }).click();
-  await expect(graph.locator('#heading')).toHaveText('草稿已交付');
-  await expect(graph.locator('#route')).toHaveText('玩法设计 → 游戏制作 · 玩法蓝图');
+  await expect(crew.getByRole('slider', { name: '直播时间轴' })).toBeEnabled();
+  await crew.getByRole('button', { name: '暂停', exact: true }).click();
+  await crew.getByRole('slider', { name: '直播时间轴' }).fill('3');
   await page.setViewportSize({ width: 320, height: 700 });
-  await expect(graph.locator('#film')).toHaveAttribute('data-width', '620');
+  await expect(graph.locator('#film')).toHaveAttribute('data-width', '1000');
   expect(await crew.evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth)).toBe(true);
   await graph.getByRole('button', { name: /^主创 ·/ }).click();
   await expect(detail).toContainText('整理创意，安排团队并交付草稿');

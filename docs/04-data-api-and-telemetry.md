@@ -2,7 +2,7 @@
 
 ## 1. 十二张核心表
 
-PostgreSQL 16 使用 `packages/db/migrations/001_initial.sql` 初始化，`002_coordinator_role.sql` 扩展主创角色，`003_conversation_branches.sql` 建立消息父链和分支来源。Drizzle 运行固定迁移，参数化 `pg` 查询处理事务。UUID 为主键，时间用 UTC timestamptz，边界 JSON 数据使用共享运行时校验。下表列核心字段，常规 created_at/updated_at 省略；索引以核心查询为准。
+PostgreSQL 16 使用 `packages/db/migrations/001_initial.sql` 初始化，`002_coordinator_role.sql` 扩展主创角色，`003_conversation_branches.sql` 建立消息父链和分支来源，`004_crew_films.sql` 建立影片任务与追加片段。Drizzle 运行固定迁移，参数化 `pg` 查询处理事务。UUID 为主键，时间用 UTC timestamptz，边界 JSON 数据使用共享运行时校验。下表列核心字段，常规 created_at/updated_at 省略；索引以核心查询为准。
 
 | 表 | 核心字段 | 约束与语义 |
 |---|---|---|
@@ -16,6 +16,8 @@ PostgreSQL 16 使用 `packages/db/migrations/001_initial.sql` 初始化，`002_c
 | generation_jobs | id, owner_id, game_id, version_id, base_version_id, client_request_id, retry_of_job_id, input_json, status, stage, cancel_requested, deadline_at, started_at, finished_at, model_calls, repair_count, usage_json, error_code/summary | unique(owner_id,client_request_id)、unique(version_id)；输入含附件用途和历史快照；status/created_at 索引。 |
 | agent_runs | id, job_id, role, status, model, prompt_version, output_json, usage_json, duration_ms | 四种角色；独立上下文/真实执行记录，失败亦保留。 |
 | agent_events | seq bigserial, job_id, run_id nullable, kind, stage, summary, payload_json, created_at | seq 为 SSE event id；索引(job_id,seq)；持久动作/报告/终态，密钥不入库。 |
+| crew_film_jobs | job_id PK/FK, status, last_source_seq, model, model_calls, reported_tokens, failures, retries, error_code, deadline_at, next_attempt_at | 隐藏影片任务，独立预算、有限恢复与重试；随源任务删除。 |
+| crew_film_clips | id identity, job_id FK, source_seq, start_seconds, clip_json, model_request_json | unique(job_id,source_seq)，校验后追加；模型记录保留请求编号、耗时与用量。 |
 | play_sessions | id, game_id, version_id, user_id nullable, client_token_hash, started_at, expires_at, first_ready_at | 固定启动时的已发布版本；匿名用户可玩。 |
 | play_events | id, play_session_id, seq, event_type, elapsed_ms, payload_json, received_at | unique(play_session_id,seq)，重复不计数；游戏分数非可信。 |
 
@@ -65,6 +67,8 @@ FROM picked WHERE j.id=picked.id RETURNING j.*;
 | POST /api/jobs | `{clientRequestId,gameId?,baseVersionId?,message,assets:[{assetId,usage}],retryOfJobId?,historyFrom?:{messageId,mode:"edit"\|"continue"}}` → 202 `{jobId,gameId,versionId,status}`；首轮 gameId/baseVersionId 空 |
 | GET /api/jobs | owner，任务历史，每页 50 条及 nextOffset；含版本号、基础版本号、historyFrom、游戏名称、请求摘要及创建时间 |
 | GET /api/jobs/:id | owner，状态/阶段/取消标志/预算计数/输出/错误 |
+| POST /api/jobs/:id/film | owner + Origin；按需创建/复用影片，`{retry:true}` 对失败影片有界重试，202。 |
+| GET /api/jobs/:id/film?afterId=0 | owner；返回 status、errorCode、按 ID 递增的 clips（最多32项）；片段含 id、sourceSeq、start、clip，供前端追加。 |
 | GET /api/jobs/:id/events?afterSeq=0 | owner，分页历史事件（断线补读及诊断） |
 | GET /api/jobs/:id/stream?afterSeq=0 | owner，SSE，见下节 |
 | POST /api/jobs/:id/cancel | pending 直接取消；running 进入取消中，最终由 Worker 提交 canceled |

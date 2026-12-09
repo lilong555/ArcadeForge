@@ -72,7 +72,7 @@ test('历史消息分支的迁移、事务、权限与分页', async t => {
   const third = await turn(second, '后来的要求：改成蓝色', '第三版结果');
   const originals = [first, second, third].flatMap(turn => [turn.userId, turn.assistantId]);
   await t.test('现有数据按真实版本回填父链，重复迁移保持幂等', async () => {
-    assert.deepEqual(await db.migrate(), ['003_conversation_branches.sql']);
+    assert.deepEqual(await db.migrate(), ['003_conversation_branches.sql', '004_crew_films.sql']);
     assert.deepEqual(await db.migrate(), []);
     const { rows } = await db.pool.query('SELECT id,parent_message_id FROM chat_messages WHERE id=ANY($1::uuid[])', [originals]);
     const parent = id => rows.find(row => row.id === id).parent_message_id;
@@ -86,7 +86,7 @@ test('历史消息分支的迁移、事务、权限与分页', async t => {
     const clean = createDatabase(cleanUrl.href);
     await admin.pool.query(`CREATE SCHEMA "${cleanSchema}"`);
     try {
-      assert.deepEqual(await clean.migrate(), ['001_initial.sql', '002_coordinator_role.sql', '003_conversation_branches.sql']);
+      assert.deepEqual(await clean.migrate(), ['001_initial.sql', '002_coordinator_role.sql', '003_conversation_branches.sql', '004_crew_films.sql']);
       assert.deepEqual(await clean.migrate(), []);
     } finally {
       await clean.close();
@@ -123,6 +123,30 @@ test('历史消息分支的迁移、事务、权限与分页', async t => {
     assert.equal((await submit({ message: '重复提交' })).statusCode, 429);
     assert.deepEqual((await chat(third.jobId)).messages.map(item => item.id), originals);
     await cancel(edited.jobId);
+  });
+
+  await t.test('影片请求去重、所有权、来源校验、追加分页与有界重试', async () => {
+    assert.equal((await inject('POST', `/jobs/${edited.jobId}/film`)).statusCode, 202);
+    assert.equal((await inject('POST', `/jobs/${edited.jobId}/film`)).statusCode, 202);
+    assert.equal(Number((await db.pool.query('SELECT count(*) FROM crew_film_jobs WHERE job_id=$1', [edited.jobId])).rows[0].count), 1);
+    for (const method of ['GET', 'POST']) assert.equal((await inject(method, `/jobs/${edited.jobId}/film`, undefined, other)).statusCode, 404);
+    assert.equal((await app.inject({ method: 'POST', url: `/api/jobs/${edited.jobId}/film`, headers: { cookie: owner.cookie, origin: 'https://wrong.example' } })).statusCode, 403);
+    const before = (await readJob(edited.jobId)).status;
+    const { rows: [clip] } = await db.pool.query(`INSERT INTO crew_film_clips(job_id,source_seq,start_seconds,clip_json,model_request_json)
+      VALUES ($1,1,0,'{"title":"集成测试"}','{"requestId":"private"}') RETURNING id`, [edited.jobId]);
+    const response = await inject('GET', `/jobs/${edited.jobId}/film?afterId=0`);
+    assert.equal(response.json().clips.length, 1);
+    assert.ok(!response.body.includes('private'));
+    assert.equal(response.headers['cache-control'], 'private, no-store');
+    assert.equal((await inject('GET', `/jobs/${edited.jobId}/film?afterId=${clip.id}`)).json().clips.length, 0);
+    for (let i = 0; i < 3; i++) {
+      await db.pool.query("UPDATE crew_film_jobs SET status='failed' WHERE job_id=$1", [edited.jobId]);
+      await inject('POST', `/jobs/${edited.jobId}/film`, { retry: true });
+      const stored = (await db.pool.query('SELECT status,retries FROM crew_film_jobs WHERE job_id=$1', [edited.jobId])).rows[0];
+      assert.equal(stored.status, i < 2 ? 'pending' : 'failed');
+      assert.equal(stored.retries, Math.min(i + 1, 2));
+    }
+    assert.equal((await readJob(edited.jobId)).status, before);
   });
 
   await t.test('失败或取消后重试继承分支起点与上下文', async () => {

@@ -4,6 +4,7 @@ import { objectStoreFromEnv, requireEnv } from '@arcadeforge/storage';
 import { budget, createModel, WorkError } from './model.js';
 import { claimJob, recover } from './job-state.js';
 import { runJob } from './harness.js';
+import { runFilmWorker } from './crew-film.js';
 
 async function main() {
   if (!process.env.LLM_API_KEY || !process.env.LLM_BASE_URL) {
@@ -18,6 +19,7 @@ async function main() {
   const appHost = new URL(process.env.APP_ORIGIN ?? 'http://localhost:3000').hostname;
   const faultEmail = ['localhost', '127.0.0.1', '[::1]'].includes(appHost) ? process.env.ARCADEFORGE_FAULT_INJECTION_EMAIL?.toLowerCase() : undefined;
   const active = new Set<Promise<void>>();
+  let filming: Promise<void> | undefined;
   const shutdown = new AbortController();
   for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => shutdown.abort(new WorkError('worker_stopping', '执行器已停止，请重试任务')));
   const lock = await db.pool.connect();
@@ -28,6 +30,11 @@ async function main() {
     held = result.held;
     if (!held) throw new Error('已有 ArcadeForge Worker 持有执行锁');
     await recover(db, true);
+    const filmModel = createModel(requireEnv('LLM_BASE_URL'), requireEnv('LLM_API_KEY'), process.env.LLM_SIDE_MODEL || model.model,
+      { timeoutMs: 90_000, maxOutputTokens: 6000, retries: 0 });
+    filming = runFilmWorker(db, filmModel, shutdown.signal).catch(error => {
+      if (!shutdown.signal.aborted) { console.error(JSON.stringify({ filmWorker: 'failed', code: (error as { code?: string }).code })); }
+    });
     console.log(JSON.stringify({ worker: 'ready', model: model.model, concurrency: budget.concurrency }));
     while (!shutdown.signal.aborted) {
       await recover(db, false);
@@ -45,6 +52,7 @@ async function main() {
   } finally {
     if (!shutdown.signal.aborted) shutdown.abort(new WorkError('worker_stopping', '执行器已停止，请重试任务'));
     await Promise.allSettled(active);
+    await filming;
     if (held) await lock.query('SELECT pg_advisory_unlock(97460122)').catch(() => undefined);
     lock.release();
     await db.close();

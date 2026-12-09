@@ -145,6 +145,7 @@ export function jobRoutes(app: FastifyInstance, services: Services) {
         VALUES ($1,'user',$2,$3::jsonb,$4,$5,$6,$7,$8)`,
       [gameId, message, json(snapshot), job.id, version.id, parentMessageId, historyFrom?.messageId ?? null, historyFrom?.mode ?? null]);
       await writeEvent(client, job.id, 'job_accepted', '任务已进入队列');
+      await client.query('INSERT INTO crew_film_jobs(job_id) VALUES ($1)', [job.id]);
       return jobResponse(job);
     });
     return reply.code(202).send(result);
@@ -186,6 +187,30 @@ export function jobRoutes(app: FastifyInstance, services: Services) {
     await ownedJob(db.pool, id, user.id);
     const events = await readEvents(db.pool, id, afterSeq);
     return { events, nextAfterSeq: events.at(-1)?.seq ?? afterSeq };
+  });
+  app.post('/api/jobs/:id/film', async (request, reply) => {
+    checkOrigin(request, config);
+    const user = await requireUser(request, services);
+    const { id } = path.parse(request.params);
+    const { retry } = z.object({ retry: z.boolean().default(false) }).parse(request.body ?? {});
+    await ownedJob(db.pool, id, user.id);
+    if (!config.modelConfigured) throw new HttpError(503, 'model_unconfigured', '创作影片正在等待模型服务配置');
+    await db.pool.query('INSERT INTO crew_film_jobs(job_id) VALUES ($1) ON CONFLICT DO NOTHING', [id]);
+    if (retry) await db.pool.query(`UPDATE crew_film_jobs SET status='pending',failures=0,retries=retries+1,
+      next_attempt_at=now(),deadline_at=now()+interval '12 minutes',updated_at=now() WHERE job_id=$1 AND status='failed'
+      AND retries<2 AND model_calls<32 AND reported_tokens<180000`, [id]);
+    return reply.code(202).send({ jobId: id });
+  });
+  app.get('/api/jobs/:id/film', async (request, reply) => {
+    const user = await requireUser(request, services);
+    const { id } = path.parse(request.params);
+    const { afterId } = z.object({ afterId: cursor.default(0) }).parse(request.query);
+    await ownedJob(db.pool, id, user.id);
+    const { rows: [film] } = await db.pool.query('SELECT status,error_code AS "errorCode" FROM crew_film_jobs WHERE job_id=$1', [id]);
+    const { rows: clips } = await db.pool.query(`SELECT id,source_seq AS "sourceSeq",start_seconds AS start,clip_json AS clip
+      FROM crew_film_clips WHERE job_id=$1 AND id>$2 ORDER BY id LIMIT 32`, [id, afterId]);
+    return reply.header('Cache-Control', 'private, no-store').send({ status: film?.status ?? 'pending', errorCode: film?.errorCode ?? null,
+      clips: clips.map(clip => ({ ...clip, id: Number(clip.id), sourceSeq: Number(clip.sourceSeq) })) });
   });
   app.get('/api/jobs/:id/stream', async (request, reply) => {
     const user = await requireUser(request, services);

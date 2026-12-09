@@ -117,3 +117,4 @@ export type PlayEventType = 'load_started' | 'ready' | 'load_failed' | 'runtime_
 export interface PlayEvent { seq: number; eventType: PlayEventType; elapsedMs?: number; payload: Record<string, unknown> }
 
 export * from './schemas.js';
+export * from './crew-film.js';

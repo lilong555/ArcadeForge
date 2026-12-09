@@ -14,7 +14,8 @@ const responseSchema = z.looseObject({ output: z.array(z.looseObject({ type: z.s
   status: z.string().optional(), usage: z.object({ total_tokens: z.number().int().nonnegative().optional() }).nullable().optional(),
 });
 
-export function createModel(base: string, key: string, model: string) {
+export function createModel(base: string, key: string, model: string,
+  settings: { timeoutMs?: number; maxOutputTokens?: number; retries?: number } = {}) {
   const url = new URL(`${base.replace(/\/$/, '')}/responses`);
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) throw new Error('LLM_BASE_URL 格式无效');
   async function call(options: {
@@ -29,13 +30,13 @@ export function createModel(base: string, key: string, model: string) {
       let output: ModelInput[] | undefined;
       let error: WorkError | undefined;
       let retryable = false;
-      const requestTimeout = AbortSignal.timeout(budget.timeoutMs);
+      const requestTimeout = AbortSignal.timeout(settings.timeoutMs ?? budget.timeoutMs);
       try {
         const response = await fetch(url, { method: 'POST', redirect: 'error',
           signal: AbortSignal.any([options.signal, requestTimeout]),
           headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ model, instructions: options.instructions, input: retryInput, tools: options.tools,
-            tool_choice: 'required', parallel_tool_calls: false, reasoning: { effort: 'low' }, max_output_tokens: 8192, store: false, include: ['reasoning.encrypted_content'],
+            tool_choice: 'required', parallel_tool_calls: false, reasoning: { effort: 'low' }, max_output_tokens: settings.maxOutputTokens ?? 8192, store: false, include: ['reasoning.encrypted_content'],
           }),
         });
         log.status = response.status;
@@ -71,7 +72,7 @@ export function createModel(base: string, key: string, model: string) {
       }
       options.signal.throwIfAborted();
       if (output) return output;
-      if (!retryable || retry >= 2) throw error ?? new WorkError('model_empty', '模型响应无有效内容');
+      if (!retryable || retry >= (settings.retries ?? 2)) throw error ?? new WorkError('model_empty', '模型响应无有效内容');
       if (error?.code === 'model_request_timeout' || error?.code === 'model_output_incomplete') {
         retryInput = [...options.input, { role: 'developer', content: 'The last request did not complete. No tool calls from that request were executed. Continue from the acknowledged workspace state. Return one small complete tool call. For code changes, split the work into focused patches or a small local module, then continue in later calls. Avoid repeating completed edits.' }];
       }

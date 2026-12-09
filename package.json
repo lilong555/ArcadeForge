@@ -13,6 +13,7 @@
     "build": "pnpm -r run build",
     "test:e2e": "playwright test",
     "test:integration": "node --test tests/integration/*.test.mjs",
+    "test:film": "node --test tests/worker/*.test.mjs",
     "test:verifier": "node --test tests/verifier/*.test.mjs",
     "probe:model": "node --env-file-if-exists=.env scripts/probe-responses.mjs",
     "probe:storage": "pnpm run build:packages && node --env-file-if-exists=.env scripts/probe-storage.mjs"

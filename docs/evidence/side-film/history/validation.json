@@ -1,0 +1,23 @@
+{
+  "jobId": "eec2ca6f-e0a1-464d-9718-0d1dcd034106",
+  "gameStatus": "succeeded",
+  "filmStatus": "ready",
+  "firstFrameAt": "2026-12-09T04:54:13.945Z",
+  "clips": 4,
+  "seconds": 106,
+  "seams": [
+    {
+      "at": 27,
+      "continuous": true
+    },
+    {
+      "at": 53,
+      "continuous": true
+    },
+    {
+      "at": 80,
+      "continuous": true
+    }
+  ],
+  "errors": []
+}

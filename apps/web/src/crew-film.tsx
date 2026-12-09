@@ -1,46 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { CrewMember, SSEEvent } from '@arcadeforge/contracts';
+import { filmSequenceAt } from '@arcadeforge/contracts';
+import type { CrewMember, SSEEvent, CrewFilmResponse, FilmClipRecord } from '@arcadeforge/contracts';
+import { api } from './api.js';
 import type { HyperframesPlayer } from '@hyperframes/player';
 import filmRuntime from './crew-film-runtime.js?raw';
 import gsapUrl from 'gsap/dist/gsap.min.js?url';
 import runtimeUrl from '../node_modules/@hyperframes/player/dist/hyperframe.runtime.iife.js?url';
-import { agentActivity, frameAt, isWorking } from './crew-state.js';
+import { agentActivity, isWorking } from './crew-state.js';
 import type { CrewTimeline } from './crew-state.js';
 import { crewText, roleOf } from './crew-map.js';
 
 const stamp = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
-// Buffer the normal 500 ms SSE polling interval so an arriving handoff starts on screen.
-const liveDelay = 1;
-
-// The marked, local runtime stays recognizable after Vite hashes its filename.
-export function crewComposition(narrow: boolean) {
-  const width = narrow ? 620 : 1000, height = narrow ? 740 : 640;
+// The renderer contains no role positions or choreography; model keyframes author the film.
+export function crewComposition() {
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
     *{box-sizing:border-box}body{margin:0;background:#0b0c16;color:#f6f3ff;font-family:system-ui,'Microsoft YaHei',sans-serif}
-    #film{width:${width}px;height:${height}px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 40% 35%,#49326f69,transparent 60%),#0b0c16}
-    #film:before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#bda1ee28 1px,transparent 1px);background-size:24px 24px}
-    .brand{position:absolute;top:28px;left:32px;font-size:15px;letter-spacing:3px;color:#b6a4df}.brand b{color:#b4f1df}
-    .canvas{position:absolute;inset:0;width:100%;height:100%}.route{fill:none;stroke:#807196;stroke-width:1.5;pointer-events:none}
-    .node{cursor:pointer;outline:none}.hit{fill:transparent}.face{fill:#201d33;stroke:#a68bc7;stroke-width:1.4}.halo{fill:none;stroke:#ac95da44;stroke-width:1}
-    .node:hover .halo,.node:focus-visible .halo,.node[data-selected="true"] .halo{stroke:#baffdf;stroke-width:3}
-    .node path{fill:none;stroke:#d4c1ff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-    .node text{font-size:${narrow ? 19 : 16}px;fill:#e7dff5;paint-order:stroke;stroke:#10101b;stroke-width:6;stroke-linejoin:round;pointer-events:none}
-    .node .node-state{font-size:13px;fill:#a5efd7}.node[data-working="true"] .face{fill:#19463d;stroke:#a7f6d9}
-    #packets{filter:drop-shadow(0 0 7px #8affd9);pointer-events:none}
-    .caption{position:absolute;left:32px;right:${narrow ? 32 : 292}px;bottom:34px;pointer-events:none}
-    #route{font-size:${narrow ? 18 : 16}px;color:#a6f0d9;line-height:1.5}
-    h1{font-size:${narrow ? 32 : 36}px;font-weight:650;line-height:1.2;margin:10px 0;letter-spacing:-.7px}
-    p{font-size:${narrow ? 20 : 18}px;line-height:1.55;color:#c4bbd8;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    #proof{position:absolute;right:32px;bottom:${narrow ? 204 : 40}px;width:${narrow ? 180 : 230}px;display:flex;gap:8px;pointer-events:none}
-    #proof figure{margin:0;flex:1;min-width:0}#proof img{display:block;width:100%;border:1px solid #514165;border-radius:6px}#proof figcaption{font-size:12px;color:#b9f2dc;margin-top:4px}
-  </style></head><body><div id="film" data-composition-id="crew-film" data-duration="1" data-width="${width}" data-height="${height}">
-    <div class="clip" data-start="0" data-duration="1" data-track-index="0">
-      <div class="brand"><b>✦</b> ARCADEFORGE / 创作现场</div>
-      <svg class="canvas" viewBox="0 0 ${width} ${height}" aria-label="协作直播画面"><g id="world"></g></svg>
-      <div id="proof"></div><div class="caption"><div id="route"></div><h1 id="heading"></h1><p id="detail"></p></div>
-    </div></div><script src="${new URL(gsapUrl, location.href).href}"></script>
+    #film{width:1000px;height:700px;position:relative;overflow:hidden;background:#0b0c16}
+    #film>.clip{position:absolute;inset:0;width:1000px!important;height:700px!important}svg{display:block;width:100%;height:100%}.member{cursor:pointer;outline:none}.member:focus-visible{filter:drop-shadow(0 0 5px #baffdf)}
+  </style></head><body><div id="film" data-composition-id="crew-film" data-duration="1" data-width="1000" data-height="700">
+    <div class="clip" data-start="0" data-duration="1" data-track-index="0"><svg viewBox="0 0 1000 700" aria-label="创作影片"><g id="world"></g></svg></div></div>
+    <script src="${new URL(gsapUrl, location.href).href}"></script>
     <script>window.__timelines={'crew-film':gsap.timeline({paused:true}).to({},{duration:1})};</script>
     <script data-hyperframes-preview-runtime src="${new URL(runtimeUrl, location.href).href}"></script><script>${filmRuntime}</script></body></html>`;
+}
+
+function frameForFilm(timeline: CrewTimeline, clips: FilmClipRecord[], time: number) {
+  const sequence = filmSequenceAt(clips, time);
+  return [...timeline.frames].reverse().find(frame => frame.current.seq <= sequence) ?? timeline.frames[0];
 }
 
 export function CrewFilm({ jobId, events, timeline, connection }: {
@@ -48,21 +34,23 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
 }) {
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<HyperframesPlayer>(null);
-  const [narrow, setNarrow] = useState(() => matchMedia('(max-width: 650px)').matches);
   const [reducedMotion, setReducedMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [ready, setReady] = useState(false), [error, setError] = useState('');
   const [selected, setSelected] = useState<CrewMember>();
   const end = timeline.frames.at(-1)!;
   const active = isWorking(end.current.status);
-  const initialEdge = active ? Math.max(0, (Date.now() - timeline.start) / 1000 - liveDelay) : end.at;
-  const transport = useRef({ time: initialEdge, edge: initialEdge, following: true, playing: active, speed: 1 });
+  const [film, setFilm] = useState<CrewFilmResponse>({ status: 'pending', clips: [], errorCode: null });
+  const [filmError, setFilmError] = useState('');
+  const [retry, setRetry] = useState(0);
+  const initialEdge = 0;
+  const transport = useRef({ time: initialEdge, edge: initialEdge, following: true, playing: true, speed: 1 });
   const [view, setView] = useState({ ...transport.current });
-  const latest = useRef({ timeline, active, connection, selected });
-  latest.current = { timeline, active, connection, selected };
+  const latest = useRef({ timeline, active, connection, selected, film });
+  latest.current = { timeline, active, connection, selected, film };
   const revision = useRef(0);
-  const payload = useRef({ jobId, frames: timeline.frames, selected, reducedMotion, revision: 0, duration: Math.max(1, end.at + 1, active ? 660 : 0) });
-  payload.current = { ...payload.current, jobId, frames: timeline.frames, selected, reducedMotion, duration: Math.max(1, end.at + 1, active ? 660 : 0) };
-  const html = useMemo(() => crewComposition(narrow), [narrow]);
+  const payload = useRef({ jobId, frames: timeline.frames, selected, reducedMotion, revision: 0, clips: film.clips });
+  payload.current = { ...payload.current, jobId, frames: timeline.frames, selected, reducedMotion, clips: film.clips };
+  const html = useMemo(() => crewComposition(), []);
 
   function seek() {
     const element = player.current;
@@ -78,13 +66,36 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
     Object.assign(transport.current, { time: Math.max(0, Math.min(time, transport.current.edge)), playing, following });
     seek(); setView({ ...transport.current });
   }
-  function goLive() { move(transport.current.edge, latest.current.active, true); }
+  function goLive() { move(Math.max(0, transport.current.edge - 3), true, true); }
 
   useEffect(() => {
-    const media = matchMedia('(max-width: 650px)'), motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const resize = () => setNarrow(media.matches), reduce = () => setReducedMotion(motion.matches);
-    media.addEventListener('change', resize); motion.addEventListener('change', reduce);
-    return () => { media.removeEventListener('change', resize); motion.removeEventListener('change', reduce); };
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined, cursor = 0;
+    setFilmError('');
+    async function poll() {
+      try {
+        const result = await api<CrewFilmResponse>(`/jobs/${jobId}/film?afterId=${cursor}`, { signal: controller.signal });
+        if (controller.signal.aborted) return;
+        cursor = result.clips.at(-1)?.id ?? cursor;
+        setFilm(previous => ({ ...result, clips: [...previous.clips, ...result.clips.filter(item => !previous.clips.some(old => old.id === item.id))] }));
+        setFilmError('');
+        if (result.status === 'ready' || result.status === 'failed') return;
+      } catch {
+        if (controller.signal.aborted) return;
+        setFilmError('影片连接恢复中…');
+      }
+      timer = setTimeout(() => void poll(), 1200);
+    }
+    void api(`/jobs/${jobId}/film`, { method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ retry: retry > 0 }) })
+      .then(poll).catch(() => { if (!controller.signal.aborted) setFilmError('影片暂时无法制作，请重试。'); });
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, [jobId, retry]);
+
+  useEffect(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduce = () => setReducedMotion(motion.matches);
+    motion.addEventListener('change', reduce);
+    return () => motion.removeEventListener('change', reduce);
   }, []);
 
   useEffect(() => {
@@ -95,7 +106,7 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
       if (disposed || !element || event.source !== element.iframeElement.contentWindow || event.data?.source !== 'arcadeforge-film' || event.data.jobId !== jobId) return;
       if (event.data.type === 'inspect') {
         const member = roleOf(event.data.member);
-        const frame = frameAt(latest.current.timeline.frames, transport.current.time);
+        const frame = frameForFilm(latest.current.timeline, latest.current.film.clips, transport.current.time);
         if (member && frame.crew[member] && frame.current.seq === event.data.seq) setSelected(member);
       }
       if (event.data.type === 'dismiss') setSelected(undefined);
@@ -105,7 +116,7 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
       if (disposed || !host.current) return;
       element = document.createElement('hyperframes-player') as HyperframesPlayer;
       player.current = element;
-      element.setAttribute('width', narrow ? '620' : '1000'); element.setAttribute('height', narrow ? '740' : '640');
+      element.setAttribute('width', '1000'); element.setAttribute('height', '700');
       element.setAttribute('muted', ''); element.setAttribute('disable-click-to-play', '');
       element.setAttribute('interactive', '');
       element.addEventListener('ready', publish);
@@ -121,22 +132,24 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
       disposed = true; window.removeEventListener('message', inspect);
       element?.pause(); element?.remove(); player.current = null;
     };
-  }, [html, narrow, jobId]);
+  }, [html, jobId]);
 
-  useEffect(() => { publish(); }, [timeline, selected, reducedMotion]);
+  useEffect(() => { publish(); }, [timeline, selected, reducedMotion, film.clips]);
   useEffect(() => {
     let previous = performance.now();
     let paint = previous, ui = previous, animation = 0;
     const tick = () => {
       const now = performance.now(), delta = Math.max(0, now - previous) / 1000;
       previous = now;
-      const { timeline, active, connection } = latest.current, current = transport.current;
-      const end = timeline.frames.at(-1)!;
-      current.edge = active ? connection ? current.edge : Math.max(0, (Date.now() - timeline.start) / 1000 - liveDelay) : end.at;
-      if (current.following) { current.time = current.edge; current.playing = active; }
-      else if (current.playing) {
+      const { film } = latest.current, current = transport.current;
+      const last = film.clips.at(-1);
+      current.edge = last ? last.start + last.clip.duration : 0;
+      if (current.playing) {
         current.time = Math.min(current.edge, current.time + delta * current.speed);
-        if (current.time >= current.edge - .03) { current.time = current.edge; current.following = true; current.playing = active; }
+        if (current.time >= current.edge - .03) {
+          current.time = current.edge; current.following = true;
+          if (film.status === 'ready' || film.status === 'failed') current.playing = false;
+        }
       }
       if (now - paint >= 1000 / 30) { seek(); paint = now; }
       if (now - ui >= 100) { setView({ ...current }); ui = now; }
@@ -146,7 +159,7 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
     return () => cancelAnimationFrame(animation);
   }, []);
 
-  const frame = frameAt(timeline.frames, view.time);
+  const frame = frameForFilm(timeline, film.clips, view.time);
   const member = selected && frame.crew[selected];
   const history = selected ? events.filter(event => event.seq <= frame.current.seq).flatMap(event => {
     const activity = agentActivity(event, selected, frame.crew);
@@ -154,7 +167,8 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
   }).reverse() : [];
   const state = selected ? frame.current.states[selected] ?? '待命' : '';
   const lag = Math.max(0, view.edge - view.time);
-  const position = view.following ? active ? '直播' : '已结束' : view.playing ? `距最新 ${stamp(lag)}` : `已暂停 · ${stamp(view.time)}`;
+  const buffering = view.playing && view.time >= view.edge - .03 && ['pending', 'running'].includes(film.status);
+  const position = buffering ? '正在续接影片' : view.playing ? view.following ? '直播' : `距最新 ${stamp(lag)}` : `已暂停 · ${stamp(view.time)}`;
   const assigned = events.find(event => event.kind === 'crew_spawned' && event.payload?.id === selected)?.payload;
   const inputs = Array.isArray(assigned?.inputsFrom) ? assigned.inputsFrom.filter((id): id is string => typeof id === 'string') : [];
 
@@ -166,8 +180,8 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
     </div>
     <div className="crew-broadcast" data-inspecting={member ? '' : undefined}>
       <div className="crew-film-stage">
-        <div className="crew-film-host" ref={host} style={{ aspectRatio: narrow ? '620 / 740' : '1000 / 640' }} />
-        {(!ready || error) && <p className="crew-film-loading" role="status">{error || '正在连接创作现场…'}</p>}
+        <div className="crew-film-host" ref={host} style={{ aspectRatio: '1000 / 700' }} />
+        {(!ready || error || !film.clips.length) && <p className="crew-film-loading" role="status">{error || filmError || (film.status === 'failed' ? '影片制作暂时中断，创作进度已保存。' : '正在制作创作影片…')}</p>}
       </div>
       {member && selected && <aside className="crew-agent-detail" aria-label="成员详情" onKeyDown={event => {
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setSelected(undefined); }
@@ -183,19 +197,20 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
         {!history.length && <p className="crew-empty">正在等待第一条活动记录</p>}
       </aside>}
     </div>
+    {(film.status === 'failed' || filmError) && <p className="crew-empty" role="status">{filmError || '影片制作暂时中断，已完成内容可继续回看。'} <button className="button text-button" onClick={() => setRetry(value => value + 1)}>重试影片</button></p>}
     <div className="crew-film-controls">
-      <button type="button" className="button crew-transport" disabled={!ready || Boolean(error)} aria-label={view.playing ? '暂停' : '播放'} onClick={() => {
-        if (view.playing) move(view.time, false, false);
-        else if (view.time >= view.edge - .05) { if (active) goLive(); else move(0, true, false); }
+      <button type="button" className="button crew-transport" disabled={!ready || !film.clips.length || Boolean(error)} aria-label={view.playing ? '暂停' : '播放'} onClick={() => {
+        if (view.playing) move(transport.current.time, false, false);
+        else if (view.time >= view.edge - .05) { if (['pending', 'running'].includes(film.status)) goLive(); else move(0, true, false); }
         else move(view.time, true, false);
       }}><svg viewBox="0 0 24 24" aria-hidden="true">{view.playing ? <path d="M7 5v14M17 5v14" /> : <path d="m8 5 11 7-11 7z" />}</svg></button>
       <span className="crew-film-time">{stamp(view.time)}</span>
-      <input type="range" aria-label="直播时间轴" aria-valuetext={`${stamp(view.time)}，${position}`} min="0" max={Number(view.edge.toFixed(3))} step="0.001" value={Number(Math.min(view.time, view.edge).toFixed(3))} disabled={!ready}
+      <input type="range" aria-label="直播时间轴" aria-valuetext={`${stamp(view.time)}，${position}`} min="0" max={Number(view.edge.toFixed(3))} step="0.001" value={Number(Math.min(view.time, view.edge).toFixed(3))} disabled={!ready || !film.clips.length}
         onChange={event => {
           const time = Number(event.target.value), atEdge = time >= transport.current.edge - .15;
-          move(time, atEdge ? active : transport.current.playing, atEdge);
+          move(time, atEdge && film.status === 'ready' ? false : transport.current.playing, atEdge);
         }} />
-      <button type="button" className="button crew-live-jump" data-live={view.following ? '' : undefined} aria-label={active ? '回到直播' : '跳到最新'} onClick={goLive} disabled={!ready}>
+      <button type="button" className="button crew-live-jump" data-live={view.following ? '' : undefined} aria-label={active ? '回到直播' : '跳到最新'} onClick={goLive} disabled={!ready || !film.clips.length}>
         <span />{active ? '直播' : '最新'}</button>
       <select aria-label="播放速度" value={view.speed} onChange={event => { transport.current.speed = Number(event.target.value); setView({ ...transport.current }); }}>
         <option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option>

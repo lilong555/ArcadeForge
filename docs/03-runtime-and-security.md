@@ -94,4 +94,6 @@ Verifier 在 loopback 上启动临时可信 Host 与 Runtime 静态服务，使�
 
 参考：[Playwright Docker](https://playwright.dev/docs/docker)、[MDN iframe sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe)、[CSP3](https://www.w3.org/TR/CSP3/)、[RFC 6265](https://www.rfc-editor.org/rfc/rfc6265.html#section-8.5)。
 
-协作影片由可信前端根据当前用户有权读取的任务事件生成。名称与摘要按文本转义，脚本和动画模板固定，HyperFrames Player、运行库和 GSAP 随 Web 镜像本地打包。运行库以 `data-hyperframes-preview-runtime` 标记识别，数据更新由官方 `runtimedataapplied` 回执确认。播放器启用 `interactive`，节点选择消息校验来源窗口、任务 ID 与当前可见成员。宿主时钟通过限定消息传递毫秒级播放位置，避免视频帧取整遗漏相邻终态事件。影片 iframe 展示协作记录及需要 owner 权限的验证截图；游戏产物继续使用独立 Runtime 与沙箱。
+协作影片的模型输出仅包含经过共享 schema 校验的 SVG 几何、文本和有限关键帧。文本通过 `textContent`/`tspan` 绘制，SVG path 限制为路径命令与数字，颜色为十六进制或 none；渲染器通过固定属性赋值创建元素。模型输入包含真实事件摘要、角色信息和上一段末态，模型输出始终作为数据处理。影片脚本、HyperFrames Player、运行库和 GSAP 随 Web 镜像本地打包。
+
+影片 API 校验 owner，POST 同时校验 Origin，GET 返回 `private, no-store`。API 只返回影片内容与制作状态，模型请求记录留在后台。播放 iframe 内执行可信绘制器；成员选择消息校验来源窗口、任务 ID、可见成员及当前事件序号。宿主时钟传递精确播放时间，时间轴追加保持暂停画面稳定。游戏产物继续使用独立 Runtime 与沙箱。

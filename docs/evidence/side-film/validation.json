@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-12-09",
+  "implementation": "隐藏 side 模型读取真实创作事件，自主生成 SVG 场景图与绝对时间关键帧；同一持续影片继承元素与末态，边制作边播放。",
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "unit": 18,
+    "apiIntegration": 20,
+    "workerLifecycle": 1,
+    "browserE2E": 16
+  },
+  "realModel": {
+    "providerModel": "gpt-6.2-sol",
+    "historical": {
+      "jobId": "eec2ca6f-e0a1-464d-9718-0d1dcd034106",
+      "gameStatus": "succeeded",
+      "filmStatus": "ready",
+      "firstFrameAt": "2026-12-09T04:54:13.945Z",
+      "clips": 4,
+      "seconds": 106,
+      "seams": [
+        {
+          "at": 27,
+          "continuous": true
+        },
+        {
+          "at": 53,
+          "continuous": true
+        },
+        {
+          "at": 80,
+          "continuous": true
+        }
+      ],
+      "errors": []
+    },
+    "live": {
+      "jobId": "2895920a-2a86-444b-8e91-332df3aa845a",
+      "gameStatus": "succeeded",
+      "filmStatus": "ready",
+      "firstFrameAt": "2026-12-09T04:56:41.128Z",
+      "clips": 5,
+      "seconds": 152,
+      "seams": [
+        {
+          "at": 48,
+          "continuous": true
+        },
+        {
+          "at": 74,
+          "continuous": true
+        },
+        {
+          "at": 100,
+          "continuous": true
+        },
+        {
+          "at": 126,
+          "continuous": true
+        }
+      ],
+      "errors": []
+    },
+    "cloud": {
+      "origin": "https://arcade.liyinlong.me",
+      "checkedAt": "2026-12-09T04:59:27.706Z",
+      "jobId": "ace85412-7f35-4a8b-801f-29d1ad64b563",
+      "gameId": "742b4b71-7e55-4ed8-9881-4c99d60fffef",
+      "connection": "正式 HTTPS 域名、证书和 Caddy；研发机通过受限 CONNECT 代理及 SSH 隧道访问",
+      "firstVisibleClips": 1,
+      "animationMoves": true,
+      "pauseFreezes": true,
+      "memberDetails": true,
+      "mobileFits": true,
+      "assets": [
+        {
+          "path": "/assets/index-W74U2r7B.js",
+          "sha256": "41ec2c3336ded85cfcb651034fea3a01eee9814e5fb5f862c7f3f7024bc8432d"
+        },
+        {
+          "path": "/assets/index-SMYc6-Ds.css",
+          "sha256": "04abf3f9f2e479d70133dcbb40475a32f7a4900f49c2c4eabb40f4f5e94252a3"
+        }
+      ],
+      "errors": [],
+      "filmStatus": "ready",
+      "clips": 4,
+      "seconds": 104,
+      "errorCode": null
+    }
+  },
+  "delivery": {
+    "app": "https://arcade.liyinlong.me",
+    "runtime": "https://games.liyinlong.me",
+    "migrations": 4,
+    "githubAuthorizationEndpoint": 302
+  },
+  "playback": "首段就绪后开始播放。模型或网络延迟耗尽缓冲时显示正在续接影片，后续片段到达后继续；回看使用已持久化的同一时间轴。",
+  "testData": "unit/worker/browser 中的合成影片用于明确标注的回归与故障注入；history/live/cloud 的 film.json 来自真实模型。"
+}
