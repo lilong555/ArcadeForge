@@ -41,6 +41,8 @@ docker compose ps
 docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml up --build -d --wait
 ```
 
+GitHub 出站连接受部署网络影响时，可按[部署配置](docs/05-execution-and-delivery.md#云端-demo-部署)叠加 `compose.oauth-network.yml`，使用该主机已验证可达的 GitHub DNS 地址。
+
 `compose.cloud.yml` 启用自动证书、持久化证书存储、Secure Cookie 和服务重启。公开试玩读取内置的三款游戏及显式发布作品，创作权限由 `CREATE_ALLOWED_EMAILS` 指定。游戏 Runtime 使用单独的域名和监听器。
 
 ## 验证

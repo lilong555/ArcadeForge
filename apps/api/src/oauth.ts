@@ -43,21 +43,37 @@ function configuration(origin: string, env = process.env) {
   return providers;
 }
 
-async function fetchJson(url: string, init: RequestInit = {}) {
-  const response = await fetch(url, { ...init, redirect: 'error', signal: AbortSignal.timeout(12_000) });
-  if (!response.ok) throw new HttpError(502, 'oauth_provider_error', '登录服务暂时不可用，请重试', true);
-  return response.json() as Promise<unknown>;
+async function fetchJson(url: string, init: RequestInit = {}): Promise<unknown> {
+  try {
+    const response = await fetch(url, { ...init, redirect: 'error', signal: AbortSignal.timeout(12_000) });
+    if (!response.ok) throw new HttpError(502, 'oauth_provider_error', '登录服务暂时不可用，请重新发起登录', true);
+    return await response.json();
+  } catch (error) {
+    if (error instanceof HttpError) throw error;
+    if (error instanceof SyntaxError) throw new HttpError(502, 'oauth_provider_response_invalid', '登录服务响应异常，请重新发起登录', true);
+    throw new HttpError(502, 'oauth_provider_unreachable', '服务器连接登录服务超时或中断，请返回登录页重新登录', true);
+  }
 }
 
-async function identify(provider: Provider, code: string, credential: Credential, flow: Flow): Promise<Identity> {
+async function identify(provider: Provider, code: string, credential: Credential, flow: Flow, request: FastifyRequest): Promise<Identity> {
   let tokens: z.infer<typeof tokenSchema>;
+  let phase = 'token_exchange';
   const tokenSchema = z.looseObject({ access_token: z.string().min(1), id_token: z.string().optional() });
   try {
-    tokens = tokenSchema.parse(await fetchJson(endpoints[provider].token, { method: 'POST',
+    const response = await fetchJson(endpoints[provider].token, { method: 'POST',
       headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ grant_type: 'authorization_code', code, client_id: credential.id, client_secret: credential.secret,
         redirect_uri: credential.callback, code_verifier: flow.verifier }),
-    }));
+    });
+    const denied = z.object({ error: z.string() }).safeParse(response);
+    if (denied.success) {
+      if (['bad_verification_code', 'invalid_grant'].includes(denied.data.error)) {
+        throw new HttpError(403, 'oauth_code_invalid', '授权码已失效，请返回登录页重新授权', true);
+      }
+      throw new HttpError(502, 'oauth_token_rejected', '登录服务未接受授权，请重新发起登录', true);
+    }
+    tokens = tokenSchema.parse(response);
+    phase = 'identity';
     if (provider === 'google') {
       if (!tokens.id_token) throw new Error('missing OIDC token');
       const { payload } = await jwtVerify(tokens.id_token, jwks, { issuer: ['https://accounts.google.com', 'accounts.google.com'], audience: credential.id,
@@ -75,8 +91,9 @@ async function identify(provider: Provider, code: string, credential: Credential
     if (!verified) throw new HttpError(403, 'oauth_missing_email', '请在 GitHub 中验证邮箱后再登录');
     return { subject: String(profile.id), email: verified.email, name: (profile.name?.trim() || profile.login).slice(0, 48) };
   } catch (error) {
-    if (error instanceof HttpError) throw error;
-    throw new HttpError(502, 'oauth_identity_invalid', '未能验证登录服务返回的身份，请重试', true);
+    const failure = error instanceof HttpError ? error : new HttpError(502, 'oauth_identity_invalid', '未能验证登录服务返回的身份，请重新发起登录', true);
+    request.log.warn({ provider, phase, code: failure.code, requestId: request.id }, 'oauth callback failed');
+    throw failure;
   }
 }
 
@@ -134,7 +151,7 @@ export function oauthRoutes(app: FastifyInstance, services: Services) {
     reply.clearCookie(cookieName, cookie).header('Cache-Control', 'no-store').header('Referrer-Policy', 'no-referrer');
     if (state.error || !state.code) return reply.redirect('/auth?oauth=declined');
     if (flow.userId && (await userFor(request, services))?.id !== flow.userId) throw invalid();
-    const identity = await identify(provider, state.code, credential, flow);
+    const identity = await identify(provider, state.code, credential, flow, request);
     let token: string;
     try {
       token = await db.tx(async client => {

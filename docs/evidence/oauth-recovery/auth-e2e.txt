@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:12450) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/interaction-design.spec.ts:39:1 › 登录可检查密码、聚焦错误，并保留 OAuth 返回地址 (509ms)
+  ✓  2 tests/e2e/interaction-design.spec.ts:119:1 › 320px 窄屏和减少动态效果设置下的大厅、登录及试玩 (641ms)
+  ✓  3 tests/e2e/play.spec.ts:129:1 › 账户注册、刷新会话、退出和跨来源写请求 (1.0s)
+
+  3 passed (3.1s)

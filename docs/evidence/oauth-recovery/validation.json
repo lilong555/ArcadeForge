@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-12-09T04:28:56.767897+00:00",
+  "reportedError": {
+    "code": "oauth_identity_invalid",
+    "requestId": "req-ae5"
+  },
+  "reproduced": {
+    "defaultGithubAddress": "20.205.243.166",
+    "tokenEndpointTimeoutMs": 12005,
+    "userEndpoint": {
+      "unauthenticatedStatus": 401,
+      "durationMs": 660
+    }
+  },
+  "routing": {
+    "address": "140.82.113.4",
+    "dnsSource": "https://doh.pub/dns-query?name=github.com&type=A",
+    "tlsVerified": true,
+    "authorizeResponses": [
+      {
+        "status": 302,
+        "seconds": 1.502734
+      },
+      {
+        "status": 302,
+        "seconds": 4.239039
+      }
+    ],
+    "configuration": "compose.oauth-network.yml"
+  },
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "unit": 16,
+    "build": "passed",
+    "integration": {
+      "passed": 19,
+      "providerResponses": "mock",
+      "database": "real disposable PostgreSQL schema"
+    },
+    "authBrowser": {
+      "passed": 3,
+      "oauthProviderDisplay": "mock",
+      "passwordSessions": "real API"
+    }
+  },
+  "realOAuthAcceptance": {
+    "userReport": "登录成功",
+    "provider": "github",
+    "sessions": {
+      "active_sessions": 1,
+      "latest_created_at": "2026-12-09T04:28:25.937Z"
+    }
+  },
+  "deployment": {
+    "apiImage": "sha256:de834314ba0604e9315d1e91e05512be4805188b08e18d0feb626fe40ff7b003",
+    "matchesLocal": true,
+    "authorizeEndpointStatus": 302,
+    "authorizeEndpointMs": 827,
+    "appStartStatus": 302,
+    "githubAddress": "140.82.113.4"
+  }
+}

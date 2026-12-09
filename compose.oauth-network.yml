@@ -1,0 +1,6 @@
+# Optional outbound routing override for hosts whose default GitHub route times out.
+# Resolve and verify the address before enabling; HTTPS still validates github.com.
+services:
+  api:
+    extra_hosts:
+      - "github.com=${GITHUB_OAUTH_ADDRESS:?Set a verified current GitHub address}"

@@ -68,6 +68,14 @@ Caddy 从 `docker/Caddyfile` 加载两条域名路由，自动申请并续签 TL
 
 首次启动由 API 完成迁移、建桶和三款示例导入。更新部署前确认生成队列空闲，再执行相同命令；保留同一 Compose 项目名、`.env.cloud`、`pgdata`、`s3data` 和证书卷。数据库和对象存储凭据随持久数据保留。公开验收检查 HTTPS、注册登录、三款游戏、独立 Runtime、实际生成、SSE、重新开始和显式发布，并将真实 URL 与结果写入验收记录。
 
+云主机访问 GitHub 授权接口时，若默认解析地址持续连接超时，可使用 `compose.oauth-network.yml` 为 API 容器配置专用地址。在部署机通过 DNS 查询 `github.com`，验证该地址的 HTTPS 连接和证书后，将地址填入私有 `.env.cloud` 的 `GITHUB_OAUTH_ADDRESS`。所有后续部署继续叠加相同文件：
+
+```bash
+docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml -f compose.oauth-network.yml up -d --no-build --pull never --wait
+```
+
+该覆盖仅影响 API 容器到 `github.com` 的域名解析，HTTPS Host、SNI 和证书验证仍使用原域名。地址固定在部署配置中；GitHub 地址或网络路由变化时，重新查询并验证地址后更新配置、重建 API 容器。当前阿里云部署启用此覆盖。
+
 当前阿里云 Demo 部署在 `/opt/arcadeforge`，主站 `https://arcade.liyinlong.me`，Runtime `https://games.liyinlong.me`。主机为 2 vCPU、约 1.6 GiB RAM，配有 4 GiB swap；镜像在研发机完成构建并传输，服务器使用 `up -d --no-build --pull never --wait` 启动。该主机适合受限演示，实际浏览器和模型任务结果记录在验收证据中。七个服务使用独立的 Compose 项目及数据卷，既有 `agentcloud-runtime` 服务同时运行。
 
 ## 3. 十二条硬验收（实际执行后填写）
