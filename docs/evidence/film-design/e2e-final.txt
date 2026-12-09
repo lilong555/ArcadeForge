@@ -1,11 +1,11 @@
 
 Running 4 tests using 1 worker
 
-(node:141482) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:154142) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ✓  1 tests/e2e/crew-film.spec.ts:39:1 › 连续动作跨片段接续、原播放器追加、暂停冻结与逐帧回看 (2.6s)
+  ✓  1 tests/e2e/crew-film.spec.ts:39:1 › 连续动作跨片段接续、原播放器追加、暂停冻结与逐帧回看 (1.8s)
   ✓  2 tests/e2e/crew-film.spec.ts:81:1 › 制作缓冲保留时间位置，后续内容到达自动连续播放，失败保留影片 (1.8s)
-  ✓  3 tests/e2e/crew-film.spec.ts:101:1 › 减少动态效果使用当前片段稳定末态，保留键盘操作 (643ms)
+  ✓  3 tests/e2e/crew-film.spec.ts:101:1 › 减少动态效果使用当前片段稳定末态，保留键盘操作 (600ms)
   ✓  4 tests/e2e/crew-film.spec.ts:113:1 › 旧长影片默认快速播放，压缩关键帧后仍可暂停和跨段回看 (1.6s)
 
-  4 passed (7.2s)
+  4 passed (6.4s)

@@ -104,7 +104,7 @@
     "verifier": 8,
     "finalFilmE2E": 4
   },
-  "timingNote": "完整主题片段本地首段约41秒，云端首次可见43,567 ms；独立浏览器测量不到1秒。较此前精简版约13–15秒增加等待，生成速度仍有优化空间。",
+  "timingNote": "完整主题片段本地首段约41秒，云端首次可见43,567 ms；浏览器审片本地约0.3秒、云端1,318 ms。较此前精简版约13–15秒增加等待，生成速度仍有优化空间。",
   "repairEvidence": [],
   "composition": "模型自由制作，未使用预定义角色位置、路径或布局。",
   "cloud": {
@@ -190,5 +190,27 @@
         }
       ]
     }
-  ]
+  ],
+  "deployedCodeCommit": "b8ba87f",
+  "deployedAssets": {
+    "origin": "https://arcade.liyinlong.me",
+    "jobId": "f211d068-d063-4845-b0ab-ef40b3b33b61",
+    "filmReady": true,
+    "assets": [
+      {
+        "path": "/assets/index-BY9zm2at.js",
+        "sha256": "ed9a4754b9184ef9c73e29b7c4ad878b2b05292589b4ff956d6ff283c3d25911"
+      },
+      {
+        "path": "/assets/index-SMYc6-Ds.css",
+        "sha256": "04abf3f9f2e479d70133dcbb40475a32f7a4900f49c2c4eabb40f4f5e94252a3"
+      }
+    ]
+  },
+  "guideMatchesProductionRequest": true,
+  "images": {
+    "web": "sha256:4c0bfa9ce828eac122f09ef80749d7c305dc2bd02d0f070a049b28625f8a8710",
+    "worker": "sha256:ddd236930e7a08bf823cbcc869118be96b6b07af697f169552f6ebc489814d77",
+    "verifier": "sha256:f2f76d523b17646c3e5d14b5b98d9f9c584e1eb20304b3f0512bb6faba6c30b3"
+  }
 }

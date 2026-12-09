@@ -1,0 +1,15 @@
+{
+  "origin": "https://arcade.liyinlong.me",
+  "jobId": "f211d068-d063-4845-b0ab-ef40b3b33b61",
+  "filmReady": true,
+  "assets": [
+    {
+      "path": "/assets/index-BY9zm2at.js",
+      "sha256": "ed9a4754b9184ef9c73e29b7c4ad878b2b05292589b4ff956d6ff283c3d25911"
+    },
+    {
+      "path": "/assets/index-SMYc6-Ds.css",
+      "sha256": "04abf3f9f2e479d70133dcbb40475a32f7a4900f49c2c4eabb40f4f5e94252a3"
+    }
+  ]
+}
