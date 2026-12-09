@@ -1,0 +1,25 @@
+! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-10.34.9.tgz
+
+> arcadeforge@2.0.0 test:film /srv/arcadeforge
+> node --test tests/worker/*.test.mjs
+
+TAP version 13
+# {"film":"f8bcd5c8-ca0c-4d9c-8bf6-3699bb89a9b0","code":"film_output_invalid","validation":"[\\n  {\\n    \\"expected\\": \\"string\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"title\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected string, received undefined\\"\\n  },\\n  {\\n    \\"expected\\": \\"number\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"duration\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected number, received undefined\\"\\n  },\\n  {\\n    \\"expe"}
+# {"film":"f8bcd5c8-ca0c-4d9c-8bf6-3699bb89a9b0","code":"film_output_invalid","validation":"[\\n  {\\n    \\"expected\\": \\"string\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"title\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected string, received undefined\\"\\n  },\\n  {\\n    \\"expected\\": \\"number\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"duration\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected number, received undefined\\"\\n  },\\n  {\\n    \\"expe"}
+# {"film":"f8bcd5c8-ca0c-4d9c-8bf6-3699bb89a9b0","code":"film_output_invalid","validation":"[\\n  {\\n    \\"expected\\": \\"string\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"title\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected string, received undefined\\"\\n  },\\n  {\\n    \\"expected\\": \\"number\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"duration\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected number, received undefined\\"\\n  },\\n  {\\n    \\"expe"}
+# {"film":"f8bcd5c8-ca0c-4d9c-8bf6-3699bb89a9b0","code":"film_budget_exhausted"}
+# Subtest: 影片独立预算、连续持久化、错误恢复与退出
+ok 1 - 影片独立预算、连续持久化、错误恢复与退出
+  ---
+  duration_ms: 3557.147801
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3937.894868

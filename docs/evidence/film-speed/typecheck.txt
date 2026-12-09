@@ -1,0 +1,25 @@
+> arcadeforge@2.0.0 typecheck /home/li/code/ArcadeForge
+> pnpm run build:packages && pnpm -r --filter './apps/**' run typecheck
+
+
+> arcadeforge@2.0.0 build:packages /home/li/code/ArcadeForge
+> pnpm -r --filter './packages/**' run build
+
+Scope: 4 of 9 workspace projects
+packages/contracts build$ tsc -p tsconfig.json
+packages/db build$ tsc -p tsconfig.json
+packages/storage build$ tsc -p tsconfig.json
+packages/db build: Done
+packages/storage build: Done
+packages/contracts build: Done
+packages/runtime build$ tsc -p tsconfig.json
+packages/runtime build: Done
+Scope: 4 of 9 workspace projects
+apps/api typecheck$ tsc -p tsconfig.json --noEmit
+apps/verifier typecheck$ tsc -p tsconfig.json --noEmit
+apps/web typecheck$ tsc -p tsconfig.json --noEmit
+apps/worker typecheck$ tsc -p tsconfig.json --noEmit
+apps/verifier typecheck: Done
+apps/web typecheck: Done
+apps/worker typecheck: Done
+apps/api typecheck: Done

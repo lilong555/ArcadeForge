@@ -122,7 +122,7 @@ docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml -f comp
 
 创作现场的影片依赖固定版本 `@hyperframes/player@0.10.22` 与 `gsap@3.14.2`，按需加载播放器。Web 构建包含本地运行库，正常播放无需外部 CDN。首次安装依赖后按现有 Compose 流程构建。
 
-影片验收覆盖跨片段动作连续、同一播放器追加、暂停后画面与详情冻结、任意时间回看、缓冲后续播、失败保留、减少动态效果和窄屏操作。`docker compose exec -T worker pnpm test:film` 使用真实临时 PostgreSQL schema 与明确标注的合成模型输出，验证追加持久化、独立预算、故障停止、重启恢复和退出取消。`docker compose exec -T api pnpm test:integration` 覆盖 owner/Origin、幂等请求、片段分页与有界重试。数据库迁移 `004_crew_films.sql` 由 API 幂等执行。真实模型影片与运行结果见 [影片验收记录](evidence/side-film/validation.json)。
+影片验收覆盖跨片段动作连续、同一播放器追加、暂停后画面与详情冻结、任意时间回看、缓冲后续播、失败保留、减少动态效果和窄屏操作。`docker compose exec -T worker pnpm test:film` 使用真实临时 PostgreSQL schema 与明确标注的合成模型输出，验证追加持久化、独立预算、故障停止、重启恢复和退出取消。`docker compose exec -T api pnpm test:integration` 覆盖 owner/Origin、幂等请求、片段分页与有界重试。数据库迁移 `004_crew_films.sql` 由 API 幂等执行。真实模型影片与运行结果见 [影片验收记录](evidence/side-film/validation.json)。当前节奏、紧凑输出和积压事件合并的真实测速见 [影片速度验收](evidence/film-speed/validation.json)；浏览器同时验证旧长影片的时间映射、1.5× 默认速度、4× 播放及追加后暂停稳定。
 
 历史对话分支由 `003_conversation_branches.sql` 建立，旧用户消息根据原任务基础版本对应的回复回填父引用，主创回复接回同任务用户消息。迁移随 API 初始化执行，Worker 在 API 就绪后启动。
 

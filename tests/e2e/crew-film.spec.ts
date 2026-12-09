@@ -108,3 +108,22 @@ test('减少动态效果使用当前片段稳定末态，保留键盘操作', as
   await film.getByRole('button', { name: '主创 · 待命' }).click();
   await expect(dialog.getByRole('complementary', { name: '成员详情' })).toBeVisible();
 });
+
+
+test('旧长影片默认快速播放，压缩关键帧后仍可暂停和跨段回看', async ({ page }) => {
+  const all = records().map(item => ({ ...item, start: item.start * 8, clip: { ...item.clip, duration: item.clip.duration * 8,
+    tracks: item.clip.tracks.map(track => ({ ...track, keys: track.keys.map(key => ({ ...key, at: key.at * 8 })) })),
+    cues: item.clip.cues.map(cue => ({ ...cue, at: cue.at * 8 })),
+  } }));
+  const { dialog, film, slider } = await workspace(page, () => ({ status: 'ready', clips: all, errorCode: null }));
+  await expect(slider).toBeEnabled();
+  await expect(slider).toHaveAttribute('max', '16');
+  await expect(dialog.getByRole('combobox', { name: '播放速度' })).toHaveValue('1.5');
+  await dialog.getByRole('button', { name: '暂停', exact: true }).click();
+  await slider.fill('4'); await expect(film.locator('#actor')).toHaveAttribute('transform', 'translate(270 220) rotate(0) scale(1)');
+  await slider.fill('8'); await expect(film.locator('#actor')).toHaveAttribute('transform', 'translate(420 220) rotate(0) scale(1)');
+  await slider.fill('4'); await expect(film.locator('#actor')).toHaveAttribute('transform', 'translate(270 220) rotate(0) scale(1)');
+  await dialog.getByRole('combobox', { name: '播放速度' }).selectOption('4');
+  await dialog.getByRole('button', { name: '播放', exact: true }).click();
+  await expect.poll(() => slider.inputValue().then(Number)).toBeGreaterThan(6);
+});

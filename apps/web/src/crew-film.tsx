@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { filmSequenceAt } from '@arcadeforge/contracts';
+import { filmSequenceAt, paceFilmClips } from '@arcadeforge/contracts';
 import type { CrewMember, SSEEvent, CrewFilmResponse, FilmClipRecord } from '@arcadeforge/contracts';
 import { api } from './api.js';
 import type { HyperframesPlayer } from '@hyperframes/player';
@@ -43,7 +43,7 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
   const [filmError, setFilmError] = useState('');
   const [retry, setRetry] = useState(0);
   const initialEdge = 0;
-  const transport = useRef({ time: initialEdge, edge: initialEdge, following: true, playing: true, speed: 1 });
+  const transport = useRef({ time: initialEdge, edge: initialEdge, following: true, playing: true, speed: 1.5 });
   const [view, setView] = useState({ ...transport.current });
   const latest = useRef({ timeline, active, connection, selected, film });
   latest.current = { timeline, active, connection, selected, film };
@@ -71,20 +71,22 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
   useEffect(() => {
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined, cursor = 0;
+    const originals: FilmClipRecord[] = [];
     setFilmError('');
     async function poll() {
       try {
         const result = await api<CrewFilmResponse>(`/jobs/${jobId}/film?afterId=${cursor}`, { signal: controller.signal });
         if (controller.signal.aborted) return;
         cursor = result.clips.at(-1)?.id ?? cursor;
-        setFilm(previous => ({ ...result, clips: [...previous.clips, ...result.clips.filter(item => !previous.clips.some(old => old.id === item.id))] }));
+        originals.push(...result.clips.filter(item => !originals.some(old => old.id === item.id)));
+        setFilm(previous => ({ ...result, clips: result.clips.length ? paceFilmClips(originals) : previous.clips }));
         setFilmError('');
         if (result.status === 'ready' || result.status === 'failed') return;
       } catch {
         if (controller.signal.aborted) return;
         setFilmError('影片连接恢复中…');
       }
-      timer = setTimeout(() => void poll(), 1200);
+      timer = setTimeout(() => void poll(), 400);
     }
     void api(`/jobs/${jobId}/film`, { method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ retry: retry > 0 }) })
       .then(poll).catch(() => { if (!controller.signal.aborted) setFilmError('影片暂时无法制作，请重试。'); });
@@ -214,6 +216,7 @@ export function CrewFilm({ jobId, events, timeline, connection }: {
         <span />{active ? '直播' : '最新'}</button>
       <select aria-label="播放速度" value={view.speed} onChange={event => { transport.current.speed = Number(event.target.value); setView({ ...transport.current }); }}>
         <option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+        <option value="3">3×</option><option value="4">4×</option>
       </select>
     </div>
   </section>;

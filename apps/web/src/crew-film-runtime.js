@@ -1,7 +1,7 @@
 /* global gsap */
 // Trusted SVG/GSAP renderer. The model supplies geometry and finite keyframes only.
 const film = document.getElementById('film'), world = document.getElementById('world');
-const nodes = new Map(), poses = new Map(), segments = [];
+const nodes = new Map(), poses = new Map(), parents = new Map(), segments = [];
 const camera = { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, draw: 1 };
 poses.set('camera', camera);
 let data, currentTime = 0, visible, compiled = 0, requestedTime;
@@ -25,10 +25,17 @@ function append(item) {
     if (element.kind === 'text') shape = create('text', { ...attrs, 'font-size': element.fontSize, 'font-weight': element.weight, 'text-anchor': element.align, 'dominant-baseline': 'hanging' }, element.text);
     if (shape && element.kind === 'text' && element.width > 0) {
       shape.textContent = '';
+      let left = element.pose.x, scale = element.pose.scale, ancestor = element.parent;
+      while (ancestor) {
+        const pose = poses.get(ancestor);
+        left = pose.x + left * pose.scale; scale *= pose.scale; ancestor = parents.get(ancestor);
+      }
+      const camera = poses.get('camera');
+      const lineWidth = Math.min(element.width, Math.max(element.fontSize, (950 - camera.x - left * camera.scale) / (scale * camera.scale)));
       let line = '', row = 0, units = 0;
       for (const character of element.text) {
         const size = /[\u2e80-\uffff]/.test(character) ? 1 : .58;
-        if ((units + size) * element.fontSize > element.width && line) {
+        if ((units + size) * element.fontSize > lineWidth && line) {
           shape.append(create('tspan', { x: 0, y: row * element.fontSize * 1.35 }, line)); row++; line = ''; units = 0;
         }
         line += character; units += size;
@@ -38,7 +45,7 @@ function append(item) {
     if (shape) node.append(shape);
     if (element.member) { node.setAttribute('role', 'button'); node.classList.add('member'); }
     (nodes.get(element.parent) ?? world).append(node);
-    nodes.set(element.id, node); poses.set(element.id, { ...element.pose });
+    nodes.set(element.id, node); poses.set(element.id, { ...element.pose }); parents.set(element.id, element.parent);
   }
   const base = new Map([...poses].map(([id, pose]) => [id, { ...pose }]));
   segments.push({ ...item, base, tracks: item.clip.tracks.map(track => ({ ...track, keys: track.keys.map(key => ({ ...key, easing: gsap.parseEase(key.ease) })) })) });

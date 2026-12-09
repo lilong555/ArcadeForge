@@ -17,7 +17,7 @@ PostgreSQL 16 使用 `packages/db/migrations/001_initial.sql` 初始化，`002_c
 | agent_runs | id, job_id, role, status, model, prompt_version, output_json, usage_json, duration_ms | 四种角色；独立上下文/真实执行记录，失败亦保留。 |
 | agent_events | seq bigserial, job_id, run_id nullable, kind, stage, summary, payload_json, created_at | seq 为 SSE event id；索引(job_id,seq)；持久动作/报告/终态，密钥不入库。 |
 | crew_film_jobs | job_id PK/FK, status, last_source_seq, model, model_calls, reported_tokens, failures, retries, error_code, deadline_at, next_attempt_at | 隐藏影片任务，独立预算、有限恢复与重试；随源任务删除。 |
-| crew_film_clips | id identity, job_id FK, source_seq, start_seconds, clip_json, model_request_json | unique(job_id,source_seq)，校验后追加；模型记录保留请求编号、耗时与用量。 |
+| crew_film_clips | id identity, job_id FK, source_seq, start_seconds, clip_json, model_request_json | unique(job_id,source_seq)，校验后追加；模型记录保留请求编号、耗时与用量；紧凑编排附带 format=compact-v2、原始事件数与合并摘要数。 |
 | play_sessions | id, game_id, version_id, user_id nullable, client_token_hash, started_at, expires_at, first_ready_at | 固定启动时的已发布版本；匿名用户可玩。 |
 | play_events | id, play_session_id, seq, event_type, elapsed_ms, payload_json, received_at | unique(play_session_id,seq)，重复不计数；游戏分数非可信。 |
 

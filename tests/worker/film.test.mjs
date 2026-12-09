@@ -6,11 +6,11 @@ import { createDatabase } from '@arcadeforge/db';
 import { produceFilm, runFilmWorker } from '../../apps/worker/dist/crew-film.js';
 
 // Real PostgreSQL, explicitly synthetic model output for lifecycle fault injection.
-const drawing = { title: '合成连续运动', duration: 6, elements: [{ id: 'idea', parent: null, member: 'coordinator', kind: 'rect',
-  width: 80, height: 80, radius: 20, fill: '#abcdef', stroke: 'none', strokeWidth: 0, path: '', text: '', fontSize: 24, weight: '400', align: 'start',
-  pose: { x: 100, y: 200, scale: 1, rotation: 0, opacity: 0, draw: 1 } }],
-tracks: [{ target: 'idea', property: 'x', keys: [{ at: 0, value: 100, ease: 'none' }, { at: 6, value: 400, ease: 'none' }] },
-  { target: 'idea', property: 'opacity', keys: [{ at: 0, value: 0, ease: 'none' }, { at: 1, value: 1, ease: 'none' }] }], cues: [{ at: 0, seq: 1 }] };
+const drawing = { title: '合成连续运动', duration: 6, elements: [
+  { id: 'idea', parent: null, member: 'coordinator', kind: 'group', x: 100, y: 200 },
+  { id: 'body', parent: 'idea', kind: 'rect', x: 0, y: 0, width: 80, height: 80, fill: '#abcdef' },
+], tracks: [{ target: 'idea', property: 'x', ease: 'none', keys: [[6, 400]] },
+  { target: 'idea', property: 'opacity', ease: 'none', keys: [[.2, 1]] }], cues: [{ at: 0, seq: 1 }] };
 
 test('影片独立预算、连续持久化、错误恢复与退出', async t => {
   const admin = createDatabase(process.env.DATABASE_URL), schema = `film_${randomUUID().replaceAll('-', '')}`;
@@ -38,7 +38,7 @@ test('影片独立预算、连续持久化、错误恢复与退出', async t => 
   assert.equal(Number((await state()).last_source_seq), firstSeq);
   const secondSeq = await event();
   const continuation = { ...structuredClone(drawing), elements: [], tracks: [{ target: 'idea', property: 'x',
-    keys: [{ at: 0, value: 400, ease: 'none' }, { at: 6, value: 700, ease: 'none' }] }], cues: [{ at: 0, seq: secondSeq }] };
+    ease: 'none', keys: [[6, 700]] }], cues: [{ at: 0, seq: secondSeq }] };
   await produceFilm(db, fake(continuation), await state(), signal);
   const clips = (await db.pool.query('SELECT start_seconds,clip_json FROM crew_film_clips ORDER BY id')).rows;
   assert.deepEqual(clips.map(clip => clip.start_seconds), [0, 6]);

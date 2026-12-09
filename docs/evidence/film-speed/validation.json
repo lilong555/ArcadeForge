@@ -1,0 +1,95 @@
+{
+  "checkedAt": "2026-12-09",
+  "model": "gpt-6.2-sol",
+  "benchmark": {
+    "sourceJobId": "2895920a-2a86-444b-8e91-332df3aa845a",
+    "sameSourceEvents": true,
+    "isolatedDatabase": true,
+    "realModelCalls": true,
+    "before": {
+      "calls": 5,
+      "firstClipMs": 39507,
+      "totalModelMs": 192482,
+      "durationSeconds": 152
+    },
+    "after": {
+      "calls": 2,
+      "firstClipMs": 12846,
+      "totalModelMs": 27135,
+      "durationSeconds": 10
+    },
+    "totalSpeedup": 7.09
+  },
+  "live": {
+    "jobId": "c4131a0d-10ab-47f8-92cd-3da03dc6ed9f",
+    "firstFrameMs": 15650,
+    "totalMs": 54826,
+    "gameStatus": "succeeded",
+    "filmStatus": "ready",
+    "clips": 4,
+    "duration": 22,
+    "defaultSpeed": 1.5,
+    "seams": [
+      {
+        "at": 4,
+        "continuous": true
+      },
+      {
+        "at": 10,
+        "continuous": true
+      },
+      {
+        "at": 16,
+        "continuous": true
+      }
+    ],
+    "errors": []
+  },
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "unit": 21,
+    "workerLifecycle": 1,
+    "e2e": 17,
+    "finalPlaybackRegression": 4
+  },
+  "playback": {
+    "defaultSpeed": 1.5,
+    "maximumSpeed": 4,
+    "legacyClipSeconds": 8,
+    "newClipSeconds": [
+      3,
+      10
+    ]
+  },
+  "generation": "紧凑图元与关键帧、继承起始姿态、合并重复事件并追上积压；生成耗时随服务负载变化，缓冲耗尽时显示续接状态。",
+  "images": [
+    "[arcadeforge-web:local] sha256:e340465a31b5ba335caf173cf3aaebb883a798667a01cee576fac7b064be6892",
+    "[arcadeforge-worker:local] sha256:43a75880a4262f502266698064d10fddbae37fdc73fd2b7daa1a63175093bd65"
+  ],
+  "cloud": {
+    "origin": "https://arcade.liyinlong.me",
+    "jobId": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+    "firstFrameMs": 15123,
+    "filmStatus": "ready",
+    "clips": 1,
+    "duration": 4,
+    "defaultSpeed": 1.5,
+    "legacyDuration": {
+      "before": 104,
+      "after": 32
+    },
+    "assets": [
+      {
+        "path": "/assets/index-BbTdWcie.js",
+        "sha256": "73418f8b2e1978180f1c503a17993b7bfb8b01f1b6c11e44bfe58917d2ccc604"
+      },
+      {
+        "path": "/assets/index-SMYc6-Ds.css",
+        "sha256": "04abf3f9f2e479d70133dcbb40475a32f7a4900f49c2c4eabb40f4f5e94252a3"
+      }
+    ],
+    "connection": "正式 HTTPS/Caddy，经受限 CONNECT 代理与 SSH 隧道访问"
+  }
+}

@@ -7,7 +7,7 @@ export const filmProperties = ['x', 'y', 'scale', 'rotation', 'opacity', 'draw']
 const pose = z.strictObject({ x: z.number().min(-2000).max(2000), y: z.number().min(-1400).max(1400),
   scale: z.number().min(.05).max(8), rotation: z.number().min(-720).max(720), opacity: z.number().min(0).max(1), draw: z.number().min(0).max(1) });
 export const filmClipSchema = z.strictObject({
-  title: z.string().min(1).max(80), duration: z.number().min(6).max(60),
+  title: z.string().min(1).max(80), duration: z.number().min(3).max(60),
   // New objects only. Existing objects and their final poses are inherited across clips.
   elements: z.array(z.strictObject({
     id, parent: id.nullable(), member: member.nullable(), kind: z.enum(['group', 'rect', 'ellipse', 'path', 'text']),
@@ -64,7 +64,7 @@ export function validateFilmClip(value: unknown, previous: FilmClip[], sequences
       if (['opacity', 'draw'].includes(track.property) && (frame.value < 0 || frame.value > 1)) throw new Error('透明度与绘制进度范围为 0–1');
       if (track.property === 'scale' && (frame.value < .05 || frame.value > 8)) throw new Error('缩放范围为 .05–8');
       if (index && ['x', 'y', 'rotation', 'draw'].includes(track.property) && Math.abs(frame.value - track.keys[index - 1].value) > .1
-        && frame.at - track.keys[index - 1].at >= 1) movement = true;
+        && frame.at - track.keys[index - 1].at >= .2) movement = true;
     }
   }
   if (!movement) throw new Error('影片须包含持续的动作、绘制或镜头运动');
@@ -84,4 +84,19 @@ export function filmSequenceAt(clips: FilmClipRecord[], time: number) {
     for (const cue of item.clip.cues) if (item.start + cue.at <= time) sequence = cue.seq;
   }
   return sequence;
+}
+
+// Legacy long clips retain their paths and end poses on the faster viewing clock.
+export function paceFilmClips(records: FilmClipRecord[]): FilmClipRecord[] {
+  let start = 0;
+  return records.map(record => {
+    const duration = record.clip.duration > 10 ? 8 : record.clip.duration;
+    const ratio = duration / record.clip.duration;
+    const result = { ...record, start, clip: { ...record.clip, duration,
+      tracks: record.clip.tracks.map(track => ({ ...track, keys: track.keys.map(key => ({ ...key, at: key.at * ratio })) })),
+      cues: record.clip.cues.map(cue => ({ ...cue, at: cue.at * ratio })),
+    } };
+    start += duration;
+    return result;
+  });
 }

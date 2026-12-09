@@ -1,0 +1,339 @@
+{
+  "result": {
+    "origin": "https://arcade.liyinlong.me",
+    "jobId": "042b589d-beaa-4315-ad12-a290ff2b06ac",
+    "firstFrameMs": 15123,
+    "filmStatus": "ready",
+    "clips": 1,
+    "duration": 4,
+    "defaultSpeed": 1.5,
+    "legacyDuration": {
+      "before": 104,
+      "after": 32
+    },
+    "assets": [
+      {
+        "path": "/assets/index-BbTdWcie.js",
+        "sha256": "73418f8b2e1978180f1c503a17993b7bfb8b01f1b6c11e44bfe58917d2ccc604"
+      },
+      {
+        "path": "/assets/index-SMYc6-Ds.css",
+        "sha256": "04abf3f9f2e479d70133dcbb40475a32f7a4900f49c2c4eabb40f4f5e94252a3"
+      }
+    ],
+    "connection": "正式 HTTPS/Caddy，经受限 CONNECT 代理与 SSH 隧道访问"
+  },
+  "film": {
+    "status": "ready",
+    "errorCode": null,
+    "clips": [
+      {
+        "id": 10,
+        "sourceSeq": 156,
+        "start": 0,
+        "clip": {
+          "cues": [
+            {
+              "at": 0.1,
+              "seq": 133
+            },
+            {
+              "at": 1.45,
+              "seq": 148
+            },
+            {
+              "at": 2.55,
+              "seq": 155
+            },
+            {
+              "at": 3.25,
+              "seq": 156
+            }
+          ],
+          "title": "星晶信使",
+          "tracks": [
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 0.08,
+                  "ease": "none",
+                  "value": 1
+                }
+              ],
+              "target": "star-stage",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "sine.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 0.35,
+                  "ease": "sine.inOut",
+                  "value": 1
+                }
+              ],
+              "target": "film-heading",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 0.12,
+                  "ease": "none",
+                  "value": 1
+                }
+              ],
+              "target": "lead",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 118
+                },
+                {
+                  "at": 0.08,
+                  "ease": "power2.inOut",
+                  "value": 118
+                },
+                {
+                  "at": 0.6,
+                  "ease": "power2.inOut",
+                  "value": 155
+                },
+                {
+                  "at": 2.5,
+                  "ease": "power2.inOut",
+                  "value": 634
+                },
+                {
+                  "at": 2.8,
+                  "ease": "power2.inOut",
+                  "value": 667
+                }
+              ],
+              "target": "lead",
+              "property": "x"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 0.2,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 2.47,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 2.65,
+                  "ease": "none",
+                  "value": 0
+                }
+              ],
+              "target": "crystal",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 2.55,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 3.05,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "verification",
+              "property": "opacity"
+            }
+          ],
+          "duration": 4,
+          "elements": [
+            {
+              "id": "star-stage",
+              "fill": "#101E3D",
+              "kind": "path",
+              "path": "M50 48H950V650H50Z M93 280h804v2H93Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "#5B759D",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "film-heading",
+              "fill": "#FFF0D6",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 95,
+                "y": 87,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "星晶信使",
+              "align": "start",
+              "width": 410,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 44,
+              "strokeWidth": 2
+            },
+            {
+              "id": "lead",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 118,
+                "y": 370,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": "coordinator",
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "lead-ship",
+              "fill": "#FFAC68",
+              "kind": "path",
+              "path": "M0 -10L27 -22L75 -15L108 0L75 15L27 22L0 10L12 0Z M29 -22L19 -40L49 -31L65 -17Z M29 22L19 40L49 31L65 17Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "lead",
+              "radius": 0,
+              "stroke": "#FFE2AF",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "crystal",
+              "fill": "#84F2A6",
+              "kind": "path",
+              "path": "M0 -25L22 0L0 25L-22 0Z M0 -25L8 0L0 25L-8 0Z",
+              "pose": {
+                "x": 745,
+                "y": 370,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "#D9FFE4",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "verification",
+              "fill": "#D9FFE4",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 95,
+                "y": 545,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "通关与重开验证通过 · 得分 1",
+              "align": "start",
+              "width": 810,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 34,
+              "strokeWidth": 2
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

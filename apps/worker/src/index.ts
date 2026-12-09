@@ -31,7 +31,7 @@ async function main() {
     if (!held) throw new Error('已有 ArcadeForge Worker 持有执行锁');
     await recover(db, true);
     const filmModel = createModel(requireEnv('LLM_BASE_URL'), requireEnv('LLM_API_KEY'), process.env.LLM_SIDE_MODEL || model.model,
-      { timeoutMs: 90_000, maxOutputTokens: 6000, retries: 0 });
+      { timeoutMs: 45_000, maxOutputTokens: 2400, retries: 0 });
     filming = runFilmWorker(db, filmModel, shutdown.signal).catch(error => {
       if (!shutdown.signal.aborted) { console.error(JSON.stringify({ filmWorker: 'failed', code: (error as { code?: string }).code })); }
     });

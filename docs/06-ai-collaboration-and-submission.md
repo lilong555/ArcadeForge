@@ -73,6 +73,6 @@
 
 前端设计参考 [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) 与 [Vercel web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md)。主题视觉、层级、键盘、表单、触控、加载反馈与图片尺寸规则应用于大厅、登录和创作台；实际截图和回归来源见 [交互验收](evidence/interaction-design/validation.json)。
 
-创作现场采用隐藏 side 模型与 HyperFrames 时间轴方法。模型按真实事件自由编排场景、镜头和动作，追加片段继承前一末态；前端以时间函数还原任意时刻。真实模型产物、浏览器连续性验收和明确标注的故障注入测试分别保存于 [影片验收记录](evidence/side-film/validation.json)，研发操作见 [协作日志](evidence/ai-collaboration-log.md)。
+创作现场采用隐藏 side 模型与 HyperFrames 时间轴方法。模型按真实事件自由编排场景、镜头和动作，追加片段继承前一末态；前端以时间函数还原任意时刻。真实模型产物、浏览器连续性验收和明确标注的故障注入测试分别保存于 [影片验收记录](evidence/side-film/validation.json)，当前性能实测见 [影片速度验收](evidence/film-speed/validation.json)，研发操作见 [协作日志](evidence/ai-collaboration-log.md)。
 
 最终交付统一入口为 [arcade.liyinlong.me/delivery](https://arcade.liyinlong.me/delivery/)，源码仓库为 [lilong555/ArcadeForge](https://github.com/lilong555/ArcadeForge)。[最终提交说明](../templates/submission.md) 汇总固定版本、视频、示例来源、真实生成与迭代、自动修复、验收结果、人工反馈和贡献口径。GitHub OAuth 已完成真实授权；用户确认《月壤温室》的鼠标和 Enter 重开正常。[人工记录](evidence/delivery/manual-review.json)
