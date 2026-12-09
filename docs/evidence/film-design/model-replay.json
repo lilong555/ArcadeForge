@@ -1,0 +1,2632 @@
+{
+  "sourceJobId": "67c2c442-2ad2-41b1-a3ab-6e39dccdccd4",
+  "type": "real model and source events replayed in isolated database metadata",
+  "measurements": [
+    {
+      "batch": 0,
+      "events": 1,
+      "elapsedMs": 40674,
+      "error": null,
+      "cursor": "547"
+    },
+    {
+      "batch": 1,
+      "events": 27,
+      "elapsedMs": 34868,
+      "error": null,
+      "cursor": "574"
+    },
+    {
+      "batch": 2,
+      "events": 23,
+      "elapsedMs": 31978,
+      "error": null,
+      "cursor": "597"
+    }
+  ],
+  "clips": [
+    {
+      "id": "1",
+      "sourceSeq": "547",
+      "start": 0,
+      "clip": {
+        "cues": [
+          {
+            "at": 0.08,
+            "seq": 547
+          }
+        ],
+        "title": "星跃跑酷｜屋顶试跳",
+        "design": {
+          "ink": "#F4F7FF",
+          "accent": "#73E5DC",
+          "treatment": "暮色屋顶的扁平矢量试跳：青色围巾信使从左向右掠过珊瑚路障，在暖黄星星处达到弧顶；楼影与弧线只辅助阅读起跳和落地。",
+          "background": "#111730"
+        },
+        "tracks": [
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.28,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 4,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "stage",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 0
+              },
+              {
+                "at": 0.2,
+                "ease": "none",
+                "value": 1
+              },
+              {
+                "at": 4,
+                "ease": "none",
+                "value": 1
+              }
+            ],
+            "target": "runner",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.35,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 4,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "heading",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.55,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 4,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "caption",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.65,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 4,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "lead",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 151
+              },
+              {
+                "at": 0.72,
+                "ease": "none",
+                "value": 250
+              },
+              {
+                "at": 1.68,
+                "ease": "none",
+                "value": 500
+              },
+              {
+                "at": 2.64,
+                "ease": "none",
+                "value": 746
+              },
+              {
+                "at": 3.8,
+                "ease": "none",
+                "value": 890
+              }
+            ],
+            "target": "runner",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 490
+              },
+              {
+                "at": 0.68,
+                "ease": "sine.inOut",
+                "value": 490
+              },
+              {
+                "at": 1.68,
+                "ease": "sine.inOut",
+                "value": 292
+              },
+              {
+                "at": 2.64,
+                "ease": "sine.inOut",
+                "value": 490
+              },
+              {
+                "at": 4,
+                "ease": "sine.inOut",
+                "value": 490
+              }
+            ],
+            "target": "runner",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.68,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 1.25,
+                "ease": "sine.inOut",
+                "value": -16
+              },
+              {
+                "at": 2.23,
+                "ease": "sine.inOut",
+                "value": 14
+              },
+              {
+                "at": 2.72,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "runner",
+            "property": "rotation"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 2.57,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 2.7,
+                "ease": "sine.inOut",
+                "value": 0.92
+              },
+              {
+                "at": 2.92,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 4,
+                "ease": "sine.inOut",
+                "value": 1
+              }
+            ],
+            "target": "runner",
+            "property": "scale"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 1
+              },
+              {
+                "at": 0.65,
+                "ease": "none",
+                "value": 0
+              },
+              {
+                "at": 2.64,
+                "ease": "none",
+                "value": 1
+              },
+              {
+                "at": 4,
+                "ease": "none",
+                "value": 1
+              }
+            ],
+            "target": "arc",
+            "property": "draw"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 1.6,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 1.91,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 4,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "star",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 249
+              },
+              {
+                "at": 1.6,
+                "ease": "power3.out",
+                "value": 249
+              },
+              {
+                "at": 2.02,
+                "ease": "power3.out",
+                "value": 212
+              },
+              {
+                "at": 4,
+                "ease": "power3.out",
+                "value": 212
+              }
+            ],
+            "target": "star",
+            "property": "y"
+          }
+        ],
+        "duration": 4,
+        "elements": [
+          {
+            "id": "stage",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "far",
+            "fill": "#23345C",
+            "kind": "path",
+            "path": "M50 520 V361 H102 V319 H171 V347 H214 V283 H297 V374 H375 V319 H467 V252 H535 V335 H615 V300 H690 V373 H770 V311 H831 V260 H911 V356 H950 V520 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "stage",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "near",
+            "fill": "#394F7A",
+            "kind": "path",
+            "path": "M50 520 V452 H131 V405 H201 V463 H280 V434 H374 V481 H452 V400 H523 V440 H599 V410 H666 V455 H760 V395 H857 V469 H950 V520 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "stage",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "deck",
+            "fill": "#23345C",
+            "kind": "path",
+            "path": "M50 520 H950 V557 L922 571 H78 L50 557 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "stage",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "edge",
+            "fill": "none",
+            "kind": "path",
+            "path": "M50 520 H950",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "stage",
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 3
+          },
+          {
+            "id": "arc",
+            "fill": "none",
+            "kind": "path",
+            "path": "M264 490 C329 471 385 292 500 292 S680 470 746 490",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "stage",
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 3
+          },
+          {
+            "id": "barrier",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 464,
+              "y": 462,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "stage",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "block",
+            "fill": "#FF826D",
+            "kind": "path",
+            "path": "M0 0 H72 V58 H0 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "barrier",
+            "radius": 0,
+            "stroke": "#111730",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 3
+          },
+          {
+            "id": "stripes",
+            "fill": "#803E50",
+            "kind": "path",
+            "path": "M4 29 L29 4 H46 L4 46 Z M16 54 L66 4 H68 V20 L34 54 Z M50 54 L68 36 V54 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "barrier",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "star",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M0 -28 L8 -9 L29 -8 L13 6 L18 27 L0 16 L-18 27 L-13 6 L-29 -8 L-8 -9 Z",
+            "pose": {
+              "x": 500,
+              "y": 249,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "stage",
+            "radius": 0,
+            "stroke": "#111730",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 4
+          },
+          {
+            "id": "runner",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 151,
+              "y": 490,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "scarf",
+            "fill": "#FF826D",
+            "kind": "path",
+            "path": "M-22 -5 C-45 -16 -58 -8 -77 -15 L-65 3 L-77 10 C-55 16 -40 3 -22 11 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "runner",
+            "radius": 0,
+            "stroke": "#111730",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 3
+          },
+          {
+            "id": "body",
+            "fill": "#73E5DC",
+            "kind": "path",
+            "path": "M-24 -32 H21 Q31 -32 31 -22 V20 Q31 30 21 30 H-24 Q-34 30 -34 20 V-22 Q-34 -32 -24 -32 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "runner",
+            "radius": 0,
+            "stroke": "#111730",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 4
+          },
+          {
+            "id": "shade",
+            "fill": "#328D98",
+            "kind": "path",
+            "path": "M-31 11 Q-6 23 28 12 V20 Q28 27 20 27 H-23 Q-31 27 -31 20 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "runner",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "eyes",
+            "fill": "#F4F7FF",
+            "kind": "path",
+            "path": "M-17 -19 Q-26 -19 -26 -7 Q-26 5 -17 5 Q-8 5 -8 -7 Q-8 -19 -17 -19 Z M9 -19 Q0 -19 0 -7 Q0 5 9 5 Q18 5 18 -7 Q18 -19 9 -19 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "runner",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "pupils",
+            "fill": "#111730",
+            "kind": "path",
+            "path": "M-17 -12 Q-22 -12 -22 -5 Q-22 2 -17 2 Q-12 2 -12 -5 Q-12 -12 -17 -12 Z M9 -12 Q4 -12 4 -5 Q4 2 9 2 Q14 2 14 -5 Q14 -12 9 -12 Z",
+            "pose": {
+              "x": 4,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "runner",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "heading",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 64,
+              "y": 52,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "星跃跑酷",
+            "align": "start",
+            "width": 320,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 58,
+            "strokeWidth": 2
+          },
+          {
+            "id": "caption",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 66,
+              "y": 132,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "手感优化：试跑起跳与落地",
+            "align": "start",
+            "width": 660,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 34,
+            "strokeWidth": 2
+          },
+          {
+            "id": "lead",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 66,
+              "y": 604,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": "coordinator",
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "lead_label",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "主创 · 准备试跳",
+            "align": "start",
+            "width": 330,
+            "height": 0,
+            "member": null,
+            "parent": "lead",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 24,
+            "strokeWidth": 2
+          }
+        ]
+      },
+      "request": {
+        "model": "gpt-6.2-sol",
+        "format": "compact-v3",
+        "records": [
+          {
+            "status": 200,
+            "tokens": 5589,
+            "sequence": 1,
+            "requestId": "1f312d4f-05b4-42ef-9b02-f40bff59df64",
+            "durationMs": 40073
+          }
+        ],
+        "reviews": [
+          {
+            "issues": [],
+            "passed": true,
+            "samples": 6,
+            "durationMs": 445
+          }
+        ],
+        "designGuide": "75b2a25959c60fae5b68fceb6469c58f9b11159dc81b0326516542a1c7b6830f",
+        "sourceEvents": 1,
+        "contextEvents": 1
+      }
+    },
+    {
+      "id": "2",
+      "sourceSeq": "574",
+      "start": 4,
+      "clip": {
+        "cues": [
+          {
+            "at": 0.45,
+            "seq": 554
+          },
+          {
+            "at": 2.55,
+            "seq": 571
+          },
+          {
+            "at": 4.4,
+            "seq": 574
+          }
+        ],
+        "title": "星跃跑酷｜落地接跳",
+        "tracks": [
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.28,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "caption",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.35,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.7,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 4.06,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 4.32,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "buffer_title",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 4.33,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 4.65,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "verify_title",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 0.5,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "arc",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 3.9,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 4.23,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "lead",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 4.3,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 4.67,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "tester",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 890
+              },
+              {
+                "at": 0.75,
+                "ease": "none",
+                "value": 765
+              },
+              {
+                "at": 1.99,
+                "ease": "none",
+                "value": 566
+              },
+              {
+                "at": 2.55,
+                "ease": "none",
+                "value": 592
+              },
+              {
+                "at": 3.13,
+                "ease": "none",
+                "value": 703
+              },
+              {
+                "at": 3.83,
+                "ease": "none",
+                "value": 837
+              },
+              {
+                "at": 5.6,
+                "ease": "none",
+                "value": 920
+              }
+            ],
+            "target": "runner",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 490
+              },
+              {
+                "at": 1.89,
+                "ease": "power2.inOut",
+                "value": 490
+              },
+              {
+                "at": 2.18,
+                "ease": "power2.inOut",
+                "value": 428
+              },
+              {
+                "at": 2.55,
+                "ease": "power2.inOut",
+                "value": 490
+              },
+              {
+                "at": 3.13,
+                "ease": "power2.inOut",
+                "value": 377
+              },
+              {
+                "at": 3.83,
+                "ease": "power2.inOut",
+                "value": 490
+              }
+            ],
+            "target": "runner",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.45,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.55,
+                "ease": "power3.out",
+                "value": 0.94
+              },
+              {
+                "at": 2.68,
+                "ease": "power3.out",
+                "value": 1.07
+              },
+              {
+                "at": 2.91,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 3.89,
+                "ease": "power3.out",
+                "value": 0.95
+              },
+              {
+                "at": 4.08,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "runner",
+            "property": "scale"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 464
+              },
+              {
+                "at": 0.95,
+                "ease": "none",
+                "value": 62
+              },
+              {
+                "at": 1.03,
+                "ease": "none",
+                "value": -100
+              },
+              {
+                "at": 1.04,
+                "ease": "none",
+                "value": 1110
+              },
+              {
+                "at": 2.55,
+                "ease": "none",
+                "value": 776
+              },
+              {
+                "at": 3.13,
+                "ease": "none",
+                "value": 703
+              },
+              {
+                "at": 5.7,
+                "ease": "none",
+                "value": 322
+              }
+            ],
+            "target": "barrier",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 0.95,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 1.02,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 1.09,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 1.48,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "barrier",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 776
+              },
+              {
+                "at": 1.04,
+                "ease": "none",
+                "value": 1110
+              },
+              {
+                "at": 2.55,
+                "ease": "none",
+                "value": 776
+              },
+              {
+                "at": 3.13,
+                "ease": "none",
+                "value": 703
+              }
+            ],
+            "target": "next_star",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 1.19,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 1.55,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 3.09,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 3.18,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "next_star",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 2.4,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 2.46,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.56,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.82,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "input_flash",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 2.54,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 2.6,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.91,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "touchdown",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.55,
+                "ease": "power3.out",
+                "value": 0.45
+              },
+              {
+                "at": 2.91,
+                "ease": "power3.out",
+                "value": 1.35
+              }
+            ],
+            "target": "touchdown",
+            "property": "scale"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 3.1,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 3.19,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 3.56,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "gold_burst",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 3.1,
+                "ease": "power3.out",
+                "value": 0.55
+              },
+              {
+                "at": 3.56,
+                "ease": "power3.out",
+                "value": 1.6
+              }
+            ],
+            "target": "gold_burst",
+            "property": "scale"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 0
+              },
+              {
+                "at": 2,
+                "ease": "none",
+                "value": -20
+              },
+              {
+                "at": 4,
+                "ease": "none",
+                "value": -39
+              },
+              {
+                "at": 6,
+                "ease": "none",
+                "value": -58
+              }
+            ],
+            "target": "far",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 0
+              },
+              {
+                "at": 2,
+                "ease": "none",
+                "value": -33
+              },
+              {
+                "at": 4,
+                "ease": "none",
+                "value": -65
+              },
+              {
+                "at": 6,
+                "ease": "none",
+                "value": -96
+              }
+            ],
+            "target": "near",
+            "property": "x"
+          }
+        ],
+        "duration": 6,
+        "elements": [
+          {
+            "id": "buffer_title",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 66,
+              "y": 132,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "落地前约 90 毫秒，提前按也能跳",
+            "align": "start",
+            "width": 780,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 34,
+            "strokeWidth": 2
+          },
+          {
+            "id": "verify_title",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 66,
+              "y": 132,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "正在试玩：检查接地与连续跳跃",
+            "align": "start",
+            "width": 780,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 34,
+            "strokeWidth": 2
+          },
+          {
+            "id": "tester",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 66,
+              "y": 604,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": "verifier",
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "tester_label",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "试玩测试 · 检查跳跃手感",
+            "align": "start",
+            "width": 440,
+            "height": 0,
+            "member": null,
+            "parent": "tester",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 24,
+            "strokeWidth": 2
+          },
+          {
+            "id": "input_flash",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 538,
+              "y": 370,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "input_key",
+            "fill": "#111730",
+            "kind": "path",
+            "path": "M8 0 H102 Q110 0 110 8 V38 Q110 46 102 46 H8 Q0 46 0 38 V8 Q0 0 8 0 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "input_flash",
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "input_label",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 11,
+              "y": 9,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "按下跳跃",
+            "align": "start",
+            "width": 96,
+            "height": 0,
+            "member": null,
+            "parent": "input_flash",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 22,
+            "strokeWidth": 2
+          },
+          {
+            "id": "touchdown",
+            "fill": "none",
+            "kind": "path",
+            "path": "M-14 -2 L-38 -10 M-24 2 L-49 2 M18 -2 L34 -10 M29 2 L48 2",
+            "pose": {
+              "x": 592,
+              "y": 486,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 4
+          },
+          {
+            "id": "next_star",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 776,
+              "y": 361,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "gold",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M0 -24 L7 -8 L24 -7 L11 5 L15 23 L0 14 L-15 23 L-11 5 L-24 -7 L-7 -8 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "next_star",
+            "radius": 0,
+            "stroke": "#111730",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 3
+          },
+          {
+            "id": "gold_burst",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M-30 -4 L-24 -8 L-21 -3 L-26 1 Z M21 -16 L26 -23 L30 -17 L25 -12 Z M1 -30 L5 -38 L10 -32 L5 -26 Z M19 14 L27 13 L25 20 L20 20 Z",
+            "pose": {
+              "x": 704,
+              "y": 361,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          }
+        ]
+      },
+      "request": {
+        "model": "gpt-6.2-sol",
+        "format": "compact-v3",
+        "records": [
+          {
+            "status": 200,
+            "tokens": 7721,
+            "sequence": 2,
+            "requestId": "a56ebac1-7d7c-44de-a5e8-0d6c80999100",
+            "durationMs": 34496
+          }
+        ],
+        "reviews": [
+          {
+            "issues": [],
+            "passed": true,
+            "samples": 6,
+            "durationMs": 303
+          }
+        ],
+        "designGuide": "75b2a25959c60fae5b68fceb6469c58f9b11159dc81b0326516542a1c7b6830f",
+        "sourceEvents": 27,
+        "contextEvents": 17
+      }
+    },
+    {
+      "id": "3",
+      "sourceSeq": "597",
+      "start": 10,
+      "clip": {
+        "cues": [
+          {
+            "at": 0.35,
+            "seq": 589
+          },
+          {
+            "at": 2.85,
+            "seq": 596
+          },
+          {
+            "at": 4.25,
+            "seq": 597
+          }
+        ],
+        "title": "星跃跑酷｜触地即接跳",
+        "tracks": [
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 0.08,
+                "ease": "power3.out",
+                "value": 0.9
+              },
+              {
+                "at": 0.43,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "verify_title",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.38,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.8,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "feel_line",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 0.4,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "tester",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 920
+              },
+              {
+                "at": 1,
+                "ease": "sine.inOut",
+                "value": 232
+              },
+              {
+                "at": 1.53,
+                "ease": "sine.inOut",
+                "value": 264
+              },
+              {
+                "at": 2.27,
+                "ease": "sine.inOut",
+                "value": 466
+              },
+              {
+                "at": 3.03,
+                "ease": "sine.inOut",
+                "value": 696
+              },
+              {
+                "at": 3.82,
+                "ease": "sine.inOut",
+                "value": 876
+              }
+            ],
+            "target": "runner",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 1,
+                "ease": "power3.out",
+                "value": 0.12
+              },
+              {
+                "at": 1.25,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "runner",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 490
+              },
+              {
+                "at": 1.53,
+                "ease": "none",
+                "value": 490
+              },
+              {
+                "at": 1.9,
+                "ease": "none",
+                "value": 381
+              },
+              {
+                "at": 2.27,
+                "ease": "none",
+                "value": 490
+              },
+              {
+                "at": 3.03,
+                "ease": "none",
+                "value": 359
+              },
+              {
+                "at": 3.82,
+                "ease": "none",
+                "value": 490
+              }
+            ],
+            "target": "runner",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 1.53,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 1.87,
+                "ease": "sine.inOut",
+                "value": 11
+              },
+              {
+                "at": 2.27,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 2.67,
+                "ease": "sine.inOut",
+                "value": -10
+              },
+              {
+                "at": 3.82,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "runner",
+            "property": "rotation"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 2.22,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 2.27,
+                "ease": "sine.inOut",
+                "value": 0.91
+              },
+              {
+                "at": 2.36,
+                "ease": "sine.inOut",
+                "value": 1.08
+              },
+              {
+                "at": 2.52,
+                "ease": "sine.inOut",
+                "value": 1
+              }
+            ],
+            "target": "runner",
+            "property": "scale"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": -58
+              },
+              {
+                "at": 3.86,
+                "ease": "none",
+                "value": -119
+              },
+              {
+                "at": 6,
+                "ease": "none",
+                "value": -124
+              }
+            ],
+            "target": "far",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": -96
+              },
+              {
+                "at": 3.86,
+                "ease": "none",
+                "value": -198
+              },
+              {
+                "at": 6,
+                "ease": "none",
+                "value": -208
+              }
+            ],
+            "target": "near",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 1.35,
+                "ease": "sine.inOut",
+                "value": 0.3
+              },
+              {
+                "at": 1.85,
+                "ease": "sine.inOut",
+                "value": 0.63
+              },
+              {
+                "at": 3.36,
+                "ease": "sine.inOut",
+                "value": 0.51
+              },
+              {
+                "at": 4.13,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "flight_trace",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 1
+              },
+              {
+                "at": 0.01,
+                "ease": "none",
+                "value": 0
+              },
+              {
+                "at": 1.55,
+                "ease": "none",
+                "value": 0.14
+              },
+              {
+                "at": 2.28,
+                "ease": "none",
+                "value": 0.5
+              },
+              {
+                "at": 3.81,
+                "ease": "none",
+                "value": 1
+              }
+            ],
+            "target": "flight_trace",
+            "property": "draw"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 1.15,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 1.65,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.98,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 3.1,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "demo_star",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 0
+              },
+              {
+                "at": 2.23,
+                "ease": "none",
+                "value": 0
+              },
+              {
+                "at": 2.29,
+                "ease": "none",
+                "value": 0.95
+              },
+              {
+                "at": 2.61,
+                "ease": "none",
+                "value": 0
+              }
+            ],
+            "target": "foot_puff",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.24,
+                "ease": "power3.out",
+                "value": 0.55
+              },
+              {
+                "at": 2.63,
+                "ease": "power3.out",
+                "value": 1.45
+              }
+            ],
+            "target": "foot_puff",
+            "property": "scale"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "none",
+                "value": 0
+              },
+              {
+                "at": 3,
+                "ease": "none",
+                "value": 0
+              },
+              {
+                "at": 3.09,
+                "ease": "none",
+                "value": 1
+              },
+              {
+                "at": 3.66,
+                "ease": "none",
+                "value": 0
+              }
+            ],
+            "target": "pickup_burst",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 3,
+                "ease": "power3.out",
+                "value": 0.55
+              },
+              {
+                "at": 3.63,
+                "ease": "power3.out",
+                "value": 1.4
+              }
+            ],
+            "target": "pickup_burst",
+            "property": "scale"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 3.02,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 3.22,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 3.67,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 3.99,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "plus_star",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 269
+              },
+              {
+                "at": 3.02,
+                "ease": "power3.out",
+                "value": 280
+              },
+              {
+                "at": 3.96,
+                "ease": "power3.out",
+                "value": 237
+              }
+            ],
+            "target": "plus_star",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 4,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 4.45,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "ready_stamp",
+            "property": "opacity"
+          }
+        ],
+        "duration": 6,
+        "elements": [
+          {
+            "id": "feel_line",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 66,
+              "y": 132,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "落地前约 90 毫秒按下，触地即接跳",
+            "align": "start",
+            "width": 840,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 35,
+            "strokeWidth": 2
+          },
+          {
+            "id": "demo_star",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 696,
+              "y": 359,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "demo_gold",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M0 -29 L8 -10 L29 -8 L13 6 L17 27 L0 16 L-17 27 L-13 6 L-29 -8 L-8 -10 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "demo_star",
+            "radius": 0,
+            "stroke": "#111730",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 3
+          },
+          {
+            "id": "demo_glint",
+            "fill": "#DDB45D",
+            "kind": "path",
+            "path": "M0 16 L13 6 L17 27 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "demo_star",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "flight_trace",
+            "fill": "none",
+            "kind": "path",
+            "path": "M264 467 Q356 260 466 467 M466 467 Q676 236 876 467",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 3
+          },
+          {
+            "id": "foot_puff",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 466,
+              "y": 490,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "foot_chips",
+            "fill": "#73E5DC",
+            "kind": "path",
+            "path": "M-10 -4 L-49 -9 L-38 -17 Z M11 -4 L39 -15 L49 -10 Z M-16 -16 L-26 -32 L-15 -28 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "foot_puff",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "pickup_burst",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 696,
+              "y": 359,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "pickup_chips",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M0 -26 L5 -52 L11 -48 Z M25 -10 L49 -24 L49 -15 Z M-24 -10 L-48 -23 L-50 -15 Z M30 11 L49 21 L43 25 Z M-26 12 L-47 25 L-50 18 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "pickup_burst",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "plus_star",
+            "fill": "#FFF0A4",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 720,
+              "y": 269,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "+1",
+            "align": "start",
+            "width": 80,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "ready_stamp",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 66,
+              "y": 597,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": "coordinator",
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "ready_text",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "验证通过 · 点击画面或按回车开始",
+            "align": "start",
+            "width": 860,
+            "height": 0,
+            "member": null,
+            "parent": "ready_stamp",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 33,
+            "strokeWidth": 2
+          }
+        ]
+      },
+      "request": {
+        "model": "gpt-6.2-sol",
+        "format": "compact-v3",
+        "records": [
+          {
+            "status": 200,
+            "tokens": 8260,
+            "sequence": 3,
+            "requestId": "bbc24d7f-42e3-45d5-9ad2-dff5a8014064",
+            "durationMs": 31624
+          }
+        ],
+        "reviews": [
+          {
+            "issues": [],
+            "passed": true,
+            "samples": 6,
+            "durationMs": 281
+          }
+        ],
+        "designGuide": "75b2a25959c60fae5b68fceb6469c58f9b11159dc81b0326516542a1c7b6830f",
+        "sourceEvents": 23,
+        "contextEvents": 21
+      }
+    }
+  ]
+}

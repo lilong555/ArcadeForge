@@ -1,8 +1,9 @@
 import fastify from 'fastify';
 import { chromium } from 'playwright';
 import { z } from 'zod';
-import { limits, payloadPath, sha256, testActionsSchema, uuid } from '@arcadeforge/contracts';
+import { filmReviewRequestSchema, limits, payloadPath, sha256, testActionsSchema, uuid } from '@arcadeforge/contracts';
 import { verifyCandidate } from './verify.js';
+import { reviewFilm } from './film.js';
 
 const sandbox = process.env.VERIFIER_CHROMIUM_SANDBOX !== 'false';
 const app = fastify({ logger: { level: process.env.LOG_LEVEL ?? 'info' }, disableRequestLogging: true,
@@ -16,6 +17,15 @@ const schema = z.strictObject({
 });
 let busy = false;
 app.get('/healthz', () => ({ ok: true, chromiumSandbox: sandbox }));
+app.post('/verify-film', async (request, reply) => {
+  const parsed = filmReviewRequestSchema.safeParse(request.body);
+  if (!parsed.success)
+    return reply.code(400).send({ error: '影片参数无效' });
+  if (busy) return reply.code(429).send({ error: '验证器正忙' });
+  busy = true;
+  try { return await reviewFilm(parsed.data.clips, sandbox); }
+  finally { busy = false; }
+});
 app.post('/verify', async (request, reply) => {
   const parsed = schema.safeParse(request.body);
   if (!parsed.success) return reply.code(400).send({ error: '候选参数无效' });

@@ -1,0 +1,16 @@
+{
+  "type": "real model clips and source events replayed through browser routes; auth and metadata are synthetic",
+  "seams": [
+    {
+      "at": 4,
+      "continuous": true
+    },
+    {
+      "at": 10,
+      "continuous": true
+    }
+  ],
+  "paused": true,
+  "mobileOverflow": false,
+  "errors": []
+}

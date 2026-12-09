@@ -1,0 +1,737 @@
+{
+  "origin": "https://arcade.liyinlong.me",
+  "jobId": "f211d068-d063-4845-b0ab-ef40b3b33b61",
+  "firstFrameMs": 43567,
+  "status": "ready",
+  "duration": 4,
+  "assets": [
+    {
+      "path": "/assets/index-cXrUqqCM.js",
+      "sha256": "9a54da820981591236bfb38d3935692a7d355d2072eadcf9b74a16ee55df17a6"
+    },
+    {
+      "path": "/assets/index-SMYc6-Ds.css",
+      "sha256": "04abf3f9f2e479d70133dcbb40475a32f7a4900f49c2c4eabb40f4f5e94252a3"
+    }
+  ],
+  "errors": [],
+  "connection": "Production HTTPS through restricted CONNECT and SSH; real account, API, worker, model, verifier and persisted clips",
+  "film": {
+    "status": "ready",
+    "errorCode": null,
+    "clips": [
+      {
+        "id": 20,
+        "sourceSeq": 55,
+        "start": 0,
+        "clip": {
+          "cues": [
+            {
+              "at": 0.12,
+              "seq": 2
+            },
+            {
+              "at": 1.82,
+              "seq": 32
+            },
+            {
+              "at": 2.2,
+              "seq": 47
+            },
+            {
+              "at": 2.65,
+              "seq": 55
+            }
+          ],
+          "title": "星灯启航｜点亮航线",
+          "design": {
+            "ink": "#FFF2D8",
+            "accent": "#FFD166",
+            "treatment": "矢量星图：暖橙飞船由左向右沿蓝色虚线直抵唯一金星；星光扩成验收光环，上方片名与下方试玩结果留在独立留白区。",
+            "background": "#07152E"
+          },
+          "tracks": [
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.35,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "sky",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.32,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "heading",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.34,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 1.32,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 1.72,
+                  "ease": "power3.out",
+                  "value": 0
+                }
+              ],
+              "target": "prompt",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.32,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 1.78,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 2.13,
+                  "ease": "power3.out",
+                  "value": 0
+                }
+              ],
+              "target": "star",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.29,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "ship",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 204
+                },
+                {
+                  "at": 0.13,
+                  "ease": "power2.inOut",
+                  "value": 210
+                },
+                {
+                  "at": 0.94,
+                  "ease": "power2.inOut",
+                  "value": 265
+                },
+                {
+                  "at": 1.82,
+                  "ease": "power2.inOut",
+                  "value": 701
+                },
+                {
+                  "at": 2.13,
+                  "ease": "power2.inOut",
+                  "value": 710
+                }
+              ],
+              "target": "ship",
+              "property": "x"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 1.73,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 1.91,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 2.65,
+                  "ease": "power3.out",
+                  "value": 0.72
+                }
+              ],
+              "target": "ring",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 1.73,
+                  "ease": "power3.out",
+                  "value": 0.76
+                },
+                {
+                  "at": 2.43,
+                  "ease": "power3.out",
+                  "value": 1.23
+                },
+                {
+                  "at": 4,
+                  "ease": "power3.out",
+                  "value": 1.27
+                }
+              ],
+              "target": "ring",
+              "property": "scale"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 1.83,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 2.18,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "win",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 2.1,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 2.48,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "restart",
+              "property": "opacity"
+            }
+          ],
+          "duration": 4,
+          "elements": [
+            {
+              "id": "sky",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "nebula",
+              "fill": "#102953",
+              "kind": "path",
+              "path": "M0 390 C180 175 400 183 554 252 S858 387 1000 193 V490 C764 578 621 485 449 449 S142 471 0 538 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "sky",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "dust",
+              "fill": "#BFD9FF",
+              "kind": "path",
+              "path": "M65 228h3v3h-3z M178 193h4v4h-4z M272 275h3v3h-3z M366 211h3v3h-3z M488 278h4v4h-4z M571 192h3v3h-3z M677 237h4v4h-4z M771 211h3v3h-3z M921 257h4v4h-4z M77 483h3v3h-3z M224 462h4v4h-4z M323 501h3v3h-3z M451 440h4v4h-4z M566 480h4v4h-4z M694 470h3v3h-3z M888 467h3v3h-3z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "sky",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "route",
+              "fill": "none",
+              "kind": "path",
+              "path": "M155 354h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34 m17 0h34",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "sky",
+              "radius": 0,
+              "stroke": "#6085B4",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 3
+            },
+            {
+              "id": "heading",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 62,
+                "y": 52,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "星灯启航",
+              "align": "start",
+              "width": 310,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 58,
+              "strokeWidth": 2
+            },
+            {
+              "id": "prompt",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 62,
+                "y": 550,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "回车起飞 · 方向键驾驶",
+              "align": "start",
+              "width": 600,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 32,
+              "strokeWidth": 2
+            },
+            {
+              "id": "star",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 810,
+                "y": 354,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "halo",
+              "fill": "#263A57",
+              "kind": "path",
+              "path": "M-91 0a91 91 0 1 0 182 0a91 91 0 1 0-182 0",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "star",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "gold",
+              "fill": "#FFD166",
+              "kind": "path",
+              "path": "M0 -69 L19 -23 L68 -20 L30 12 L42 60 L0 33 L-42 60 L-30 12 L-68 -20 L-19 -23 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "star",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "facet",
+              "fill": "#FFF2D8",
+              "kind": "path",
+              "path": "M0 -69 L0 5 L-68 -20 L-19 -23 Z M0 5 L68 -20 L30 12 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "star",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "ship",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 204,
+                "y": 354,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "flame",
+              "fill": "#FFD166",
+              "kind": "path",
+              "path": "M-71 -15 Q-98 -23 -128 0 Q-96 22 -71 15 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "ship",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "hull",
+              "fill": "#FF934D",
+              "kind": "path",
+              "path": "M-79 -24 Q-61 -54 -11 -49 Q51 -45 97 -7 Q107 2 96 12 Q44 52 -17 48 Q-65 48 -80 22 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "ship",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "keel",
+              "fill": "#B75035",
+              "kind": "path",
+              "path": "M-80 12 Q-33 31 21 27 Q65 24 97 10 Q43 53 -18 48 Q-65 48 -80 22 Z M-54 -37 L-82 -66 Q-47 -66 -21 -47 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "ship",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "window",
+              "fill": "#FFF2D8",
+              "kind": "path",
+              "path": "M-13 -12 C-13 -32 28 -33 43 -13 C57 6 16 14 -4 8 Q-13 4 -13 -12 Z M-48 -3 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "ship",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "ring",
+              "fill": "none",
+              "kind": "path",
+              "path": "M-67 0a67 67 0 1 0 134 0a67 67 0 1 0-134 0 M-84 0a84 84 0 1 0 168 0a84 84 0 1 0-168 0",
+              "pose": {
+                "x": 810,
+                "y": 354,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "#FFD166",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 3
+            },
+            {
+              "id": "win",
+              "fill": "#FFD166",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 62,
+                "y": 538,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "启航成功！  分数：1",
+              "align": "start",
+              "width": 550,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "restart",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 62,
+                "y": 591,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "点击舞台「重新开始」，即可再次起飞",
+              "align": "start",
+              "width": 850,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "400",
+              "fontSize": 32,
+              "strokeWidth": 2
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

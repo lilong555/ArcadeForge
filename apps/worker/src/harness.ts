@@ -1,3 +1,4 @@
+import { withVerifier } from './verifier-queue.js';
 import { readFile } from 'node:fs/promises';
 import { gameSpecSchema, hasGameplayAssertion, limits, manifestSchema } from '@arcadeforge/contracts';
 import type { AgentRole, CrewAgent, CrewHandoff, GameSpec, VerificationReport, VisualReview } from '@arcadeforge/contracts';
@@ -45,7 +46,6 @@ const reportSchema = z.strictObject({ candidateHash: z.string().regex(/^[a-f0-9]
 const callSchema = z.object({ type: z.literal('function_call'), call_id: z.string().min(1).max(200), name: z.string().max(80), arguments: z.string().max(limits.codeBytes * 2) });
 const safePathSummary = (value: unknown) => typeof value === 'string' && /^[A-Za-z0-9_./-]{1,120}$/.test(value) ? value : undefined;
 const reference = new URL('../../../examples/reference-game.js', import.meta.url);
-let verifierTail = Promise.resolve();
 
 function text(content: string): ModelInput { return { type: 'input_text', text: content }; }
 function image(contents: Buffer | string): ModelInput {
@@ -157,7 +157,7 @@ async function ingest(services: WorkServices, control: JobControl, job: JobRow) 
 }
 
 async function verify(services: WorkServices, signal: AbortSignal, job: JobRow, spec: GameSpec, candidate: Awaited<ReturnType<typeof makeCandidate>>) {
-  const inTurn = verifierTail.then(async () => {
+  return withVerifier(async () => {
     signal.throwIfAborted();
     const response = await fetch(services.verifyUrl, { method: 'POST', redirect: 'error',
       signal: AbortSignal.any([signal, AbortSignal.timeout(52_000)]), headers: { 'Content-Type': 'application/json' },
@@ -172,8 +172,6 @@ async function verify(services: WorkServices, signal: AbortSignal, job: JobRow, 
     }
     return report;
   });
-  verifierTail = inTurn.then(() => undefined, () => undefined);
-  return inTurn;
 }
 
 async function saveFrames(services: WorkServices, control: JobControl, job: JobRow, round: number, report: VerificationReport) {

@@ -131,3 +131,5 @@ docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml -f comp
 构建后运行 `pnpm test:verifier`，使用本地 Chromium 实测连续输入、胜负与得分断言、缺失结算、错误目标、开始前结算、运行异常及后续候选恢复，并核对渲染负载下的跳跃时机、长按和鼠标时序。该测试使用明确标注的 fixture 游戏；真实产物复现和真实模型草稿分别记录。Compose 中可使用 `docker compose exec -T verifier node --test tests/verifier/gameplay.test.mjs` 在正式隔离容器复验。新增断言与重开路径同时受原 45 秒验证总时限约束。
 
 交付复现使用提交 `526036e` 的全新检出与独立数据卷，实际构建六服务，应用三条迁移并导入三示例；13 项浏览器验收通过，重启后游戏、版本与迁移一致，生成任务和模型调用均为零。[冷启动记录](evidence/delivery/cold-start.json) · [检查输出](evidence/delivery/checks.json)。主站 `/delivery/` 由 Caddy 提供交付视频和资料，内容来自只读挂载的 `delivery/` 目录。
+
+影片设计验收使用真实《星跃跑酷》创作事件重放和真实作者模型，检查首段、续段、末态及桌面/手机截图。独立浏览器测试覆盖低对比、文本持续重叠、遮挡、越界与后续恢复；Worker 生命周期测试覆盖审片修正完成后追加。`pnpm test:verifier` 包含影片审片测试；隔离容器内执行 `docker compose exec -T verifier node --test tests/verifier/film.test.mjs tests/verifier/gameplay.test.mjs`。实际画面、时延和验收类型见 [影片设计验收](evidence/film-design/validation.json)。

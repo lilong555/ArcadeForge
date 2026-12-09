@@ -1,0 +1,45 @@
+{
+  "passed": false,
+  "durationMs": 273,
+  "samples": 6,
+  "issues": [
+    {
+      "code": "text_contrast",
+      "ids": [
+        "title"
+      ],
+      "detail": {
+        "ratio": 1.31,
+        "required": 4.5
+      },
+      "at": 3.96
+    },
+    {
+      "code": "text_contrast",
+      "ids": [
+        "lead_label"
+      ],
+      "detail": {
+        "ratio": 1.31,
+        "required": 4.5
+      },
+      "at": 3.96
+    },
+    {
+      "code": "text_contrast",
+      "ids": [
+        "ticket"
+      ],
+      "detail": {
+        "ratio": 1.85,
+        "required": 4.5
+      },
+      "at": 3.96
+    },
+    {
+      "code": "subject_too_small",
+      "ids": [],
+      "detail": "主视觉须至少宽400或高280，增加游戏主题场景与形体层次"
+    }
+  ]
+}

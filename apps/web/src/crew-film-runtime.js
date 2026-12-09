@@ -34,6 +34,9 @@ function append(item) {
       const lineWidth = Math.min(element.width, Math.max(element.fontSize, (950 - camera.x - left * camera.scale) / (scale * camera.scale)));
       let line = '', row = 0, units = 0;
       for (const character of element.text) {
+        if (character === '\n') {
+          shape.append(create('tspan', { x: 0, y: row * element.fontSize * 1.35 }, line)); row++; line = ''; units = 0; continue;
+        }
         const size = /[\u2e80-\uffff]/.test(character) ? 1 : .58;
         if ((units + size) * element.fontSize > lineWidth && line) {
           shape.append(create('tspan', { x: 0, y: row * element.fontSize * 1.35 }, line)); row++; line = ''; units = 0;
@@ -96,6 +99,7 @@ function renderAt(time) {
 }
 window.__hyperframes.registerRuntimeDataHandler('arcadeforge-crew', next => {
   data = next;
+  film.style.background = data.clips[0]?.clip.design?.background ?? '#0b0c16';
   for (const item of data.clips.slice(compiled)) append(item);
   compiled = data.clips.length;
   const duration = Math.max(1, data.clips.at(-1)?.start + data.clips.at(-1)?.clip.duration || 1);

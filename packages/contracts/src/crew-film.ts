@@ -3,11 +3,18 @@ import { z } from 'zod';
 const id = z.string().regex(/^[a-z][a-z0-9_-]{0,47}$/);
 const member = z.string().regex(/^(creator|coordinator|verifier|architect|builder|repairer|visual_critic|agent-[1-8])$/);
 const color = z.string().regex(/^(#[a-fA-F0-9]{6}|none)$/);
+export const filmDesignSchema = z.strictObject({
+  background: z.string().regex(/^#[a-fA-F0-9]{6}$/),
+  ink: z.string().regex(/^#[a-fA-F0-9]{6}$/),
+  accent: z.string().regex(/^#[a-fA-F0-9]{6}$/),
+  treatment: z.string().min(1).max(180),
+});
 export const filmProperties = ['x', 'y', 'scale', 'rotation', 'opacity', 'draw'] as const;
 const pose = z.strictObject({ x: z.number().min(-2000).max(2000), y: z.number().min(-1400).max(1400),
   scale: z.number().min(.05).max(8), rotation: z.number().min(-720).max(720), opacity: z.number().min(0).max(1), draw: z.number().min(0).max(1) });
 export const filmClipSchema = z.strictObject({
   title: z.string().min(1).max(80), duration: z.number().min(3).max(60),
+  design: filmDesignSchema.optional(),
   // New objects only. Existing objects and their final poses are inherited across clips.
   elements: z.array(z.strictObject({
     id, parent: id.nullable(), member: member.nullable(), kind: z.enum(['group', 'rect', 'ellipse', 'path', 'text']),

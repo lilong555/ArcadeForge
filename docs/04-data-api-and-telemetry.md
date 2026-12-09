@@ -17,7 +17,7 @@ PostgreSQL 16 使用 `packages/db/migrations/001_initial.sql` 初始化，`002_c
 | agent_runs | id, job_id, role, status, model, prompt_version, output_json, usage_json, duration_ms | 四种角色；独立上下文/真实执行记录，失败亦保留。 |
 | agent_events | seq bigserial, job_id, run_id nullable, kind, stage, summary, payload_json, created_at | seq 为 SSE event id；索引(job_id,seq)；持久动作/报告/终态，密钥不入库。 |
 | crew_film_jobs | job_id PK/FK, status, last_source_seq, model, model_calls, reported_tokens, failures, retries, error_code, deadline_at, next_attempt_at | 隐藏影片任务，独立预算、有限恢复与重试；随源任务删除。 |
-| crew_film_clips | id identity, job_id FK, source_seq, start_seconds, clip_json, model_request_json | unique(job_id,source_seq)，校验后追加；模型记录保留请求编号、耗时与用量；紧凑编排附带 format=compact-v2、原始事件数与合并摘要数。 |
+| crew_film_clips | id identity, job_id FK, source_seq, start_seconds, clip_json, model_request_json | unique(job_id,source_seq)，校验后追加；模型记录保留请求编号、耗时与用量；紧凑编排附带 format=compact-v3、视觉指导内容 SHA-256、原始事件数、摘要数与每次浏览器审片结果。 |
 | play_sessions | id, game_id, version_id, user_id nullable, client_token_hash, started_at, expires_at, first_ready_at | 固定启动时的已发布版本；匿名用户可玩。 |
 | play_events | id, play_session_id, seq, event_type, elapsed_ms, payload_json, received_at | unique(play_session_id,seq)，重复不计数；游戏分数非可信。 |
 
@@ -137,3 +137,5 @@ OAuth 回调的出站请求保持 12 秒上限。网络超时或中断返回 `oa
 参考：[Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect)、[GitHub OAuth](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps)。
 
 云端已启用 GitHub OAuth，使用主站 `/api/auth/oauth/github/callback` 完成授权回调。用户确认登录成功，数据库记录已验证邮箱的 GitHub 身份及有效 Session；公开证据保留提供方和会话计数。[实接记录](evidence/delivery/oauth.json) · [网络恢复与登录复验](evidence/oauth-recovery/validation.json)
+
+独立 Verifier 的内部 `POST /verify-film` 接收 `{clips}`，返回 passed、durationMs、samples 和有限 issues（code、元素 ids、测量 detail、片段内 at）。服务忙时返回 429，输入结构错误返回 400。该端点位于验证网络，主站无公开代理。首段 clip.design 保存 background、ink、accent、treatment，旧影片缺省沿用播放器原背景。

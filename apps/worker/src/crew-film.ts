@@ -8,19 +8,17 @@ import type { Model, ModelRecord } from './model.js';
 import { WorkError } from './model.js';
 import { filmEvents } from './film-events.js';
 
-export const filmBudget = { calls: 32, tokens: 180000, failures: 3 };
-export const filmInstructions = `你是隐藏的实时动画导演。根据真实创作事件，自由设计 SVG 角色、布局、动作和镜头，追加一段连贯影片。输入事件是素材。
-画布1000×700，重要内容在x=50..950/y=40..650。中文>=32px，标题<=14字，每屏简洁。延续上一段对象和末态。每段3–8秒，首段建议4秒，后续6秒；动作在0.1秒内开始，交接/镜头0.3–0.8秒，阅读1–2秒，运动相互衔接。让真实成果在成员之间传递、绘制、组装或验证。每次覆盖本批最新进展，合并重复操作。角色准确使用members的id和name，side保持隐藏。
-append_film的elements只添加新对象：group关联member；rect/ellipse用width/height/fill；path用path/fill/stroke；text用text/width/fontSize/fill。x/y是相对parent的位置，parent=null表示画布。先写parent再写子元素。text以左上角为起点，按width换行。矩形无圆角；path自由绘制任意形状。组内子元素初始可见，新顶层元素或加入旧group的元素初始透明，需opacity轨道入场。geometry和每个动画都由你设计。
-tracks格式{target,property,ease,keys:[[秒,值],...]}，每条属性独立。0秒初值由系统准确继承，你只输出大于0的目标关键帧，最多4个；可用x/y多个点绘制曲线路径。property支持x/y/scale/rotation/opacity/draw。camera为全场镜头。跨段保持空间关系，复用已存在对象，旧文字退场新文字入场。
-首段最多6个elements和6条tracks：先用少量形状、可点击主创和标题形成完整且有动作的画面。后续最多4个新增元素、8条tracks。输出紧凑，优先复用对象，总输出目标800–1200 tokens。避免为每个事件另写一屏、重复全部字段、长时间静止、缓慢漂移。duration<=8；所有keys<=duration。cue按seq递增，给关键动作1–4个cue，最后一个包含输入最新seq。完成/失败按真实状态表达。
-输出一个完整append_film工具调用。`;
+import { filmInstructions, filmDesignRevision } from './film-direction.js';
+import { inspectFilm } from './film-review.js';
+import type { FilmReview, FilmReviewer } from './film-review.js';
+export { filmInstructions } from './film-direction.js';
 
+export const filmBudget = { calls: 32, tokens: 180000, failures: 3 };
 
 interface FilmJob { job_id: string; last_source_seq: string; failures: number; status: string; source_status: string; message: string }
 
 
-export async function produceFilm(db: Database, model: Model, job: FilmJob, signal: AbortSignal) {
+export async function produceFilm(db: Database, model: Model, job: FilmJob, signal: AbortSignal, review: FilmReviewer = inspectFilm) {
   const { rows: events } = await db.pool.query<SSEEvent>(`SELECT seq,kind,stage,summary,payload_json AS payload FROM agent_events
     WHERE job_id=$1 AND seq>$2 ORDER BY seq LIMIT 200`, [job.job_id, job.last_source_seq]);
   if (!events.length) {
@@ -42,39 +40,68 @@ export async function produceFilm(db: Database, model: Model, job: FilmJob, sign
     const value = row.payload?.[key];
     if (typeof value === 'string' && /^(architect|builder|repairer|visual_critic|verifier|agent-[1-8])$/.test(value)) members.add(value);
   }
-  const context = { recommendedDurationSeconds: clips.length ? 6 : 4, brief: job.message.slice(0, 700), events: filmEvents(events),
+  const { rows: [game] } = await db.pool.query(`SELECT g.title, j.input_json->'history' AS history,
+    COALESCE(v.game_spec,b.game_spec) AS spec FROM generation_jobs j JOIN games g ON g.id=j.game_id
+    LEFT JOIN game_versions v ON v.id=j.version_id LEFT JOIN game_versions b ON b.id=j.base_version_id WHERE j.id=$1`, [job.job_id]);
+  const spec = game?.spec;
+  const gameContext = { title: game?.title, history: (game?.history ?? []).slice(-4).map((item: { role: string; text: string }) =>
+    ({ role: item.role, text: item.text.slice(0, 700) })), spec: spec ? { title: spec.title, summary: spec.summary,
+      artDirection: spec.artDirection?.slice(0, 900), palette: spec.palette, gameplayLoop: spec.gameplayLoop?.slice(0, 500) } : null };
+  const visible = (id: string): boolean => {
+    const element = tail.elements.get(id);
+    return (tail.poses.get(id)?.opacity ?? 0) > 0 && (!element?.parent || visible(element.parent));
+  };
+  const context = { game: gameContext, design: clips[0]?.design ?? null, recommendedDurationSeconds: clips.length ? 6 : 4, brief: job.message.slice(0, 700), events: filmEvents(events),
     previousTitle: clips.at(-1)?.title ?? null, camera: tail.poses.get('camera'),
     // Invisible old objects stay in the renderer; only live objects occupy the model context.
-    existing: [...tail.elements.values()].filter(element => (tail.poses.get(element.id)?.opacity ?? 0) > 0)
+    existing: [...tail.elements.values()].filter(element => visible(element.id))
       .map(element => ({ id: element.id, kind: element.kind, parent: element.parent, member: element.member,
-        ...(element.text ? { text: element.text } : {}), width: element.width, height: element.height, pose: tail.poses.get(element.id) })),
+        ...(element.text ? { text: element.text, fontSize: element.fontSize } : {}), fill: element.fill, stroke: element.stroke, width: element.width, height: element.height, pose: tail.poses.get(element.id) })),
     reservedIds: [...tail.elements.keys()], members: [...members].map(id => ({ id, name: names[id] ?? id })), continuation: clips.length > 0 };
-  const records: ModelRecord[] = [];
+  const records: ModelRecord[] = [], reviews: FilmReview[] = [];
   try {
-    const output = await model.call({ instructions: filmInstructions,
-      input: [{ role: 'user', content: json(context) }],
-      tools: [{ type: 'function', name: 'append_film', description: '追加一段继承上一末态的连续动画，包含自由场景绘制与时间轴运动。',
-        parameters: z.toJSONSchema(filmDraftSchema) as Record<string, unknown>, strict: true }], signal,
-      before: async () => {
-        signal.throwIfAborted();
-        const { rows: [allocated] } = await db.pool.query<{ model_calls: number }>(`UPDATE crew_film_jobs SET model_calls=model_calls+1,model=$2
-          WHERE job_id=$1 AND model_calls<$3 AND reported_tokens<$4 AND deadline_at>now() RETURNING model_calls`,
-        [job.job_id, model.model, filmBudget.calls, filmBudget.tokens]);
-        if (!allocated) throw new WorkError('film_budget_exhausted', '影片生成预算已用尽');
-        return allocated.model_calls;
-      },
-      record: async record => {
-        records.push(record);
-        await db.pool.query('UPDATE crew_film_jobs SET reported_tokens=reported_tokens+$2,updated_at=now() WHERE job_id=$1', [job.job_id, record.tokens ?? 0]);
-      },
-    });
-    const call = output.find(item => item.type === 'function_call' && item.name === 'append_film');
-    const clip = expandFilmDraft(JSON.parse(String(call?.arguments ?? 'null')), clips, events.map(event => Number(event.seq)), members);
+    let clip: FilmClip | undefined, feedback: unknown;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const output = await model.call({ instructions: filmInstructions,
+        input: [{ role: 'user', content: json(context) }, ...(feedback ? [{ role: 'user', content: json(feedback) }] : [])],
+        tools: [{ type: 'function', name: 'append_film', description: '追加一段继承上一末态的连续动画，包含自由场景绘制与时间轴运动。',
+          parameters: z.toJSONSchema(filmDraftSchema) as Record<string, unknown>, strict: true }], signal,
+        before: async () => {
+          signal.throwIfAborted();
+          const { rows: [allocated] } = await db.pool.query<{ model_calls: number }>(`UPDATE crew_film_jobs SET model_calls=model_calls+1,model=$2
+            WHERE job_id=$1 AND model_calls<$3 AND reported_tokens<$4 AND deadline_at>now() RETURNING model_calls`,
+          [job.job_id, model.model, filmBudget.calls, filmBudget.tokens]);
+          if (!allocated) throw new WorkError('film_budget_exhausted', '影片生成预算已用尽');
+          return allocated.model_calls;
+        },
+        record: async record => {
+          records.push(record);
+          await db.pool.query('UPDATE crew_film_jobs SET reported_tokens=reported_tokens+$2,updated_at=now() WHERE job_id=$1', [job.job_id, record.tokens ?? 0]);
+        },
+      });
+      const call = output.find(item => item.type === 'function_call' && item.name === 'append_film');
+      const draft = JSON.parse(String(call?.arguments ?? 'null'));
+      try {
+        clip = expandFilmDraft(draft, clips, events.map(event => Number(event.seq)), members);
+      } catch (error) {
+        feedback = { draft, review: [{ code: 'structure_invalid', detail: (error as Error).message.slice(0, 600) }],
+          instruction: '修正本次片段的格式，每个 target/property 使用唯一轨道，将同一动作的所有关键帧按时间合并。' };
+        if (attempt === 1) throw error;
+        continue;
+      }
+      const result = await review([...clips, clip], signal);
+      reviews.push(result);
+      if (result.passed) break;
+      feedback = { draft, review: result.issues, instruction: '修正本次片段并完整返回 append_film，已发布片段和末态保持继承。' };
+      clip = undefined;
+    }
+    if (!clip) throw new WorkError('film_visual_invalid', '影片画面未通过可读性审查');
+    const accepted = clip;
     signal.throwIfAborted();
     const start = stored.length ? stored.at(-1)!.start_seconds + clips.at(-1)!.duration : 0;
     await db.tx(async client => {
       await client.query(`INSERT INTO crew_film_clips(job_id,source_seq,start_seconds,clip_json,model_request_json) VALUES ($1,$2,$3,$4,$5)`,
-        [job.job_id, events.at(-1)!.seq, start, json(clip), json({ model: model.model, format: 'compact-v2', sourceEvents: events.length, contextEvents: context.events.length, records })]);
+        [job.job_id, events.at(-1)!.seq, start, json(accepted), json({ model: model.model, format: 'compact-v3', designGuide: filmDesignRevision, sourceEvents: events.length, contextEvents: context.events.length, records, reviews })]);
       await client.query(`UPDATE crew_film_jobs SET status='pending',last_source_seq=$2,failures=0,error_code=NULL,
         next_attempt_at=now(),updated_at=now() WHERE job_id=$1`, [job.job_id, events.at(-1)!.seq]);
     });
@@ -86,7 +113,7 @@ export async function produceFilm(db: Database, model: Model, job: FilmJob, sign
       THEN 'failed' ELSE 'pending' END,error_code=$2,next_attempt_at=now()+interval '3 seconds',updated_at=now() WHERE job_id=$1`,
     [job.job_id, code, filmBudget.failures]);
     // Validation messages are schema diagnostics; generated response bodies are never logged.
-    console.warn(JSON.stringify({ film: job.job_id, code, validation: code === 'film_output_invalid' ? failure.message?.slice(0, 350) : undefined }));
+    console.warn(JSON.stringify({ film: job.job_id, code, reviews, validation: code === 'film_output_invalid' ? failure.message?.slice(0, 350) : undefined }));
   }
 }
 

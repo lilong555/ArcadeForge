@@ -1,0 +1,194 @@
+{
+  "type": "real_model_event_replay",
+  "sourceJobId": "67c2c442-2ad2-41b1-a3ab-6e39dccdccd4",
+  "model": "gpt-6.2-sol",
+  "selectedReplay": [
+    {
+      "batch": 0,
+      "events": 1,
+      "elapsedMs": 40674,
+      "error": null,
+      "cursor": "547"
+    },
+    {
+      "batch": 1,
+      "events": 27,
+      "elapsedMs": 34868,
+      "error": null,
+      "cursor": "574"
+    },
+    {
+      "batch": 2,
+      "events": 23,
+      "elapsedMs": 31978,
+      "error": null,
+      "cursor": "597"
+    }
+  ],
+  "additionalReplay": [
+    {
+      "batch": 0,
+      "events": 1,
+      "elapsedMs": 40663,
+      "error": null,
+      "cursor": "547"
+    },
+    {
+      "batch": 1,
+      "events": 27,
+      "elapsedMs": 34534,
+      "error": null,
+      "cursor": "574"
+    },
+    {
+      "batch": 2,
+      "events": 23,
+      "elapsedMs": 53961,
+      "error": null,
+      "cursor": "597"
+    }
+  ],
+  "visualReview": "首段、中段、末态、桌面与手机截图已实际查看。采用主题一致、完整保留舞台地面的连续版本。",
+  "baseline": {
+    "passed": false,
+    "durationMs": 273,
+    "samples": 6,
+    "issues": [
+      {
+        "code": "text_contrast",
+        "ids": [
+          "title"
+        ],
+        "detail": {
+          "ratio": 1.31,
+          "required": 4.5
+        },
+        "at": 3.96
+      },
+      {
+        "code": "text_contrast",
+        "ids": [
+          "lead_label"
+        ],
+        "detail": {
+          "ratio": 1.31,
+          "required": 4.5
+        },
+        "at": 3.96
+      },
+      {
+        "code": "text_contrast",
+        "ids": [
+          "ticket"
+        ],
+        "detail": {
+          "ratio": 1.85,
+          "required": 4.5
+        },
+        "at": 3.96
+      },
+      {
+        "code": "subject_too_small",
+        "ids": [],
+        "detail": "主视觉须至少宽400或高280，增加游戏主题场景与形体层次"
+      }
+    ]
+  },
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "unit": 21,
+    "build": "passed",
+    "e2e": 17,
+    "workerLifecycle": 1,
+    "verifier": 8,
+    "finalFilmE2E": 4
+  },
+  "timingNote": "完整主题片段本地首段约41秒，云端首次可见43,567 ms；独立浏览器测量不到1秒。较此前精简版约13–15秒增加等待，生成速度仍有优化空间。",
+  "repairEvidence": [],
+  "composition": "模型自由制作，未使用预定义角色位置、路径或布局。",
+  "cloud": {
+    "origin": "https://arcade.liyinlong.me",
+    "jobId": "f211d068-d063-4845-b0ab-ef40b3b33b61",
+    "firstFrameMs": 43567,
+    "status": "ready",
+    "duration": 4,
+    "assets": [
+      {
+        "path": "/assets/index-cXrUqqCM.js",
+        "sha256": "9a54da820981591236bfb38d3935692a7d355d2072eadcf9b74a16ee55df17a6"
+      },
+      {
+        "path": "/assets/index-SMYc6-Ds.css",
+        "sha256": "04abf3f9f2e479d70133dcbb40475a32f7a4900f49c2c4eabb40f4f5e94252a3"
+      }
+    ],
+    "errors": [],
+    "review": {
+      "model": "gpt-6.2-sol",
+      "format": "compact-v3",
+      "records": [
+        {
+          "status": 200,
+          "tokens": 6858,
+          "sequence": 1,
+          "requestId": "517d51ce-f118-4bcf-86a2-a13754a6c964",
+          "durationMs": 40161
+        }
+      ],
+      "reviews": [
+        {
+          "issues": [],
+          "passed": true,
+          "samples": 6,
+          "durationMs": 1318
+        }
+      ],
+      "designGuide": "2939b6a56718542ffb2e7c6330038988d99a1116261f688f82492f5927e0d116",
+      "sourceEvents": 55,
+      "contextEvents": 24
+    }
+  },
+  "replacement": {
+    "sourceJobId": "67c2c442-2ad2-41b1-a3ab-6e39dccdccd4",
+    "clips": 3,
+    "duration": 16,
+    "status": "ready",
+    "allReviewed": true,
+    "originalBackup": "private file on deployment host; SQL transaction completed"
+  },
+  "experiments": [
+    {
+      "attempt": "compact guidance",
+      "error": "duplicate runner.y track",
+      "elapsedMs": 40447
+    },
+    {
+      "attempt": "bounded structural correction",
+      "complete": true,
+      "measurements": [
+        {
+          "batch": 0,
+          "events": 1,
+          "elapsedMs": 40663,
+          "error": null,
+          "cursor": "547"
+        },
+        {
+          "batch": 1,
+          "events": 27,
+          "elapsedMs": 34534,
+          "error": null,
+          "cursor": "574"
+        },
+        {
+          "batch": 2,
+          "events": 23,
+          "elapsedMs": 53961,
+          "error": null,
+          "cursor": "597"
+        }
+      ]
+    }
+  ]
+}

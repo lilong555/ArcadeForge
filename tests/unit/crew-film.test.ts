@@ -38,7 +38,7 @@ test('拒绝跳变、编造事件、重复轨道、脚本与超出时间轴的�
 
 test('紧凑编排自动继承原姿态，快速动作维持可定位的连续轨道', () => {
   const [a] = fixtureFilm();
-  const draft = { title: '快速接续', duration: 4, elements: [],
+  const draft = { title: '快速接续', duration: 4, design: null, elements: [],
     tracks: [{ target: 'actor', property: 'x', ease: 'power3.out', keys: [[.4, 500], [2, 700]] }], cues: [{ at: .1, seq: 3 }] };
   const clip = expandFilmDraft(draft, [a], [3], new Set(['coordinator']));
   assert.equal(clip.tracks[0].keys[0].value, 420);

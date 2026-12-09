@@ -119,3 +119,4 @@ export interface PlayEvent { seq: number; eventType: PlayEventType; elapsedMs?: 
 export * from './schemas.js';
 export * from './crew-film.js';
 export * from './film-draft.js';
+export * from './film-review.js';
