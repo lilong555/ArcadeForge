@@ -7,8 +7,11 @@ import { runJob } from './harness.js';
 import { runFilmWorker } from './crew-film.js';
 
 async function main() {
+  const shutdown = new AbortController();
+  for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => shutdown.abort(new WorkError('worker_stopping', '执行器已停止，请重试任务')));
   if (!process.env.LLM_API_KEY || !process.env.LLM_BASE_URL) {
     console.log('Worker 待配置授权模型，首页与试玩仍可使用');
+    while (!shutdown.signal.aborted) await delay(60000, undefined, { signal: shutdown.signal }).catch(() => undefined);
     return;
   }
   if (process.env.LLM_WIRE_API && process.env.LLM_WIRE_API !== 'responses') throw new Error('Worker 需要 Responses API');
@@ -20,8 +23,6 @@ async function main() {
   const faultEmail = ['localhost', '127.0.0.1', '[::1]'].includes(appHost) ? process.env.ARCADEFORGE_FAULT_INJECTION_EMAIL?.toLowerCase() : undefined;
   const active = new Set<Promise<void>>();
   let filming: Promise<void> | undefined;
-  const shutdown = new AbortController();
-  for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => shutdown.abort(new WorkError('worker_stopping', '执行器已停止，请重试任务')));
   const lock = await db.pool.connect();
   let held = false;
   lock.on('error', () => shutdown.abort(new WorkError('worker_lock_lost', '执行器数据库连接中断')));

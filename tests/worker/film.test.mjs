@@ -1,9 +1,27 @@
 /* global AbortController */
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { spawn } from 'node:child_process';
 import test from 'node:test';
 import { createDatabase } from '@arcadeforge/db';
 import { produceFilm, runFilmWorker } from '../../apps/worker/dist/crew-film.js';
+
+test('未配置模型时 Worker 保持空闲并响应停止信号', async t => {
+  const child = spawn(process.execPath, ['apps/worker/dist/index.js'], {
+    env: { ...process.env, LLM_API_KEY: '', LLM_BASE_URL: '' }, stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  t.after(() => { if (child.exitCode === null) child.kill('SIGKILL'); });
+  const exited = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal })));
+  await new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error('Worker 空闲启动超时')), 5000);
+    child.once('error', reject);
+    child.stdout.once('data', data => { clearTimeout(timeout); assert.match(String(data), /待配置授权模型/); resolve(); });
+  });
+  await new Promise(resolve => setTimeout(resolve, 100));
+  assert.equal(child.exitCode, null);
+  child.kill('SIGTERM');
+  assert.deepEqual(await exited, { code: 0, signal: null });
+});
 
 // Real PostgreSQL, explicitly synthetic model output for lifecycle fault injection.
 const drawing = { title: '合成连续运动', duration: 6, design: { background: '#101010', ink: '#ffffff', accent: '#abcdef', treatment: '合成测试' }, elements: [

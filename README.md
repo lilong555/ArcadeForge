@@ -31,7 +31,7 @@ docker compose ps
 | 霓虹快递 | Enter 开始，方向键、WASD 或拖动飞船 | `fixture` |
 | 月壤温室 | Enter 开始，方向键或指针驾驶采集器 | `imported_live`，由真实 Create 导出 |
 
-模型未配置时仍可注册、登录、浏览和试玩示例。启用本地 OAuth 时，使用 `.env` 中对应服务商的配置。真实示例的请求、验证报告和对象摘要见 [生成来源](examples/imported-live/provenance.json)。
+模型未配置时 Worker 保持空闲，可正常启动和停止整套服务；注册、登录、浏览和示例试玩均可使用。启用本地 OAuth 时，使用 `.env` 中对应服务商的配置。真实示例的请求、验证报告和对象摘要见 [生成来源](examples/imported-live/provenance.json)。
 
 ## 云端部署
 

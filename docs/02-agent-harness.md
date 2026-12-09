@@ -112,7 +112,7 @@ GameSpec 包括 title/summary、genre、玩法循环、操作、胜负、配色/
 | 浏览器验证 | 45 秒，首帧 READY 8 秒；超时结束浏览器子进程 |
 | 新试玩计划 | 最多 12 步，持续按键与等待各 50–2000 ms，合计最多 12 秒；胜负断言置于末尾，重开复测沿用同一计划 |
 
-单 Worker 启动时把上一进程留下的 running 任务置为 failed（已请求取消的置 canceled），building 版本同步 failed；pending 未超时继续领取。无需心跳、分布式租约、epoch、自动重领或共享卷。API 取消 pending 直接结束；取消 running 设置 cancel_requested，Worker 每阶段/工具/调用前检查并尽力 AbortSignal 停止上游；最终状态提交条件检查 running、未取消及 deadline。已发送的模型请求可能仍发生消耗。用户 Retry 新 job/version，保留来源与错误；工作区清理，已上传但未引用对象后续回收。终态不回退。
+未配置模型访问参数时，Worker 保持空闲并响应 SIGINT/SIGTERM，Compose 可正常等待全部服务启动；配置模型后重建 Worker 启用任务处理。单 Worker 启动时把上一进程留下的 running 任务置为 failed（已请求取消的置 canceled），building 版本同步 failed；pending 未超时继续领取。无需心跳、分布式租约、epoch、自动重领或共享卷。API 取消 pending 直接结束；取消 running 设置 cancel_requested，Worker 每阶段/工具/调用前检查并尽力 AbortSignal 停止上游；最终状态提交条件检查 running、未取消及 deadline。已发送的模型请求可能仍发生消耗。用户 Retry 新 job/version，保留来源与错误；工作区清理，已上传但未引用对象后续回收。终态不回退。
 
 ## 6. Builder 质量要求
 
