@@ -1,0 +1,134 @@
+TAP version 13
+# Subtest: 历史消息分支的迁移、事务、权限与分页
+    # Subtest: 现有数据按真实版本回填父链，重复迁移保持幂等
+    ok 1 - 现有数据按真实版本回填父链，重复迁移保持幂等
+      ---
+      duration_ms: 81.028817
+      type: 'test'
+      ...
+    # Subtest: 空数据库结构可顺序应用全部迁移
+    ok 2 - 空数据库结构可顺序应用全部迁移
+      ---
+      duration_ms: 418.198853
+      type: 'test'
+      ...
+    # Subtest: 编辑旧要求固定其基础版本、附件及祖先，原记录保持完整
+    ok 3 - 编辑旧要求固定其基础版本、附件及祖先，原记录保持完整
+      ---
+      duration_ms: 49.487569
+      type: 'test'
+      ...
+    # Subtest: 影片请求去重、所有权、来源校验、追加分页与有界重试
+    ok 4 - 影片请求去重、所有权、来源校验、追加分页与有界重试
+      ---
+      duration_ms: 34.30206
+      type: 'test'
+      ...
+    # Subtest: 失败或取消后重试继承分支起点与上下文
+    ok 5 - 失败或取消后重试继承分支起点与上下文
+      ---
+      duration_ms: 34.370734
+      type: 'test'
+      ...
+    # Subtest: 从回复继续包含该回复，编辑第一条要求回到空起点
+    ok 6 - 从回复继续包含该回复，编辑第一条要求回到空起点
+      ---
+      duration_ms: 36.881705
+      type: 'test'
+      ...
+    # Subtest: 校验所有者、同游戏来源、角色、版本状态与伪造基础版本
+    ok 7 - 校验所有者、同游戏来源、角色、版本状态与伪造基础版本
+      ---
+      duration_ms: 22.563792
+      type: 'test'
+      ...
+    # Subtest: 长分支完整分页，模型只读取当前祖先最近十二条
+    ok 8 - 长分支完整分页，模型只读取当前祖先最近十二条
+      ---
+      duration_ms: 855.228079
+      type: 'test'
+      ...
+    1..8
+ok 1 - 历史消息分支的迁移、事务、权限与分页
+  ---
+  duration_ms: 2179.152507
+  type: 'test'
+  ...
+# (node:16865) [FSTDEP023] FastifyDeprecation: disableRequestLogging option is deprecated. Use the logController option with disableRequestLogging or isLogDisabled override instead. The disableRequestLogging top-level option will be removed in `fastify@6`.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: OAuth 回调的网络错误、身份校验、一次性授权和会话
+    # Subtest: timeout 返回具体错误，授权已消费且没有创建会话
+    ok 1 - timeout 返回具体错误，授权已消费且没有创建会话
+      ---
+      duration_ms: 20.351351
+      type: 'test'
+      ...
+    # Subtest: network 返回具体错误，授权已消费且没有创建会话
+    ok 2 - network 返回具体错误，授权已消费且没有创建会话
+      ---
+      duration_ms: 3.739916
+      type: 'test'
+      ...
+    # Subtest: http 返回具体错误，授权已消费且没有创建会话
+    ok 3 - http 返回具体错误，授权已消费且没有创建会话
+      ---
+      duration_ms: 4.771888
+      type: 'test'
+      ...
+    # Subtest: json 返回具体错误，授权已消费且没有创建会话
+    ok 4 - json 返回具体错误，授权已消费且没有创建会话
+      ---
+      duration_ms: 3.442743
+      type: 'test'
+      ...
+    # Subtest: code 返回具体错误，授权已消费且没有创建会话
+    ok 5 - code 返回具体错误，授权已消费且没有创建会话
+      ---
+      duration_ms: 3.259496
+      type: 'test'
+      ...
+    # Subtest: credentials 返回具体错误，授权已消费且没有创建会话
+    ok 6 - credentials 返回具体错误，授权已消费且没有创建会话
+      ---
+      duration_ms: 2.514988
+      type: 'test'
+      ...
+    # Subtest: identity 返回具体错误，授权已消费且没有创建会话
+    ok 7 - identity 返回具体错误，授权已消费且没有创建会话
+      ---
+      duration_ms: 8.874279
+      type: 'test'
+      ...
+    # Subtest: email 返回具体错误，授权已消费且没有创建会话
+    ok 8 - email 返回具体错误，授权已消费且没有创建会话
+      ---
+      duration_ms: 4.674333
+      type: 'test'
+      ...
+    # Subtest: 浏览器绑定校验先于提供方请求，新的有效授权恢复登录与既有身份
+    ok 9 - 浏览器绑定校验先于提供方请求，新的有效授权恢复登录与既有身份
+      ---
+      duration_ms: 17.454753
+      type: 'test'
+      ...
+    # Subtest: 诊断只记录提供方、阶段、错误码和请求编号
+    ok 10 - 诊断只记录提供方、阶段、错误码和请求编号
+      ---
+      duration_ms: 0.371253
+      type: 'test'
+      ...
+    1..10
+ok 2 - OAuth 回调的网络错误、身份校验、一次性授权和会话
+  ---
+  duration_ms: 706.615108
+  type: 'test'
+  ...
+1..2
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2620.828186

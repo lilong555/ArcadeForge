@@ -1,11 +1,12 @@
 {
   "url": "https://arcade.liyinlong.me/delivery/arcadeforge-demo.mp4",
-  "durationSeconds": 206.6,
-  "bytes": 4055940,
-  "sha256": "79b44a46ebea0809a7e8ded2314486af291a2642f425fabd40c4a3ec2d7d10c4",
+  "durationSeconds": 230.04,
+  "bytes": 4824076,
+  "sha256": "a1d6fc7033f434eced196471e9f73606f67e81b0e985e4b4f2522152c265e4d4",
   "sources": {
     "createJob": "042b589d-beaa-4315-ad12-a290ff2b06ac",
-    "iterateJob": "ace85412-7f35-4a8b-801f-29d1ad64b563"
+    "iterateJob": "ace85412-7f35-4a8b-801f-29d1ad64b563",
+    "collaborationJob": "880755bc-8032-43f3-bb52-82da231d8ab6"
   },
   "segments": [
     {
@@ -120,6 +121,16 @@
     },
     {
       "file": "11.mp4",
+      "source": "live-crew.webm",
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 23.461,
+      "speed": 1,
+      "durationSeconds": 23.461,
+      "caption": "分工协作 / 成员职责、成果交接与真实详情 · 实际云端录屏",
+      "kind": "actual_browser_recording"
+    },
+    {
+      "file": "12.mp4",
       "source": "terminal-restart.webm",
       "sourceStartSeconds": 0,
       "sourceEndSeconds": 25,
@@ -129,7 +140,7 @@
       "kind": "actual_browser_recording"
     },
     {
-      "file": "12.mp4",
+      "file": "13.mp4",
       "source": "repair.png",
       "sourceStartSeconds": 0,
       "sourceEndSeconds": 16,
@@ -139,7 +150,7 @@
       "kind": "evidence_card"
     },
     {
-      "file": "13.mp4",
+      "file": "14.mp4",
       "source": "outro.png",
       "sourceStartSeconds": 0,
       "sourceEndSeconds": 22,

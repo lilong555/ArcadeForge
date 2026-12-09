@@ -135,3 +135,5 @@ docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml -f comp
 影片设计验收使用真实《星跃跑酷》创作事件重放和真实作者模型，检查首段、续段、末态及桌面/手机截图。独立浏览器测试覆盖低对比、文本持续重叠、遮挡、越界与后续恢复；Worker 生命周期测试覆盖审片修正完成后追加。`pnpm test:verifier` 包含影片审片测试；隔离容器内执行 `docker compose exec -T verifier node --test tests/verifier/film.test.mjs tests/verifier/gameplay.test.mjs`。实际画面、时延和验收类型见 [影片设计验收](evidence/film-design/validation.json)。
 
 分工影片验收覆盖动态专家身份、职责与交接素材、成员首次出现时刻、可见形体和姓名。以真实委托记录重放的连续影片与浏览器检查见 [分工协作验收](evidence/film-team/validation.json)。
+
+最终提交版本的应用源码为 `ff31622ff1c8a25ef717888fae77cfd0b7e41253`。清洁检出使用全新独立数据卷，四条迁移、三个示例、零任务和零模型调用完成初始化；六个服务均运行，重启后版本与计数一致。未配置模型时 Worker 保持空闲，响应停止信号。最终验收覆盖 22 项单测、17 项浏览器回归、9 项 Verifier、20 项数据库检查及 2 项 Worker 生命周期测试；清洁检出另完成 17 项浏览器回归。[最终检查](evidence/final-submission/checks.json) · [冷启动](evidence/final-submission/cold-start.json)

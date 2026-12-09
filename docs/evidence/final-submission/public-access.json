@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-09T06:56:12.727Z",
+  "origin": "https://arcade.liyinlong.me",
+  "publicRepository": "https://github.com/lilong555/ArcadeForge",
+  "githubStartStatus": 302,
+  "githubLoginVisible": true,
+  "reviewerLoginRefreshLogout": true,
+  "seedManifestHashesMatched": 3,
+  "runtimeBusinessRoute": 404,
+  "video": {
+    "duration": 230.04,
+    "played": true,
+    "seek": true,
+    "rangeStatus": 206,
+    "sha256": "a1d6fc7033f434eced196471e9f73606f67e81b0e985e4b4f2522152c265e4d4"
+  },
+  "mobileNoOverflow": true,
+  "release": "delivery-v2",
+  "commit": "ff31622ff1c8a25ef717888fae77cfd0b7e41253",
+  "errors": []
+}

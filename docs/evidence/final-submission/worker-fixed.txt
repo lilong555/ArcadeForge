@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: 未配置模型时 Worker 保持空闲并响应停止信号
+ok 1 - 未配置模型时 Worker 保持空闲并响应停止信号
+  ---
+  duration_ms: 501.956258
+  type: 'test'
+  ...
+# {"film":"5488e78e-9e55-43bd-9272-c4013dc33ade","code":"film_output_invalid","reviews":[],"validation":"[\\n  {\\n    \\"expected\\": \\"string\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"title\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected string, received undefined\\"\\n  },\\n  {\\n    \\"expected\\": \\"number\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"duration\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected number, received undefined\\"\\n  },\\n  {\\n    \\"expe"}
+# {"film":"5488e78e-9e55-43bd-9272-c4013dc33ade","code":"film_output_invalid","reviews":[],"validation":"[\\n  {\\n    \\"expected\\": \\"string\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"title\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected string, received undefined\\"\\n  },\\n  {\\n    \\"expected\\": \\"number\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"duration\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected number, received undefined\\"\\n  },\\n  {\\n    \\"expe"}
+# {"film":"5488e78e-9e55-43bd-9272-c4013dc33ade","code":"film_output_invalid","reviews":[],"validation":"[\\n  {\\n    \\"expected\\": \\"string\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"title\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected string, received undefined\\"\\n  },\\n  {\\n    \\"expected\\": \\"number\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"duration\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected number, received undefined\\"\\n  },\\n  {\\n    \\"expe"}
+# {"film":"5488e78e-9e55-43bd-9272-c4013dc33ade","code":"film_budget_exhausted","reviews":[]}
+# Subtest: 影片独立预算、连续持久化、错误恢复与退出
+ok 2 - 影片独立预算、连续持久化、错误恢复与退出
+  ---
+  duration_ms: 3596.61619
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4447.204128

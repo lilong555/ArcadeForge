@@ -1,0 +1,59 @@
+{
+  "applicationSourceCommit": "ff31622ff1c8a25ef717888fae77cfd0b7e41253",
+  "submissionTag": "delivery-v2",
+  "checks": {
+    "unit": 22,
+    "e2e": 17,
+    "verifier": 9,
+    "databaseIncludingParent": 20,
+    "worker": 2,
+    "cleanCheckoutE2e": 17
+  },
+  "coldStart": {
+    "migrations": 4,
+    "publishedGames": 3,
+    "jobs": 0,
+    "modelCalls": 0,
+    "restartIdempotent": true
+  },
+  "publicAccess": {
+    "https": true,
+    "reviewerEmailSession": true,
+    "githubStart": 302,
+    "githubOutbound": 302,
+    "userCompletedGitHubOAuth": "previous user acceptance retained",
+    "seedHashesMatched": 3,
+    "runtimeBusinessRoute": 404
+  },
+  "realModelFinalJob": {
+    "kind": "actual_production_job_and_browser_recording",
+    "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+    "gameId": "79f4da3e-2278-4613-b5de-d0324c9795cf",
+    "versionId": "245148ad-34a4-49e6-90d1-dc805fe29605",
+    "gameStatus": "succeeded",
+    "filmStatus": "ready",
+    "filmDuration": 18,
+    "clips": 3,
+    "modelCalls": 8,
+    "inspected": "coordinator",
+    "errors": [],
+    "recording": {
+      "path": ".local/final-submission/recordings/live-crew.webm",
+      "contentDurationMs": 22461
+    }
+  },
+  "video": {
+    "duration": 230.04,
+    "played": true,
+    "seek": true,
+    "rangeStatus": 206,
+    "sha256": "a1d6fc7033f434eced196471e9f73606f67e81b0e985e4b4f2522152c265e4d4"
+  },
+  "knownRemaining": [
+    "Google OAuth 的配置和回调实现保留，真实授权接入当前启用 GitHub。",
+    "短视频输入属于后续扩展。",
+    "影片模型生成及超时重试会增加等待，已完成片段支持继续播放和回看。"
+  ],
+  "credentialDelivery": "private file outside Git; omitted from source archive",
+  "requirementsEvidence": "templates/submission.md contains the A01–A12 mapping"
+}

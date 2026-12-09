@@ -1,0 +1,3 @@
+
+> arcadeforge@2.0.0 lint /home/li/code/ArcadeForge
+> eslint .

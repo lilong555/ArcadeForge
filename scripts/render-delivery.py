@@ -91,6 +91,10 @@ for phase in ['create', 'iterate']:
         title += f' · {speed:.2f}× 实际录屏' if speed > 1.01 else ' · 实际录屏'
         render(source, start, end, title, speed)
 
+live = json.loads(Path('docs/evidence/final-submission/live.json').read_text())['result']
+render(Path(live['recording']['path']), 0, live['recording']['contentDurationMs'] / 1000 + 1,
+       '分工协作 / 成员职责、成果交接与真实详情 · 实际云端录屏')
+
 terminal = recordings / 'terminal-restart.webm'
 render(terminal, 0, 25, '人工反馈复验 / 点击开始、Enter 重开、点击再试一次 · 实际录屏')
 
@@ -106,7 +110,7 @@ outro = card('outro', '源码、复现与验收', [
     '仓库  github.com/lilong555/ArcadeForge',
     '交付入口  arcade.liyinlong.me/delivery/',
     f'首次生成 {create["modelCalls"]} 次模型请求；迭代 {iterate["modelCalls"]} 次；旧版摘要保持一致。',
-    '15 项单测 / 13 项浏览器回归 / 4 项 Verifier / 7 个数据库场景',
+    '22 项单测 / 17 项浏览器回归 / 9 项 Verifier / 20 项数据库检查',
     '全新检出、清洁数据卷启动、三示例导入及重启幂等已验证。',
     '人工确认：GitHub 登录成功；月壤温室鼠标与 Enter 重开通过。',
     '贡献、失败记录、Mock 标记与一周计划见最终提交说明。',
@@ -125,6 +129,6 @@ duration = int([line.split('=', 1)[1] for line in probe.stdout.splitlines() if l
 assert duration <= 300, f'Video too long: {duration}'
 report = {'url': 'https://arcade.liyinlong.me/delivery/arcadeforge-demo.mp4', 'durationSeconds': round(duration, 2),
           'bytes': output.stat().st_size, 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
-          'sources': {'createJob': create['jobId'], 'iterateJob': iterate['jobId']}, 'segments': segments}
+          'sources': {'createJob': create['jobId'], 'iterateJob': iterate['jobId'], 'collaborationJob': live['jobId']}, 'segments': segments}
 (evidence / 'video.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 print(json.dumps({k: report[k] for k in ['durationSeconds', 'bytes', 'sha256']}, ensure_ascii=False))

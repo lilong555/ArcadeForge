@@ -1,0 +1,76 @@
+{
+  "kind": "current_source_clean_checkout_fresh_volume_start_and_restart",
+  "at": "2026-12-09T06:45:47.605776+00:00",
+  "sourceCommit": "ff31622ff1c8a25ef717888fae77cfd0b7e41253",
+  "builtFromCheckout": true,
+  "freshVolumes": true,
+  "beforeRestart": {
+    "migrations": [
+      "001_initial.sql",
+      "002_coordinator_role.sql",
+      "003_conversation_branches.sql",
+      "004_crew_films.sql"
+    ],
+    "publishedGames": 3,
+    "versions": 4,
+    "jobs": 0,
+    "modelCalls": 0,
+    "publishedVersions": [
+      "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+      "f947c000-e41e-4b03-9fb6-ad4cf26d362a"
+    ]
+  },
+  "afterRestart": {
+    "migrations": [
+      "001_initial.sql",
+      "002_coordinator_role.sql",
+      "003_conversation_branches.sql",
+      "004_crew_films.sql"
+    ],
+    "publishedGames": 3,
+    "versions": 4,
+    "jobs": 0,
+    "modelCalls": 0,
+    "publishedVersions": [
+      "2e14e743-7459-426a-bbf4-5e647e77f041",
+      "3912da5f-db7b-48c2-b310-4b4c3e5ed9f9",
+      "f947c000-e41e-4b03-9fb6-ad4cf26d362a"
+    ]
+  },
+  "idempotent": true,
+  "services": [
+    {
+      "service": "api",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "postgres",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "rustfs",
+      "state": "running",
+      "health": ""
+    },
+    {
+      "service": "verifier",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "web",
+      "state": "running",
+      "health": ""
+    },
+    {
+      "service": "worker",
+      "state": "running",
+      "health": ""
+    }
+  ],
+  "coldBrowserTests": 17,
+  "modelConfigured": false
+}

@@ -1,0 +1,3473 @@
+{
+  "result": {
+    "kind": "actual_production_job_and_browser_recording",
+    "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+    "gameId": "79f4da3e-2278-4613-b5de-d0324c9795cf",
+    "versionId": "245148ad-34a4-49e6-90d1-dc805fe29605",
+    "gameStatus": "succeeded",
+    "filmStatus": "ready",
+    "filmDuration": 18,
+    "clips": 3,
+    "modelCalls": 8,
+    "inspected": "coordinator",
+    "errors": [],
+    "recording": {
+      "path": ".local/final-submission/recordings/live-crew.webm",
+      "contentDurationMs": 22461
+    }
+  },
+  "film": {
+    "status": "ready",
+    "errorCode": null,
+    "clips": [
+      {
+        "id": 25,
+        "sourceSeq": 598,
+        "start": 0,
+        "clip": {
+          "cues": [
+            {
+              "at": 0.08,
+              "seq": 598
+            }
+          ],
+          "title": "主创接单：只改胜利提示",
+          "design": {
+            "ink": "#FFF2D8",
+            "accent": "#FFD166",
+            "treatment": "深蓝星空工作台：主创接收文案微调请求，将需求便签移到游戏预览旁；未发生修改或试玩。",
+            "background": "#07152E"
+          },
+          "tracks": [
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.22,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 4,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "header",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.3,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 4,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "lead",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.33,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 4,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "screen",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.18,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.43,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 4,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "ticket",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 329
+                },
+                {
+                  "at": 0.45,
+                  "ease": "power2.inOut",
+                  "value": 329
+                },
+                {
+                  "at": 1.15,
+                  "ease": "power2.inOut",
+                  "value": 389
+                },
+                {
+                  "at": 1.42,
+                  "ease": "power2.inOut",
+                  "value": 399
+                },
+                {
+                  "at": 4,
+                  "ease": "power2.inOut",
+                  "value": 399
+                }
+              ],
+              "target": "ticket",
+              "property": "x"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "sine.inOut",
+                  "value": 453
+                },
+                {
+                  "at": 0.45,
+                  "ease": "sine.inOut",
+                  "value": 463
+                },
+                {
+                  "at": 0.83,
+                  "ease": "sine.inOut",
+                  "value": 443
+                },
+                {
+                  "at": 1.42,
+                  "ease": "sine.inOut",
+                  "value": 457
+                },
+                {
+                  "at": 4,
+                  "ease": "sine.inOut",
+                  "value": 457
+                }
+              ],
+              "target": "ticket",
+              "property": "y"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 83
+                },
+                {
+                  "at": 0.37,
+                  "ease": "power2.inOut",
+                  "value": 83
+                },
+                {
+                  "at": 0.68,
+                  "ease": "power2.inOut",
+                  "value": 91
+                },
+                {
+                  "at": 1.28,
+                  "ease": "power2.inOut",
+                  "value": 83
+                },
+                {
+                  "at": 4,
+                  "ease": "power2.inOut",
+                  "value": 83
+                }
+              ],
+              "target": "lead",
+              "property": "x"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 1.45,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 1.82,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 4,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "status",
+              "property": "opacity"
+            }
+          ],
+          "duration": 4,
+          "elements": [
+            {
+              "id": "header",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 65,
+                "y": 48,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "headline",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "只改胜利提示",
+              "align": "start",
+              "width": 820,
+              "height": 0,
+              "member": null,
+              "parent": "header",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 52,
+              "strokeWidth": 2
+            },
+            {
+              "id": "sub",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 80,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "保留玩法、操作、素材与配色",
+              "align": "start",
+              "width": 850,
+              "height": 0,
+              "member": null,
+              "parent": "header",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "400",
+              "fontSize": 32,
+              "strokeWidth": 2
+            },
+            {
+              "id": "lead",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 83,
+                "y": 214,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": "coordinator",
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "seat",
+              "fill": "#102953",
+              "kind": "path",
+              "path": "M0 196 V94 Q0 16 112 16 Q224 16 224 94 V196 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "lead",
+              "radius": 0,
+              "stroke": "#5276A3",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "jacket",
+              "fill": "#FF934D",
+              "kind": "path",
+              "path": "M24 193 Q31 116 108 116 Q187 116 201 193 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "lead",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "visor",
+              "fill": "#FFF2D8",
+              "kind": "path",
+              "path": "M62 72 Q65 34 110 34 Q155 34 159 72 L157 94 Q139 121 111 121 Q79 121 63 96 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "lead",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "eyes",
+              "fill": "#102953",
+              "kind": "path",
+              "path": "M101 74 a5 5 0 1 0 0 10 a5 5 0 1 0 0 -10 M133 74 a5 5 0 1 0 0 10 a5 5 0 1 0 0 -10",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "lead",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "name",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 224,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "主创",
+              "align": "start",
+              "width": 200,
+              "height": 0,
+              "member": null,
+              "parent": "lead",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 38,
+              "strokeWidth": 2
+            },
+            {
+              "id": "role",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 280,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "接单与统筹",
+              "align": "start",
+              "width": 230,
+              "height": 0,
+              "member": null,
+              "parent": "lead",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "400",
+              "fontSize": 32,
+              "strokeWidth": 2
+            },
+            {
+              "id": "screen",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 399,
+                "y": 207,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "monitor",
+              "fill": "#102953",
+              "kind": "path",
+              "path": "M22 0 H480 Q502 0 502 22 V198 Q502 220 480 220 H22 Q0 220 0 198 V22 Q0 0 22 0 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "screen",
+              "radius": 0,
+              "stroke": "#5276A3",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "preview",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 27,
+                "y": 22,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "现有游戏 · 星灯启航",
+              "align": "start",
+              "width": 440,
+              "height": 0,
+              "member": null,
+              "parent": "screen",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 32,
+              "strokeWidth": 2
+            },
+            {
+              "id": "route",
+              "fill": "none",
+              "kind": "path",
+              "path": "M129 143 h24 m14 0 h24 m14 0 h24 m14 0 h24 m14 0 h24 m14 0 h24 m14 0 h24",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "screen",
+              "radius": 0,
+              "stroke": "#5276A3",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "ship",
+              "fill": "#FF934D",
+              "kind": "path",
+              "path": "M41 143 l18 -8 q17 -26 46 -8 l20 16 l-20 16 q-29 18 -46 -8 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "screen",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "port",
+              "fill": "#FFF2D8",
+              "kind": "path",
+              "path": "M89 135 a8 8 0 1 0 0 16 a8 8 0 1 0 0 -16 Z M164 96 h4 v4 h-4 Z M315 170 h4 v4 h-4 Z M450 93 h4 v4 h-4 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "screen",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "star",
+              "fill": "#FFD166",
+              "kind": "path",
+              "path": "M416 110 l8 20 l22 2 l-17 14 l5 22 l-18 -12 l-18 12 l5 -22 l-17 -14 l22 -2 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "screen",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "ticket",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 329,
+                "y": 453,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "paper",
+              "fill": "#FFD166",
+              "kind": "path",
+              "path": "M16 0 H482 L514 30 V69 Q514 85 498 85 H16 Q0 85 0 69 V16 Q0 0 16 0 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "ticket",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "request",
+              "fill": "#07152E",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 26,
+                "y": 19,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "星灯送达，继续探索！",
+              "align": "start",
+              "width": 460,
+              "height": 0,
+              "member": null,
+              "parent": "ticket",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 34,
+              "strokeWidth": 2
+            },
+            {
+              "id": "status",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 64,
+                "y": 594,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "checks",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "已接单 · 待验证：得分、胜利与重新开始",
+              "align": "start",
+              "width": 880,
+              "height": 0,
+              "member": null,
+              "parent": "status",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "400",
+              "fontSize": 32,
+              "strokeWidth": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": 26,
+        "sourceSeq": 634,
+        "start": 4,
+        "clip": {
+          "cues": [
+            {
+              "at": 0.4,
+              "seq": 606
+            },
+            {
+              "at": 2.1,
+              "seq": 616
+            },
+            {
+              "at": 4.25,
+              "seq": 627
+            },
+            {
+              "at": 6.65,
+              "seq": 634
+            }
+          ],
+          "title": "改字交接：试玩验证与截图复核",
+          "tracks": [
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.08,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.45,
+                  "ease": "power2.inOut",
+                  "value": 0
+                }
+              ],
+              "target": "checks",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.08,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.45,
+                  "ease": "power2.inOut",
+                  "value": 0
+                }
+              ],
+              "target": "sub",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 214
+                },
+                {
+                  "at": 0.08,
+                  "ease": "power2.inOut",
+                  "value": 214
+                },
+                {
+                  "at": 0.55,
+                  "ease": "power2.inOut",
+                  "value": 165
+                }
+              ],
+              "target": "lead",
+              "property": "y"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.08,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.55,
+                  "ease": "power2.inOut",
+                  "value": 0.76
+                }
+              ],
+              "target": "lead",
+              "property": "scale"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 207
+                },
+                {
+                  "at": 0.08,
+                  "ease": "power2.inOut",
+                  "value": 207
+                },
+                {
+                  "at": 0.6,
+                  "ease": "power2.inOut",
+                  "value": 317
+                }
+              ],
+              "target": "screen",
+              "property": "y"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 457
+                },
+                {
+                  "at": 0.08,
+                  "ease": "power2.inOut",
+                  "value": 457
+                },
+                {
+                  "at": 0.55,
+                  "ease": "power2.inOut",
+                  "value": 530
+                }
+              ],
+              "target": "ticket",
+              "property": "y"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "sine.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 0.1,
+                  "ease": "sine.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 0.6,
+                  "ease": "sine.inOut",
+                  "value": 1
+                }
+              ],
+              "target": "patron",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.4,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.72,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "editor",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 2.1,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 2.42,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "tester",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 4.03,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 4.25,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "reviewer",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 0.4,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 0.53,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 6.66,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 6.95,
+                  "ease": "none",
+                  "value": 0
+                }
+              ],
+              "target": "packet",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 188
+                },
+                {
+                  "at": 0.42,
+                  "ease": "power2.inOut",
+                  "value": 188
+                },
+                {
+                  "at": 0.98,
+                  "ease": "power2.inOut",
+                  "value": 312
+                },
+                {
+                  "at": 1.41,
+                  "ease": "power2.inOut",
+                  "value": 312
+                },
+                {
+                  "at": 1.8,
+                  "ease": "power2.inOut",
+                  "value": 187
+                },
+                {
+                  "at": 2.47,
+                  "ease": "power2.inOut",
+                  "value": 567
+                },
+                {
+                  "at": 4.7,
+                  "ease": "power2.inOut",
+                  "value": 785
+                }
+              ],
+              "target": "packet",
+              "property": "x"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 170
+                },
+                {
+                  "at": 4.71,
+                  "ease": "power2.inOut",
+                  "value": 170
+                },
+                {
+                  "at": 6.1,
+                  "ease": "power2.inOut",
+                  "value": 170
+                },
+                {
+                  "at": 6.66,
+                  "ease": "power2.inOut",
+                  "value": 156
+                }
+              ],
+              "target": "packet",
+              "property": "y"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 4.24,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 4.48,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 6.12,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 6.69,
+                  "ease": "power2.inOut",
+                  "value": 0
+                }
+              ],
+              "target": "signal",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 510
+                },
+                {
+                  "at": 4.49,
+                  "ease": "power2.inOut",
+                  "value": 554
+                },
+                {
+                  "at": 4.86,
+                  "ease": "power2.inOut",
+                  "value": 765
+                },
+                {
+                  "at": 6.13,
+                  "ease": "power2.inOut",
+                  "value": 765
+                },
+                {
+                  "at": 6.69,
+                  "ease": "power2.inOut",
+                  "value": 176
+                }
+              ],
+              "target": "signal",
+              "property": "x"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 2.42,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 2.97,
+                  "ease": "power2.inOut",
+                  "value": 305
+                },
+                {
+                  "at": 3.34,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 4.05,
+                  "ease": "power2.inOut",
+                  "value": 305
+                }
+              ],
+              "target": "ship",
+              "property": "x"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 2.42,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 2.97,
+                  "ease": "power2.inOut",
+                  "value": 305
+                },
+                {
+                  "at": 3.34,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 4.05,
+                  "ease": "power2.inOut",
+                  "value": 305
+                }
+              ],
+              "target": "port",
+              "property": "x"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 2.85,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 2.98,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 3.35,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 4.05,
+                  "ease": "none",
+                  "value": 0
+                }
+              ],
+              "target": "star",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 2.41,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 2.53,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 2.92,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 3.34,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 3.77,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 4,
+                  "ease": "none",
+                  "value": 0
+                }
+              ],
+              "target": "scorezero",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 2.92,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 3.01,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 3.21,
+                  "ease": "none",
+                  "value": 1
+                },
+                {
+                  "at": 3.33,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 3.99,
+                  "ease": "none",
+                  "value": 0
+                },
+                {
+                  "at": 4.1,
+                  "ease": "none",
+                  "value": 1
+                }
+              ],
+              "target": "scoreone",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 6.66,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 7,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "done",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.52,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 1.75,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 2.08,
+                  "ease": "power2.inOut",
+                  "value": 1
+                }
+              ],
+              "target": "ticket",
+              "property": "opacity"
+            }
+          ],
+          "duration": 8,
+          "elements": [
+            {
+              "id": "patron",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 65,
+                "y": 465,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": "creator",
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "patron_console",
+              "fill": "#5276A3",
+              "kind": "path",
+              "path": "M0 0 H122 Q136 0 136 14 V37 H0 Z M20 11 H112 V26 H20 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "patron",
+              "radius": 0,
+              "stroke": "#BFD9FF",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "patron_name",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 46,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "你",
+              "align": "start",
+              "width": 145,
+              "height": 0,
+              "member": null,
+              "parent": "patron",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 32,
+              "strokeWidth": 2
+            },
+            {
+              "id": "patron_job",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 87,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "提出改字请求",
+              "align": "start",
+              "width": 162,
+              "height": 0,
+              "member": null,
+              "parent": "patron",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "400",
+              "fontSize": 24,
+              "strokeWidth": 2
+            },
+            {
+              "id": "editor",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 258,
+                "y": 156,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": "agent-1",
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "edit_desk",
+              "fill": "#102953",
+              "kind": "path",
+              "path": "M0 0 H196 Q208 0 208 12 V55 H0 Z M140 13 H185 V38 H140 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "editor",
+              "radius": 0,
+              "stroke": "#5276A3",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "edit_name",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 67,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "仅替换胜利提示",
+              "align": "start",
+              "width": 220,
+              "height": 0,
+              "member": null,
+              "parent": "editor",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 29,
+              "strokeWidth": 2
+            },
+            {
+              "id": "edit_job",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 106,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "修改一处标题",
+              "align": "start",
+              "width": 200,
+              "height": 0,
+              "member": null,
+              "parent": "editor",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "400",
+              "fontSize": 25,
+              "strokeWidth": 2
+            },
+            {
+              "id": "tester",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 494,
+                "y": 156,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": "verifier",
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "test_console",
+              "fill": "#102953",
+              "kind": "path",
+              "path": "M0 0 H184 Q196 0 196 12 V55 H0 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "tester",
+              "radius": 0,
+              "stroke": "#5276A3",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "test_keys",
+              "fill": "#FFD166",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 24,
+                "y": 11,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "↵　→　↻",
+              "align": "start",
+              "width": 148,
+              "height": 0,
+              "member": null,
+              "parent": "tester",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 24,
+              "strokeWidth": 2
+            },
+            {
+              "id": "test_name",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 67,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "试玩测试",
+              "align": "start",
+              "width": 196,
+              "height": 0,
+              "member": null,
+              "parent": "tester",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 30,
+              "strokeWidth": 2
+            },
+            {
+              "id": "test_job",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 106,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "实测得分与重开",
+              "align": "start",
+              "width": 205,
+              "height": 0,
+              "member": null,
+              "parent": "tester",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "400",
+              "fontSize": 25,
+              "strokeWidth": 2
+            },
+            {
+              "id": "reviewer",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 714,
+                "y": 156,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": "agent-2",
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "review_console",
+              "fill": "#102953",
+              "kind": "path",
+              "path": "M0 0 H228 Q236 0 236 10 V55 H0 Z M144 12 H193 V41 H144 Z M155 19 L151 31 H184 L175 23 L169 29 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "reviewer",
+              "radius": 0,
+              "stroke": "#5276A3",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "review_name",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 67,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "复核胜利提示截图",
+              "align": "start",
+              "width": 236,
+              "height": 0,
+              "member": null,
+              "parent": "reviewer",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 29,
+              "strokeWidth": 2
+            },
+            {
+              "id": "review_job",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 106,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "检查标题与画面",
+              "align": "start",
+              "width": 220,
+              "height": 0,
+              "member": null,
+              "parent": "reviewer",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "400",
+              "fontSize": 25,
+              "strokeWidth": 2
+            },
+            {
+              "id": "packet",
+              "fill": "#FFD166",
+              "kind": "path",
+              "path": "M0 0 H34 L43 9 V30 H0 Z",
+              "pose": {
+                "x": 188,
+                "y": 170,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "#FFF2D8",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "signal",
+              "fill": "#FF934D",
+              "kind": "path",
+              "path": "M0 8 H12 L20 0 L28 8 L20 16 L12 8 Z",
+              "pose": {
+                "x": 510,
+                "y": 174,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "scorezero",
+              "fill": "#FFD166",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 770,
+                "y": 365,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "分数：0",
+              "align": "start",
+              "width": 150,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 32,
+              "strokeWidth": 2
+            },
+            {
+              "id": "scoreone",
+              "fill": "#FFD166",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 770,
+                "y": 365,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "分数：1",
+              "align": "start",
+              "width": 150,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 32,
+              "strokeWidth": 2
+            },
+            {
+              "id": "done",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 260,
+                "y": 603,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "重开归零 · 再次获胜 · 截图复核通过",
+              "align": "start",
+              "width": 830,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 30,
+              "strokeWidth": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": 27,
+        "sourceSeq": 641,
+        "start": 12,
+        "clip": {
+          "cues": [
+            {
+              "at": 0.15,
+              "seq": 637
+            },
+            {
+              "at": 1.5,
+              "seq": 638
+            },
+            {
+              "at": 2.65,
+              "seq": 640
+            },
+            {
+              "at": 4,
+              "seq": 641
+            }
+          ],
+          "title": "主创交付：接收可玩草稿",
+          "tracks": [
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.05,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.43,
+                  "ease": "power2.inOut",
+                  "value": 0
+                }
+              ],
+              "target": "headline",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 0.48,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 0.92,
+                  "ease": "power2.inOut",
+                  "value": 1
+                }
+              ],
+              "target": "delivery_title",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.05,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 0.48,
+                  "ease": "power2.inOut",
+                  "value": 0
+                }
+              ],
+              "target": "role",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 0.53,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 0.99,
+                  "ease": "power2.inOut",
+                  "value": 1
+                }
+              ],
+              "target": "lead_delivery",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 0.05,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 0.65,
+                  "ease": "power2.inOut",
+                  "value": 1
+                }
+              ],
+              "target": "restart_caption",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.15,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 0.85,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "draft_capsule",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 1.5,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 2.05,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 3.4,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 3.95,
+                  "ease": "power2.inOut",
+                  "value": 0
+                }
+              ],
+              "target": "dock_link",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 1.5,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 2.35,
+                  "ease": "power2.inOut",
+                  "value": 1
+                }
+              ],
+              "target": "dock_link",
+              "property": "draw"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 265
+                },
+                {
+                  "at": 2.65,
+                  "ease": "power2.inOut",
+                  "value": 265
+                },
+                {
+                  "at": 3.05,
+                  "ease": "power2.inOut",
+                  "value": 250
+                },
+                {
+                  "at": 3.43,
+                  "ease": "power2.inOut",
+                  "value": 159
+                }
+              ],
+              "target": "draft_capsule",
+              "property": "x"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 360
+                },
+                {
+                  "at": 2.65,
+                  "ease": "power2.inOut",
+                  "value": 360
+                },
+                {
+                  "at": 3.05,
+                  "ease": "power2.inOut",
+                  "value": 395
+                },
+                {
+                  "at": 3.43,
+                  "ease": "power2.inOut",
+                  "value": 437
+                }
+              ],
+              "target": "draft_capsule",
+              "property": "y"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 3.42,
+                  "ease": "power3.out",
+                  "value": 1
+                },
+                {
+                  "at": 3.58,
+                  "ease": "power3.out",
+                  "value": 0.96
+                },
+                {
+                  "at": 3.8,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "draft_capsule",
+              "property": "scale"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 83
+                },
+                {
+                  "at": 2.55,
+                  "ease": "power2.inOut",
+                  "value": 83
+                },
+                {
+                  "at": 2.73,
+                  "ease": "power2.inOut",
+                  "value": 93
+                },
+                {
+                  "at": 3.17,
+                  "ease": "power2.inOut",
+                  "value": 83
+                }
+              ],
+              "target": "lead",
+              "property": "x"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 465
+                },
+                {
+                  "at": 3.12,
+                  "ease": "power2.inOut",
+                  "value": 465
+                },
+                {
+                  "at": 3.42,
+                  "ease": "power2.inOut",
+                  "value": 457
+                },
+                {
+                  "at": 3.79,
+                  "ease": "power2.inOut",
+                  "value": 465
+                }
+              ],
+              "target": "patron",
+              "property": "y"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 3.42,
+                  "ease": "power3.out",
+                  "value": 0
+                },
+                {
+                  "at": 3.79,
+                  "ease": "power3.out",
+                  "value": 1
+                }
+              ],
+              "target": "receive_mark",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 3.25,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 3.55,
+                  "ease": "power2.inOut",
+                  "value": 0
+                }
+              ],
+              "target": "patron_job",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 3.58,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 4.02,
+                  "ease": "power2.inOut",
+                  "value": 1
+                }
+              ],
+              "target": "patron_delivery",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 3.65,
+                  "ease": "power2.inOut",
+                  "value": 1
+                },
+                {
+                  "at": 4.03,
+                  "ease": "power2.inOut",
+                  "value": 0
+                }
+              ],
+              "target": "done",
+              "property": "opacity"
+            },
+            {
+              "keys": [
+                {
+                  "at": 0,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 4.08,
+                  "ease": "power2.inOut",
+                  "value": 0
+                },
+                {
+                  "at": 4.51,
+                  "ease": "power2.inOut",
+                  "value": 1
+                }
+              ],
+              "target": "try_caption",
+              "property": "opacity"
+            }
+          ],
+          "duration": 6,
+          "elements": [
+            {
+              "id": "delivery_title",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "《星灯启航》交付试玩",
+              "align": "start",
+              "width": 870,
+              "height": 0,
+              "member": null,
+              "parent": "header",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 52,
+              "strokeWidth": 2
+            },
+            {
+              "id": "lead_delivery",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 280,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "提交已验证草稿",
+              "align": "start",
+              "width": 230,
+              "height": 0,
+              "member": null,
+              "parent": "lead",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 24,
+              "strokeWidth": 2
+            },
+            {
+              "id": "patron_delivery",
+              "fill": "#BFD9FF",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 87,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "接收可玩草稿",
+              "align": "start",
+              "width": 220,
+              "height": 0,
+              "member": null,
+              "parent": "patron",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 24,
+              "strokeWidth": 2
+            },
+            {
+              "id": "draft_capsule",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 265,
+                "y": 360,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "capsule_halo",
+              "fill": "none",
+              "kind": "path",
+              "path": "M -8 20 Q -8 -8 24 -8 H 153 Q 180 -8 180 20 Q 180 48 153 48 H 24 Q -8 48 -8 20 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "draft_capsule",
+              "radius": 0,
+              "stroke": "#5276A3",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "capsule_body",
+              "fill": "#FFD166",
+              "kind": "path",
+              "path": "M 0 20 Q 0 0 22 0 H 150 Q 172 0 172 20 Q 172 40 150 40 H 22 Q 0 40 0 20 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "draft_capsule",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "capsule_label",
+              "fill": "#07152E",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 38,
+                "y": 6,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "可玩草稿",
+              "align": "start",
+              "width": 120,
+              "height": 0,
+              "member": null,
+              "parent": "draft_capsule",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "700",
+              "fontSize": 24,
+              "strokeWidth": 2
+            },
+            {
+              "id": "capsule_light",
+              "fill": "#FF934D",
+              "kind": "path",
+              "path": "M 18 12 L 26 20 L 18 28 L 10 20 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "draft_capsule",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "dock_link",
+              "fill": "none",
+              "kind": "path",
+              "path": "M 265 380 C 259 446 234 430 204 458",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "#5276A3",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 3
+            },
+            {
+              "id": "receive_mark",
+              "fill": "#FFD166",
+              "kind": "path",
+              "path": "M 115 14 L 123 22 L 140 4 L 145 9 L 123 32 L 110 19 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "patron",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "restart_caption",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "screen",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "restart_back",
+              "fill": "#07152E",
+              "kind": "path",
+              "path": "M 14 140 H 498 Q 508 140 508 150 V 180 Q 508 190 498 190 H 14 Q 4 190 4 180 V 150 Q 4 140 14 140 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "restart_caption",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 0
+            },
+            {
+              "id": "restart_line",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 27,
+                "y": 150,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "点击舞台「重新开始」可再飞一次",
+              "align": "start",
+              "width": 455,
+              "height": 0,
+              "member": null,
+              "parent": "restart_caption",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 25,
+              "strokeWidth": 2
+            },
+            {
+              "id": "try_caption",
+              "fill": "none",
+              "kind": "group",
+              "path": "",
+              "pose": {
+                "x": 236,
+                "y": 586,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 0,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": null,
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 2
+            },
+            {
+              "id": "try_back",
+              "fill": "#07152E",
+              "kind": "path",
+              "path": "M 12 0 H 674 Q 686 0 686 12 V 52 Q 686 64 674 64 H 12 Q 0 64 0 52 V 12 Q 0 0 12 0 Z",
+              "pose": {
+                "x": 0,
+                "y": 0,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "",
+              "align": "start",
+              "width": 0,
+              "height": 0,
+              "member": null,
+              "parent": "try_caption",
+              "radius": 0,
+              "stroke": "#5276A3",
+              "weight": "600",
+              "fontSize": 36,
+              "strokeWidth": 1
+            },
+            {
+              "id": "try_line",
+              "fill": "#FFF2D8",
+              "kind": "text",
+              "path": "",
+              "pose": {
+                "x": 24,
+                "y": 17,
+                "draw": 1,
+                "scale": 1,
+                "opacity": 1,
+                "rotation": 0
+              },
+              "text": "试玩：按回车，再按住 → 约 1.7 秒触碰金星",
+              "align": "start",
+              "width": 638,
+              "height": 0,
+              "member": null,
+              "parent": "try_caption",
+              "radius": 0,
+              "stroke": "none",
+              "weight": "600",
+              "fontSize": 26,
+              "strokeWidth": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "events": {
+    "events": [
+      {
+        "seq": 598,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "job_accepted",
+        "summary": "任务已进入队列",
+        "createdAt": "2026-12-09T06:43:58.409Z"
+      },
+      {
+        "seq": 599,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "stage_started",
+        "stage": "ingesting",
+        "summary": "正在读取对话与附件",
+        "createdAt": "2026-12-09T06:43:58.606Z"
+      },
+      {
+        "seq": 600,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "stage_started",
+        "stage": "planning",
+        "summary": "主创正在理解目标并安排协作",
+        "createdAt": "2026-12-09T06:43:58.906Z"
+      },
+      {
+        "seq": 601,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_handoff",
+        "stage": "planning",
+        "summary": "创作请求",
+        "payload": {
+          "to": "coordinator",
+          "from": "creator",
+          "detail": "只将胜利提示改为「星灯送达，继续探索！」，保留当前游戏的玩法、操作、素材和配色。请使用正常操作验证得分、胜利与重新开始。",
+          "artifact": "创作请求"
+        },
+        "createdAt": "2026-12-09T06:43:58.924Z"
+      },
+      {
+        "seq": 602,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "1a6b8a8f-a3a5-45c5-aa85-9eaec95c51d5",
+        "kind": "agent_started",
+        "stage": "planning",
+        "summary": "coordinator 已开始",
+        "payload": {
+          "role": "coordinator",
+          "model": "gpt-6.2-sol"
+        },
+        "createdAt": "2026-12-09T06:43:58.932Z"
+      },
+      {
+        "seq": 603,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "1a6b8a8f-a3a5-45c5-aa85-9eaec95c51d5",
+        "kind": "tool_completed",
+        "stage": "planning",
+        "summary": "delegate_task 成功",
+        "payload": {
+          "code": "ok",
+          "name": "delegate_task",
+          "role": "coordinator"
+        },
+        "createdAt": "2026-12-09T06:44:04.493Z"
+      },
+      {
+        "seq": 604,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "1a6b8a8f-a3a5-45c5-aa85-9eaec95c51d5",
+        "kind": "agent_finished",
+        "stage": "planning",
+        "summary": "角色结束本轮工作",
+        "payload": {
+          "role": "coordinator",
+          "status": "succeeded"
+        },
+        "createdAt": "2026-12-09T06:44:04.498Z"
+      },
+      {
+        "seq": 605,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_spawned",
+        "stage": "planning",
+        "summary": "仅替换胜利提示",
+        "payload": {
+          "id": "agent-1",
+          "name": "仅替换胜利提示",
+          "mission": "基于 a456db97-aa44-4efe-b6b5-7969d34fbf8f，仅将胜利标题「启航成功！」替换为「星灯送达，继续探索！」；保留重开说明及其他所有内容。用正常操作验证：回车，按住右方向键约 1.7 秒后松开；点击舞台「重新开始」；再次回车并向右飞至获胜。",
+          "acceptance": "首次和重开后再次获胜均显示新提示和「分数：1」；点击重开后回到待机、飞船与金星复位且显示「分数：0」。玩法、操作、素材、配色及其他文字不变。",
+          "capability": "code",
+          "inputsFrom": []
+        },
+        "createdAt": "2026-12-09T06:44:04.505Z"
+      },
+      {
+        "seq": 606,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_handoff",
+        "stage": "planning",
+        "summary": "任务委托",
+        "payload": {
+          "to": "agent-1",
+          "from": "coordinator",
+          "detail": "基于 a456db97-aa44-4efe-b6b5-7969d34fbf8f，仅将胜利标题「启航成功！」替换为「星灯送达，继续探索！」；保留重开说明及其他所有内容。用正常操作验证：回车，按住右方向键约 1.7 秒后松开；点击舞台「重新开始」；再次回车并向右飞至获胜。",
+          "artifact": "任务委托"
+        },
+        "createdAt": "2026-12-09T06:44:04.509Z"
+      },
+      {
+        "seq": 607,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "stage_started",
+        "stage": "building",
+        "summary": "仅替换胜利提示正在制作游戏",
+        "createdAt": "2026-12-09T06:44:04.513Z"
+      },
+      {
+        "seq": 608,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "ba9bd7da-a5e4-496e-ab29-b62cb9393b18",
+        "kind": "agent_started",
+        "stage": "building",
+        "summary": "builder 已开始",
+        "payload": {
+          "role": "builder",
+          "model": "gpt-6.2-sol",
+          "agentId": "agent-1"
+        },
+        "createdAt": "2026-12-09T06:44:04.524Z"
+      },
+      {
+        "seq": 609,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "ba9bd7da-a5e4-496e-ab29-b62cb9393b18",
+        "kind": "tool_completed",
+        "stage": "building",
+        "summary": "read_file 成功",
+        "payload": {
+          "code": "ok",
+          "name": "read_file",
+          "path": "game.js",
+          "role": "builder",
+          "agentId": "agent-1"
+        },
+        "createdAt": "2026-12-09T06:44:07.050Z"
+      },
+      {
+        "seq": 610,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "ba9bd7da-a5e4-496e-ab29-b62cb9393b18",
+        "kind": "tool_completed",
+        "stage": "building",
+        "summary": "replace_in_file 成功",
+        "payload": {
+          "code": "ok",
+          "name": "replace_in_file",
+          "path": "game.js",
+          "role": "builder",
+          "agentId": "agent-1"
+        },
+        "createdAt": "2026-12-09T06:44:09.432Z"
+      },
+      {
+        "seq": 611,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "ba9bd7da-a5e4-496e-ab29-b62cb9393b18",
+        "kind": "tool_completed",
+        "stage": "building",
+        "summary": "run_static_check 成功",
+        "payload": {
+          "code": "ok",
+          "name": "run_static_check",
+          "role": "builder",
+          "agentId": "agent-1"
+        },
+        "createdAt": "2026-12-09T06:44:11.056Z"
+      },
+      {
+        "seq": 612,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "ba9bd7da-a5e4-496e-ab29-b62cb9393b18",
+        "kind": "tool_completed",
+        "stage": "building",
+        "summary": "finish_build 成功",
+        "payload": {
+          "code": "ok",
+          "name": "finish_build",
+          "role": "builder",
+          "agentId": "agent-1"
+        },
+        "createdAt": "2026-12-09T06:44:13.798Z"
+      },
+      {
+        "seq": 613,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "ba9bd7da-a5e4-496e-ab29-b62cb9393b18",
+        "kind": "agent_finished",
+        "stage": "building",
+        "summary": "角色结束本轮工作",
+        "payload": {
+          "role": "builder",
+          "status": "succeeded",
+          "agentId": "agent-1"
+        },
+        "createdAt": "2026-12-09T06:44:13.800Z"
+      },
+      {
+        "seq": 614,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "tool_completed",
+        "stage": "building",
+        "summary": "候选文件已更新",
+        "payload": {
+          "round": 0,
+          "agentId": "agent-1",
+          "changedFiles": [
+            {
+              "path": "game.js",
+              "after": "f4a81cdb388ad9b074a9337f0a063f37c34868e1a5ce634ec7842d3f15086818",
+              "before": "033e156b9a7366c12c2ca5f7ece40462bb0ebe99286c2e68ee28e62686b4856e"
+            }
+          ]
+        },
+        "createdAt": "2026-12-09T06:44:13.806Z"
+      },
+      {
+        "seq": 615,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_handoff",
+        "stage": "building",
+        "summary": "制作成果",
+        "payload": {
+          "to": "coordinator",
+          "from": "agent-1",
+          "detail": "仅将胜利标题「启航成功！」替换为「星灯送达，继续探索！」，保留重开说明和其余内容。静态检查通过；提交独立浏览器验证首次向右飞行获胜、点击「重新开始」后归零复位，以及再次获胜。",
+          "artifact": "制作成果"
+        },
+        "createdAt": "2026-12-09T06:44:13.809Z"
+      },
+      {
+        "seq": 616,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_handoff",
+        "stage": "building",
+        "summary": "游戏候选",
+        "payload": {
+          "to": "verifier",
+          "from": "agent-1",
+          "detail": "独立检查游戏文件、启动和操作。",
+          "artifact": "游戏候选"
+        },
+        "createdAt": "2026-12-09T06:44:13.811Z"
+      },
+      {
+        "seq": 617,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "stage_started",
+        "stage": "static_check",
+        "summary": "正在检查游戏文件",
+        "createdAt": "2026-12-09T06:44:13.814Z"
+      },
+      {
+        "seq": 618,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "stage_started",
+        "stage": "browser_check",
+        "summary": "正在实际试玩并截图",
+        "createdAt": "2026-12-09T06:44:13.875Z"
+      },
+      {
+        "seq": 619,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "verification_passed",
+        "stage": "browser_check",
+        "summary": "浏览器检查通过",
+        "payload": {
+          "round": 0,
+          "checks": [
+            {
+              "name": "ready",
+              "passed": true,
+              "summary": "收到匹配版本的 READY"
+            },
+            {
+              "name": "step_1",
+              "passed": true,
+              "summary": "第 1 步：按住 ArrowRight 1700 ms"
+            },
+            {
+              "name": "step_2",
+              "passed": true,
+              "summary": "第 2 步：期望胜利结算，实际胜利"
+            },
+            {
+              "name": "interaction",
+              "passed": true,
+              "summary": "按真实操作核对预期分数或胜负结果"
+            },
+            {
+              "name": "restart_ready",
+              "passed": true,
+              "summary": "重新加载收到新实例的 READY"
+            },
+            {
+              "name": "restart_reset",
+              "passed": true,
+              "summary": "重开后的分数与首局初始值一致，结算状态已清空"
+            },
+            {
+              "name": "restart_step_1",
+              "passed": true,
+              "summary": "重开后 · 第 1 步：按住 ArrowRight 1700 ms"
+            },
+            {
+              "name": "restart_step_2",
+              "passed": true,
+              "summary": "重开后 · 第 2 步：期望胜利结算，实际胜利"
+            },
+            {
+              "name": "restart",
+              "passed": true,
+              "summary": "重新开始后再次完成相同试玩路径"
+            }
+          ],
+          "errors": [],
+          "evidence": [
+            {
+              "id": "round-0-first.png",
+              "label": "进入游戏时"
+            },
+            {
+              "id": "round-0-after.png",
+              "label": "操作之后"
+            }
+          ],
+          "candidateHash": "325bb6bc3a26cc58fd811782bbcc79fa32960aba73ae5c122c4479e4a1f5bde4"
+        },
+        "createdAt": "2026-12-09T06:44:21.880Z"
+      },
+      {
+        "seq": 620,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_handoff",
+        "stage": "browser_check",
+        "summary": "试玩结果",
+        "payload": {
+          "to": "coordinator",
+          "from": "verifier",
+          "detail": "启动、试玩结果与重新开始检查通过，可以结合实际画面委托审查。",
+          "artifact": "试玩结果",
+          "evidence": [
+            {
+              "id": "round-0-first.png",
+              "label": "进入游戏时"
+            },
+            {
+              "id": "round-0-after.png",
+              "label": "操作之后"
+            }
+          ]
+        },
+        "createdAt": "2026-12-09T06:44:21.885Z"
+      },
+      {
+        "seq": 621,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "33a5579c-6c17-436c-8e60-c536091f67b9",
+        "kind": "agent_started",
+        "stage": "browser_check",
+        "summary": "coordinator 已开始",
+        "payload": {
+          "role": "coordinator",
+          "model": "gpt-6.2-sol"
+        },
+        "createdAt": "2026-12-09T06:44:21.896Z"
+      },
+      {
+        "seq": 622,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "33a5579c-6c17-436c-8e60-c536091f67b9",
+        "kind": "tool_completed",
+        "stage": "browser_check",
+        "summary": "delegate_task 成功",
+        "payload": {
+          "code": "ok",
+          "name": "delegate_task",
+          "role": "coordinator"
+        },
+        "createdAt": "2026-12-09T06:44:26.733Z"
+      },
+      {
+        "seq": 623,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "33a5579c-6c17-436c-8e60-c536091f67b9",
+        "kind": "agent_finished",
+        "stage": "browser_check",
+        "summary": "角色结束本轮工作",
+        "payload": {
+          "role": "coordinator",
+          "status": "succeeded"
+        },
+        "createdAt": "2026-12-09T06:44:26.735Z"
+      },
+      {
+        "seq": 624,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_spawned",
+        "stage": "browser_check",
+        "summary": "复核胜利提示截图",
+        "payload": {
+          "id": "agent-2",
+          "name": "复核胜利提示截图",
+          "mission": "检查当前版本的起始和操作后截图：确认胜利标题为「星灯送达，继续探索！」，并检查分数、重新开始说明与既有深蓝星空、暖橙飞船、金星画面有无可见异常。仅审查截图，未展示的状态记为覆盖备注。",
+          "acceptance": "若截图展示胜利态，新标题完整清晰、无裁切或遮挡，显示「分数：1」且重开说明仍在；起始截图显示「分数：0」，可见素材与配色无明显异常。明确指出未展示而无法核对的状态。",
+          "capability": "review",
+          "inputsFrom": [
+            "agent-1"
+          ]
+        },
+        "createdAt": "2026-12-09T06:44:26.739Z"
+      },
+      {
+        "seq": 625,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_handoff",
+        "stage": "browser_check",
+        "summary": "任务委托",
+        "payload": {
+          "to": "agent-2",
+          "from": "coordinator",
+          "detail": "检查当前版本的起始和操作后截图：确认胜利标题为「星灯送达，继续探索！」，并检查分数、重新开始说明与既有深蓝星空、暖橙飞船、金星画面有无可见异常。仅审查截图，未展示的状态记为覆盖备注。",
+          "artifact": "任务委托"
+        },
+        "createdAt": "2026-12-09T06:44:26.742Z"
+      },
+      {
+        "seq": 626,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_handoff",
+        "stage": "browser_check",
+        "summary": "前序成果",
+        "payload": {
+          "to": "agent-2",
+          "from": "agent-1",
+          "detail": "仅将胜利标题「启航成功！」替换为「星灯送达，继续探索！」，保留重开说明和其余内容。静态检查通过；提交独立浏览器验证首次向右飞行获胜、点击「重新开始」后归零复位，以及再次获胜。",
+          "artifact": "前序成果"
+        },
+        "createdAt": "2026-12-09T06:44:26.745Z"
+      },
+      {
+        "seq": 627,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_handoff",
+        "stage": "browser_check",
+        "summary": "试玩截图",
+        "payload": {
+          "to": "agent-2",
+          "from": "verifier",
+          "detail": "检查首帧、试玩结果画面与实际操作断言。",
+          "artifact": "试玩截图",
+          "evidence": [
+            {
+              "id": "round-0-first.png",
+              "label": "进入游戏时"
+            },
+            {
+              "id": "round-0-after.png",
+              "label": "操作之后"
+            }
+          ]
+        },
+        "createdAt": "2026-12-09T06:44:26.749Z"
+      },
+      {
+        "seq": 628,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "stage_started",
+        "stage": "visual_review",
+        "summary": "复核胜利提示截图正在查看试玩画面",
+        "createdAt": "2026-12-09T06:44:26.751Z"
+      },
+      {
+        "seq": 629,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "417b0f6a-7d4b-4cce-91d9-e72f426e3475",
+        "kind": "agent_started",
+        "stage": "visual_review",
+        "summary": "visual_critic 已开始",
+        "payload": {
+          "role": "visual_critic",
+          "model": "gpt-6.2-sol",
+          "agentId": "agent-2"
+        },
+        "createdAt": "2026-12-09T06:44:26.759Z"
+      },
+      {
+        "seq": 630,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "417b0f6a-7d4b-4cce-91d9-e72f426e3475",
+        "kind": "tool_completed",
+        "stage": "visual_review",
+        "summary": "submit_visual_review 成功",
+        "payload": {
+          "code": "ok",
+          "name": "submit_visual_review",
+          "role": "visual_critic",
+          "agentId": "agent-2"
+        },
+        "createdAt": "2026-12-09T06:44:34.927Z"
+      },
+      {
+        "seq": 631,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "417b0f6a-7d4b-4cce-91d9-e72f426e3475",
+        "kind": "agent_finished",
+        "stage": "visual_review",
+        "summary": "角色结束本轮工作",
+        "payload": {
+          "role": "visual_critic",
+          "status": "succeeded",
+          "agentId": "agent-2"
+        },
+        "createdAt": "2026-12-09T06:44:34.931Z"
+      },
+      {
+        "seq": 632,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "visual_reviewed",
+        "stage": "visual_review",
+        "summary": "起始截图显示「分数：0」，深蓝星空、左侧暖橙飞船和右侧金星显示正常。操作后截图进入胜利态，「星灯送达，继续探索！」完整清晰，未裁切或遮挡；右上角与结算面板均显示「分数：1」，重开说明完整保留，金星按设计变为金色光环。",
+        "payload": {
+          "round": 0,
+          "passed": true,
+          "agentId": "agent-2"
+        },
+        "createdAt": "2026-12-09T06:44:34.947Z"
+      },
+      {
+        "seq": 633,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_handoff",
+        "stage": "visual_review",
+        "summary": "画面检查结论",
+        "payload": {
+          "to": "coordinator",
+          "from": "agent-2",
+          "detail": "起始截图显示「分数：0」，深蓝星空、左侧暖橙飞船和右侧金星显示正常。操作后截图进入胜利态，「星灯送达，继续探索！」完整清晰，未裁切或遮挡；右上角与结算面板均显示「分数：1」，重开说明完整保留，金星按设计变为金色光环。",
+          "artifact": "画面检查结论"
+        },
+        "createdAt": "2026-12-09T06:44:34.958Z"
+      },
+      {
+        "seq": 634,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "4d15d91f-d428-4071-addc-332f719d0d34",
+        "kind": "agent_started",
+        "stage": "visual_review",
+        "summary": "coordinator 已开始",
+        "payload": {
+          "role": "coordinator",
+          "model": "gpt-6.2-sol"
+        },
+        "createdAt": "2026-12-09T06:44:34.982Z"
+      },
+      {
+        "seq": 635,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "4d15d91f-d428-4071-addc-332f719d0d34",
+        "kind": "tool_completed",
+        "stage": "visual_review",
+        "summary": "deliver_draft 成功",
+        "payload": {
+          "code": "ok",
+          "name": "deliver_draft",
+          "role": "coordinator"
+        },
+        "createdAt": "2026-12-09T06:44:38.331Z"
+      },
+      {
+        "seq": 636,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "runId": "4d15d91f-d428-4071-addc-332f719d0d34",
+        "kind": "agent_finished",
+        "stage": "visual_review",
+        "summary": "角色结束本轮工作",
+        "payload": {
+          "role": "coordinator",
+          "status": "succeeded"
+        },
+        "createdAt": "2026-12-09T06:44:38.335Z"
+      },
+      {
+        "seq": 637,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "stage_started",
+        "stage": "uploading",
+        "summary": "正在保存经过验证的草稿",
+        "createdAt": "2026-12-09T06:44:38.341Z"
+      },
+      {
+        "seq": 638,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "stage_started",
+        "stage": "finalizing",
+        "summary": "正在确认对象完整性并提交草稿",
+        "createdAt": "2026-12-09T06:44:38.571Z"
+      },
+      {
+        "seq": 639,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "artifact_committed",
+        "stage": "finalizing",
+        "summary": "对象版本已确认完整",
+        "payload": {
+          "versionId": "245148ad-34a4-49e6-90d1-dc805fe29605",
+          "manifestSha256": "5307c0385a1ee067f69b145afec0be423a5436a8864e83ca1e923d305de6fd79"
+        },
+        "createdAt": "2026-12-09T06:44:38.575Z"
+      },
+      {
+        "seq": 640,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "crew_handoff",
+        "stage": "finalizing",
+        "summary": "可玩草稿",
+        "payload": {
+          "to": "creator",
+          "from": "coordinator",
+          "detail": "《星灯启航》仅将胜利提示改为「星灯送达，继续探索！」，玩法、操作、素材和配色不变。按回车开始，按住右方向键约 1.7 秒触碰金星。已验证触星获胜并得 1 分，重新开始后分数归零，再飞一次仍可获胜并得 1 分。",
+          "artifact": "可玩草稿"
+        },
+        "createdAt": "2026-12-09T06:44:38.575Z"
+      },
+      {
+        "seq": 641,
+        "jobId": "880755bc-8032-43f3-bb52-82da231d8ab6",
+        "kind": "job_succeeded",
+        "stage": "finalizing",
+        "summary": "草稿已通过验证，可以试玩",
+        "payload": {
+          "versionId": "245148ad-34a4-49e6-90d1-dc805fe29605"
+        },
+        "createdAt": "2026-12-09T06:44:38.575Z"
+      }
+    ],
+    "nextAfterSeq": 641
+  }
+}

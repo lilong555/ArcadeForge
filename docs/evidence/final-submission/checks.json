@@ -1,0 +1,58 @@
+{
+  "sourceCommit": "ff31622ff1c8a25ef717888fae77cfd0b7e41253",
+  "counts": {
+    "unit": 22,
+    "e2e": 17,
+    "verifier": 9,
+    "databaseIncludingParent": 20,
+    "worker": 2,
+    "cleanCheckoutE2e": 17
+  },
+  "checks": [
+    {
+      "command": "pnpm lint",
+      "exitCode": 0,
+      "output": "lint.txt"
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "output": "typecheck.txt"
+    },
+    {
+      "command": "pnpm test",
+      "exitCode": 0,
+      "output": "test.txt"
+    },
+    {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "output": "build.txt"
+    },
+    {
+      "command": "pnpm test:e2e",
+      "exitCode": 0,
+      "output": "e2e.txt"
+    },
+    {
+      "command": "docker compose exec -T api node --test tests/integration/history.test.mjs tests/integration/oauth.test.mjs",
+      "exitCode": 0,
+      "output": "integration.txt"
+    },
+    {
+      "command": "docker compose exec -T verifier node --test tests/verifier/film.test.mjs tests/verifier/gameplay.test.mjs",
+      "exitCode": 0,
+      "output": "verifier.txt"
+    },
+    {
+      "command": "docker compose -p arcadeforge_submission exec -T worker node --test tests/worker/film.test.mjs",
+      "exitCode": 0,
+      "output": "worker-fixed.txt"
+    },
+    {
+      "command": "PLAYWRIGHT_BASE_URL=http://localhost:3029 pnpm test:e2e",
+      "exitCode": 0,
+      "output": "cold-e2e.txt"
+    }
+  ]
+}

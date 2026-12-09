@@ -78,3 +78,5 @@
 最终交付统一入口为 [arcade.liyinlong.me/delivery](https://arcade.liyinlong.me/delivery/)，源码仓库为 [lilong555/ArcadeForge](https://github.com/lilong555/ArcadeForge)。[最终提交说明](../templates/submission.md) 汇总固定版本、视频、示例来源、真实生成与迭代、自动修复、验收结果、人工反馈和贡献口径。GitHub OAuth 已完成真实授权；用户确认《月壤温室》的鼠标和 Enter 重开正常。[人工记录](evidence/delivery/manual-review.json)
 
 创作影片的作者指导保存在 `apps/worker/design/crew-film.md`，参考 frontend-design 与 HyperFrames 并适配 SVG 数据契约。生产请求保存指导内容摘要，独立浏览器测量提供有界修正反馈。影片以真实分工、任务委托、成果交接和检查反馈为主线，游戏主题提供视觉语言；角色、工作道具、布局和动作由真实模型制作。真实事件重放、截图审阅、浏览器与生命周期测试见 [影片设计验收](evidence/film-design/validation.json)。
+
+固定提交版本为 `delivery-v2`，提交入口使用该标签对应的源码、提交说明和证据。完整演示为 230.04 秒，保留多模态生成、显式发布、迭代、重开及自动修复证据，并加入真实线上任务 `880755bc-8032-43f3-bb52-82da231d8ab6` 的分工协作影片与成员详情。公开提交材料与评审创作凭据分别交付。[最终复核](evidence/final-submission/checks.json) · [线上任务](evidence/final-submission/live.json)
