@@ -37,3 +37,15 @@ test('浏览器审片发现低对比、持续重叠、遮挡和越界，后续�
   assert.ok((await reviewFilm([covered], sandbox)).issues.some(issue => issue.code === 'text_obscured'));
   assert.equal((await reviewFilm([scene()], sandbox)).passed, true);
 });
+
+test('分工审片要求真实成员形体与姓名可见，并遵守出现事件时刻', async () => {
+  const film = scene(); film.elements[0].member = 'coordinator';
+  const cast = [{ id: 'coordinator', name: '主创', bornSeq: 0 }];
+  assert.equal((await reviewFilm([film], sandbox, undefined, cast)).passed, true);
+  const missing = [...cast, { id: 'agent-1', name: '手感优化', bornSeq: 1 }];
+  assert.ok((await reviewFilm([film], sandbox, undefined, missing)).issues.some(issue => issue.code === 'participant_missing' && issue.ids[0] === 'agent-1'));
+  const hidden = scene(); hidden.elements[0].member = 'agent-1'; hidden.elements[3].text = '手感优化';
+  assert.ok((await reviewFilm([hidden], sandbox, undefined, [{ id: 'agent-1', name: '手感优化', bornSeq: 2 }])).issues.some(issue => issue.code === 'participant_missing'));
+  hidden.cues[0].seq = 2;
+  assert.equal((await reviewFilm([hidden], sandbox, undefined, [{ id: 'agent-1', name: '手感优化', bornSeq: 2 }])).passed, true);
+});

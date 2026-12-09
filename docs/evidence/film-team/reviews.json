@@ -1,0 +1,26 @@
+[
+  {
+    "passed": true,
+    "durationMs": 296,
+    "samples": 6,
+    "issues": []
+  },
+  {
+    "passed": true,
+    "durationMs": 251,
+    "samples": 6,
+    "issues": []
+  },
+  {
+    "passed": true,
+    "durationMs": 270,
+    "samples": 6,
+    "issues": []
+  },
+  {
+    "passed": true,
+    "durationMs": 278,
+    "samples": 6,
+    "issues": []
+  }
+]

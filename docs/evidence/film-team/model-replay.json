@@ -1,0 +1,3897 @@
+{
+  "sourceJobId": "67c2c442-2ad2-41b1-a3ab-6e39dccdccd4",
+  "type": "real model and source events replayed in isolated database metadata",
+  "measurements": [
+    {
+      "batch": 0,
+      "events": 1,
+      "elapsedMs": 38176,
+      "error": null,
+      "cursor": "547"
+    },
+    {
+      "batch": 1,
+      "events": 27,
+      "elapsedMs": 84798,
+      "error": null,
+      "cursor": "574"
+    },
+    {
+      "batch": 2,
+      "events": 11,
+      "elapsedMs": 45023,
+      "error": "model_request_timeout",
+      "cursor": "574"
+    },
+    {
+      "batch": 0,
+      "events": 11,
+      "elapsedMs": 128458,
+      "error": null,
+      "cursor": "585"
+    },
+    {
+      "batch": 1,
+      "events": 12,
+      "elapsedMs": 36831,
+      "error": null,
+      "cursor": "597"
+    }
+  ],
+  "clips": [
+    {
+      "id": "1",
+      "sourceSeq": "547",
+      "start": 0,
+      "clip": {
+        "cues": [
+          {
+            "at": 0.08,
+            "seq": 547
+          }
+        ],
+        "title": "主创收到手感优化需求",
+        "design": {
+          "ink": "#F4F7FF",
+          "accent": "#73E5DC",
+          "treatment": "主创负责分派任务与汇总交付；本段只展示收到「优化手感」需求，把需求单拉到暮色屋顶预览台前，尚未分派。",
+          "background": "#111730"
+        },
+        "tracks": [
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.12,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "title",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.18,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "bench",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.19,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "lead",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.22,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "preview",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.25,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "ticket",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 468
+              },
+              {
+                "at": 0.1,
+                "ease": "power2.inOut",
+                "value": 468
+              },
+              {
+                "at": 0.86,
+                "ease": "power2.inOut",
+                "value": 317
+              },
+              {
+                "at": 1.18,
+                "ease": "power2.inOut",
+                "value": 332
+              }
+            ],
+            "target": "ticket",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 332
+              },
+              {
+                "at": 0.1,
+                "ease": "power2.inOut",
+                "value": 332
+              },
+              {
+                "at": 0.86,
+                "ease": "power2.inOut",
+                "value": 342
+              },
+              {
+                "at": 1.18,
+                "ease": "power2.inOut",
+                "value": 350
+              }
+            ],
+            "target": "ticket",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.25,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.86,
+                "ease": "power2.inOut",
+                "value": 9
+              },
+              {
+                "at": 1.18,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "lead_head",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.25,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.86,
+                "ease": "power2.inOut",
+                "value": 9
+              },
+              {
+                "at": 1.18,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "lead_eyes",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.8,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 1.24,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "status",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 1.25,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 1.65,
+                "ease": "sine.inOut",
+                "value": -3
+              },
+              {
+                "at": 2.05,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "ticket",
+            "property": "rotation"
+          }
+        ],
+        "duration": 4,
+        "elements": [
+          {
+            "id": "title",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 85,
+              "y": 58,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "优化跳跃手感",
+            "align": "start",
+            "width": 650,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 56,
+            "strokeWidth": 2
+          },
+          {
+            "id": "bench",
+            "fill": "#23345C",
+            "kind": "path",
+            "path": "M0 0 H830 L790 52 H40 Z M40 58 H790 V90 H40 Z",
+            "pose": {
+              "x": 85,
+              "y": 511,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "lead",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 116,
+              "y": 195,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": "coordinator",
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "lead_coat",
+            "fill": "#394F7A",
+            "kind": "path",
+            "path": "M12 178 V130 Q14 103 49 101 H104 Q141 106 144 135 V178 Z M130 130 Q145 119 165 133 L202 158 L190 178 L137 156 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "lead",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "lead_head",
+            "fill": "#73E5DC",
+            "kind": "path",
+            "path": "M36 39 Q36 19 60 19 H98 Q120 19 120 44 V75 Q119 100 97 103 H60 Q36 102 36 78 Z M183 157 Q198 155 209 166 Q218 178 204 184 H188 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "lead",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "lead_eyes",
+            "fill": "#111730",
+            "kind": "path",
+            "path": "M65 55 H76 V70 H65 Z M93 55 H104 V70 H93 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "lead",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "lead_scarf",
+            "fill": "#FF826D",
+            "kind": "path",
+            "path": "M36 100 L122 98 L116 114 H81 L57 147 L41 140 L60 113 H36 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "lead",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "lead_label",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 210,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "主创",
+            "align": "start",
+            "width": 175,
+            "height": 0,
+            "member": null,
+            "parent": "lead",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 38,
+            "strokeWidth": 2
+          },
+          {
+            "id": "lead_role",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 269,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "分派任务、汇总交付",
+            "align": "start",
+            "width": 325,
+            "height": 0,
+            "member": null,
+            "parent": "lead",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "400",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "preview",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 510,
+              "y": 184,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "monitor",
+            "fill": "#23345C",
+            "kind": "path",
+            "path": "M0 16 Q0 0 16 0 H372 Q388 0 388 16 V244 Q388 260 372 260 H16 Q0 260 0 244 Z M168 258 H220 V307 H168 Z M133 306 H255 V326 H133 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "preview",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "glass",
+            "fill": "#111730",
+            "kind": "path",
+            "path": "M15 19 H373 V230 H15 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "preview",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "skyline",
+            "fill": "#394F7A",
+            "kind": "path",
+            "path": "M15 199 V155 H49 V110 H96 V152 H132 V126 H174 V169 H230 V140 H265 V121 H315 V158 H348 V136 H373 V199 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "preview",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "roof",
+            "fill": "none",
+            "kind": "path",
+            "path": "M15 199 H373",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "preview",
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 3
+          },
+          {
+            "id": "runner",
+            "fill": "#73E5DC",
+            "kind": "path",
+            "path": "M76 199 V170 Q76 164 82 164 H102 Q108 164 108 170 V199 Z M76 174 L60 171 V180 L76 184 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "preview",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "barrier",
+            "fill": "#FF826D",
+            "kind": "path",
+            "path": "M243 199 V170 H271 V199 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "preview",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "star",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M257 104 L262 117 L276 118 L265 127 L269 141 L257 133 L245 141 L249 127 L238 118 L252 117 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "preview",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "ticket",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 468,
+              "y": 332,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "ticket_paper",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M8 0 H167 Q175 0 175 8 V49 Q175 57 167 57 H8 Q0 57 0 49 V8 Q0 0 8 0 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "ticket",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "ticket_text",
+            "fill": "#111730",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 22,
+              "y": 10,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "手感优化",
+            "align": "start",
+            "width": 140,
+            "height": 0,
+            "member": null,
+            "parent": "ticket",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 28,
+            "strokeWidth": 2
+          },
+          {
+            "id": "status",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 86,
+              "y": 616,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "需求已入队，等待分派",
+            "align": "start",
+            "width": 610,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 32,
+            "strokeWidth": 2
+          }
+        ]
+      },
+      "request": {
+        "model": "gpt-6.2-sol",
+        "format": "compact-v3",
+        "records": [
+          {
+            "status": 200,
+            "tokens": 5824,
+            "sequence": 1,
+            "requestId": "dec5c1ac-3078-425a-9485-ac4da73bdcce",
+            "durationMs": 37528
+          }
+        ],
+        "reviews": [
+          {
+            "issues": [],
+            "passed": true,
+            "samples": 6,
+            "durationMs": 572
+          }
+        ],
+        "designGuide": "f7268dba0134596cb69040a0aca17d979579b21e19190a17178237c78f0d6de0",
+        "sourceEvents": 1,
+        "contextEvents": 1,
+        "requiredMembers": [
+          {
+            "id": "coordinator",
+            "name": "主创",
+            "bornSeq": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "sourceSeq": "574",
+      "start": 4,
+      "clip": {
+        "cues": [
+          {
+            "at": 0.01,
+            "seq": 548
+          },
+          {
+            "at": 0.65,
+            "seq": 555
+          },
+          {
+            "at": 5.2,
+            "seq": 572
+          },
+          {
+            "at": 6.3,
+            "seq": 574
+          }
+        ],
+        "title": "从跳跃调校到独立试玩",
+        "tracks": [
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.01,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.55,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "status",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 116
+              },
+              {
+                "at": 0.04,
+                "ease": "power2.inOut",
+                "value": 116
+              },
+              {
+                "at": 0.6,
+                "ease": "power2.inOut",
+                "value": 231
+              }
+            ],
+            "target": "lead",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.04,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.65,
+                "ease": "power2.inOut",
+                "value": 0.76
+              }
+            ],
+            "target": "lead",
+            "property": "scale"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.05,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.65,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "preview",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.24,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.72,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 7.95,
+                "ease": "power2.inOut",
+                "value": 1
+              }
+            ],
+            "target": "requester",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.65,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 1.05,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "tuner",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 332
+              },
+              {
+                "at": 0.65,
+                "ease": "power2.inOut",
+                "value": 332
+              },
+              {
+                "at": 1.36,
+                "ease": "power2.inOut",
+                "value": 500
+              }
+            ],
+            "target": "ticket",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 350
+              },
+              {
+                "at": 0.06,
+                "ease": "power2.inOut",
+                "value": 350
+              },
+              {
+                "at": 0.62,
+                "ease": "power2.inOut",
+                "value": 471
+              },
+              {
+                "at": 1.36,
+                "ease": "power2.inOut",
+                "value": 461
+              }
+            ],
+            "target": "ticket",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.28,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.53,
+                "ease": "power3.out",
+                "value": 0
+              }
+            ],
+            "target": "ticket",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.65,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 1.08,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 2.25,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 2.55,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "assignment",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 2.55,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 2.86,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 5.14,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 5.42,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "tuning_note",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 2.53,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 2.86,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "candidate",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 482
+              },
+              {
+                "at": 2.65,
+                "ease": "power2.inOut",
+                "value": 482
+              },
+              {
+                "at": 3.14,
+                "ease": "power2.inOut",
+                "value": 438
+              },
+              {
+                "at": 3.62,
+                "ease": "power2.inOut",
+                "value": 482
+              },
+              {
+                "at": 5.2,
+                "ease": "power2.inOut",
+                "value": 482
+              },
+              {
+                "at": 5.57,
+                "ease": "power2.inOut",
+                "value": 420
+              },
+              {
+                "at": 6.05,
+                "ease": "power2.inOut",
+                "value": 466
+              }
+            ],
+            "target": "candidate",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 500
+              },
+              {
+                "at": 4.4,
+                "ease": "power2.inOut",
+                "value": 500
+              },
+              {
+                "at": 5.17,
+                "ease": "power2.inOut",
+                "value": 260
+              },
+              {
+                "at": 5.22,
+                "ease": "power2.inOut",
+                "value": 260
+              },
+              {
+                "at": 6.05,
+                "ease": "power2.inOut",
+                "value": 757
+              }
+            ],
+            "target": "candidate",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 1
+              },
+              {
+                "at": 2.65,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 3.62,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "candidate_arc",
+            "property": "draw"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 5.2,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 5.63,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "tester",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 170
+              },
+              {
+                "at": 5.2,
+                "ease": "power2.inOut",
+                "value": 185
+              },
+              {
+                "at": 5.85,
+                "ease": "power2.inOut",
+                "value": 170
+              }
+            ],
+            "target": "tester",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 6.3,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 6.59,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "testing_note",
+            "property": "opacity"
+          }
+        ],
+        "duration": 8,
+        "elements": [
+          {
+            "id": "requester",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 75,
+              "y": 170,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": "creator",
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "requester_face",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M8 75 Q8 21 61 21 Q114 21 114 75 V99 H8 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "requester",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "requester_eyes",
+            "fill": "#111730",
+            "kind": "path",
+            "path": "M36 60 h10 v14 h-10 Z M73 60 h10 v14 h-10 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "requester",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "requester_name",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 123,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "你",
+            "align": "start",
+            "width": 130,
+            "height": 0,
+            "member": null,
+            "parent": "requester",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "requester_role",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 174,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "提需求",
+            "align": "start",
+            "width": 130,
+            "height": 0,
+            "member": null,
+            "parent": "requester",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "400",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "tuner",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 500,
+              "y": 170,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": "agent-1",
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "tuner_body",
+            "fill": "#394F7A",
+            "kind": "path",
+            "path": "M8 105 Q14 76 45 76 H90 Q119 76 126 105 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "tuner",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "tuner_face",
+            "fill": "#73E5DC",
+            "kind": "path",
+            "path": "M24 40 Q24 19 45 19 H90 Q111 19 111 40 V69 Q111 86 90 86 H45 Q24 86 24 69 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "tuner",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "tuner_visor",
+            "fill": "#111730",
+            "kind": "path",
+            "path": "M35 43 H100 V64 H35 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "tuner",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "tuner_name",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 123,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "跳跃手感优化",
+            "align": "start",
+            "width": 224,
+            "height": 0,
+            "member": null,
+            "parent": "tuner",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "tuner_role",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 174,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "调校输入与反馈",
+            "align": "start",
+            "width": 230,
+            "height": 0,
+            "member": null,
+            "parent": "tuner",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "400",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "tester",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 757,
+              "y": 170,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": "verifier",
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "tester_face",
+            "fill": "#FF826D",
+            "kind": "path",
+            "path": "M13 64 Q13 20 66 20 Q119 20 119 64 V103 H13 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "tester",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "tester_glasses",
+            "fill": "#111730",
+            "kind": "path",
+            "path": "M24 49 H107 V70 H24 Z M35 76 H96 V83 H35 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "tester",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "tester_name",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 123,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "试玩测试",
+            "align": "start",
+            "width": 155,
+            "height": 0,
+            "member": null,
+            "parent": "tester",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "tester_role",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 174,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "试操作与重开",
+            "align": "start",
+            "width": 193,
+            "height": 0,
+            "member": null,
+            "parent": "tester",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "400",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "assignment",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 86,
+              "y": 605,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "主创委托：让落地前的按键也能接上起跳",
+            "align": "start",
+            "width": 820,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "tuning_note",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 86,
+              "y": 605,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "约 90 ms 输入缓冲 · 接地即用，只触发一次",
+            "align": "start",
+            "width": 820,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "testing_note",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 86,
+              "y": 605,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "候选版已交给试玩测试，正在浏览器中检查",
+            "align": "start",
+            "width": 820,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "candidate",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 500,
+              "y": 482,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "candidate_frame",
+            "fill": "#23345C",
+            "kind": "path",
+            "path": "M0 0 H154 Q165 0 165 11 V74 Q165 85 154 85 H11 Q0 85 0 74 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "candidate",
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "candidate_star",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M112 18 l4 9 10 1 -8 7 2 10 -8 -5 -9 5 2 -10 -7 -7 10 -1 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "candidate",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "candidate_arc",
+            "fill": "none",
+            "kind": "path",
+            "path": "M18 64 Q58 -10 99 64 H143",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "candidate",
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 3
+          }
+        ]
+      },
+      "request": {
+        "model": "gpt-6.2-sol",
+        "format": "compact-v3",
+        "records": [
+          {
+            "status": 200,
+            "tokens": 9042,
+            "sequence": 2,
+            "requestId": "fa361041-ae2f-47e8-85fa-e08e45d90303",
+            "durationMs": 41548
+          },
+          {
+            "status": 200,
+            "tokens": 11161,
+            "sequence": 3,
+            "requestId": "11b2f84f-faf8-412c-9813-f7162c66a641",
+            "durationMs": 42265
+          }
+        ],
+        "reviews": [
+          {
+            "issues": [
+              {
+                "ids": [
+                  "creator"
+                ],
+                "code": "participant_missing",
+                "detail": "清楚展示 你 的角色、真实姓名和负责事项；关联 member，文字置于该 group 内，至少停留约一秒，并让 cue 到达其出现事件 0"
+              }
+            ],
+            "passed": false,
+            "samples": 6,
+            "durationMs": 337
+          },
+          {
+            "issues": [],
+            "passed": true,
+            "samples": 6,
+            "durationMs": 540
+          }
+        ],
+        "designGuide": "f7268dba0134596cb69040a0aca17d979579b21e19190a17178237c78f0d6de0",
+        "sourceEvents": 27,
+        "contextEvents": 17,
+        "requiredMembers": [
+          {
+            "id": "creator",
+            "name": "你",
+            "bornSeq": 0
+          },
+          {
+            "id": "coordinator",
+            "name": "主创",
+            "bornSeq": 0
+          },
+          {
+            "id": "agent-1",
+            "name": "跳跃手感优化",
+            "bornSeq": 554
+          },
+          {
+            "id": "verifier",
+            "name": "试玩测试",
+            "bornSeq": 572
+          }
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "sourceSeq": "585",
+      "start": 12,
+      "clip": {
+        "cues": [
+          {
+            "at": 0.08,
+            "seq": 576
+          },
+          {
+            "at": 0.9,
+            "seq": 580
+          },
+          {
+            "at": 1.5,
+            "seq": 581
+          },
+          {
+            "at": 3.6,
+            "seq": 585
+          }
+        ],
+        "title": "试玩通过，画面复核接棒",
+        "tracks": [
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.08,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.5,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "title",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.08,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.45,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "testing_note",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.5,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 1,
+                "ease": "power2.inOut",
+                "value": 1
+              }
+            ],
+            "target": "review_title",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.08,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.65,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "requester",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 231
+              },
+              {
+                "at": 0.7,
+                "ease": "power2.inOut",
+                "value": 231
+              },
+              {
+                "at": 1.4,
+                "ease": "power2.inOut",
+                "value": 85
+              }
+            ],
+            "target": "lead",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 500
+              },
+              {
+                "at": 0.7,
+                "ease": "power2.inOut",
+                "value": 500
+              },
+              {
+                "at": 1.4,
+                "ease": "power2.inOut",
+                "value": 285
+              }
+            ],
+            "target": "tuner",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 757
+              },
+              {
+                "at": 0.7,
+                "ease": "power2.inOut",
+                "value": 757
+              },
+              {
+                "at": 1.4,
+                "ease": "power2.inOut",
+                "value": 540
+              }
+            ],
+            "target": "tester",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 0.9,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 1.45,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "reviewer",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 757
+              },
+              {
+                "at": 0.08,
+                "ease": "power2.inOut",
+                "value": 757
+              },
+              {
+                "at": 0.68,
+                "ease": "power2.inOut",
+                "value": 248
+              },
+              {
+                "at": 2.45,
+                "ease": "power2.inOut",
+                "value": 248
+              },
+              {
+                "at": 3.22,
+                "ease": "power2.inOut",
+                "value": 718
+              }
+            ],
+            "target": "candidate",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 466
+              },
+              {
+                "at": 0.08,
+                "ease": "power2.inOut",
+                "value": 466
+              },
+              {
+                "at": 0.35,
+                "ease": "power2.inOut",
+                "value": 422
+              },
+              {
+                "at": 0.68,
+                "ease": "power2.inOut",
+                "value": 466
+              },
+              {
+                "at": 2.45,
+                "ease": "power2.inOut",
+                "value": 466
+              },
+              {
+                "at": 2.83,
+                "ease": "power2.inOut",
+                "value": 424
+              },
+              {
+                "at": 3.22,
+                "ease": "power2.inOut",
+                "value": 466
+              }
+            ],
+            "target": "candidate",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 3.3,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 3.6,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "candidate",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 1.42,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 1.63,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 2.26,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 2.52,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "review_task",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 270
+              },
+              {
+                "at": 1.55,
+                "ease": "power2.inOut",
+                "value": 270
+              },
+              {
+                "at": 2.23,
+                "ease": "power2.inOut",
+                "value": 754
+              }
+            ],
+            "target": "review_task",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 2.45,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 2.65,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 3.6,
+                "ease": "power2.inOut",
+                "value": 1
+              }
+            ],
+            "target": "review_pair",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 388
+              },
+              {
+                "at": 2.62,
+                "ease": "power2.inOut",
+                "value": 388
+              },
+              {
+                "at": 3.38,
+                "ease": "power2.inOut",
+                "value": 657
+              },
+              {
+                "at": 4.55,
+                "ease": "power2.inOut",
+                "value": 657
+              },
+              {
+                "at": 5.3,
+                "ease": "power2.inOut",
+                "value": 631
+              }
+            ],
+            "target": "review_pair",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 443
+              },
+              {
+                "at": 2.62,
+                "ease": "power2.inOut",
+                "value": 443
+              },
+              {
+                "at": 2.95,
+                "ease": "power2.inOut",
+                "value": 422
+              },
+              {
+                "at": 3.38,
+                "ease": "power2.inOut",
+                "value": 443
+              },
+              {
+                "at": 4.55,
+                "ease": "power2.inOut",
+                "value": 443
+              },
+              {
+                "at": 5.3,
+                "ease": "power2.inOut",
+                "value": 453
+              }
+            ],
+            "target": "review_pair",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 3.6,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 4.05,
+                "ease": "sine.inOut",
+                "value": 4
+              },
+              {
+                "at": 4.65,
+                "ease": "sine.inOut",
+                "value": -3
+              },
+              {
+                "at": 5.3,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "reviewer",
+            "property": "rotation"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 3.6,
+                "ease": "power3.out",
+                "value": 0
+              },
+              {
+                "at": 4.05,
+                "ease": "power3.out",
+                "value": 1
+              }
+            ],
+            "target": "review_caption",
+            "property": "opacity"
+          }
+        ],
+        "duration": 7,
+        "elements": [
+          {
+            "id": "review_title",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 85,
+              "y": 58,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "浏览器通过，转入画面复核",
+            "align": "start",
+            "width": 860,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 52,
+            "strokeWidth": 2
+          },
+          {
+            "id": "reviewer",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 744,
+              "y": 161,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": "agent-2",
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "review_coat",
+            "fill": "#394F7A",
+            "kind": "path",
+            "path": "M12 112 Q12 72 54 72 H83 Q113 72 117 112 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "reviewer",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "review_head",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M32 11 H87 Q99 11 99 23 V64 Q99 78 86 78 H32 Q20 78 20 64 V23 Q20 11 32 11 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "reviewer",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "review_glasses",
+            "fill": "#111730",
+            "kind": "path",
+            "path": "M27 32 H91 V53 H66 V39 H54 V53 H27 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "reviewer",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "review_name",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 128,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "跳跃反馈视觉复核",
+            "align": "start",
+            "width": 190,
+            "height": 0,
+            "member": null,
+            "parent": "reviewer",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "review_role",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 221,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "对照两张截图",
+            "align": "start",
+            "width": 200,
+            "height": 0,
+            "member": null,
+            "parent": "reviewer",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "review_task",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 270,
+              "y": 464,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "review_task_sheet",
+            "fill": "#23345C",
+            "kind": "path",
+            "path": "M0 0 H127 L150 21 V66 H0 Z M127 0 V21 H150",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "review_task",
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "review_task_label",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 20,
+              "y": 17,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "复核任务",
+            "align": "start",
+            "width": 112,
+            "height": 0,
+            "member": null,
+            "parent": "review_task",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 25,
+            "strokeWidth": 2
+          },
+          {
+            "id": "review_pair",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 388,
+              "y": 443,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "pair_frames",
+            "fill": "#23345C",
+            "kind": "path",
+            "path": "M0 0 H130 V78 H0 Z M146 0 H276 V78 H146 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "review_pair",
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "pair_roofs",
+            "fill": "#394F7A",
+            "kind": "path",
+            "path": "M1 53 H27 V40 H46 V54 H129 V77 H1 Z M147 53 H172 V40 H190 V54 H275 V77 H147 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "review_pair",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "pair_barriers",
+            "fill": "#FF826D",
+            "kind": "path",
+            "path": "M97 46 H109 V60 H97 Z M232 46 H244 V60 H232 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "review_pair",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "pair_runners",
+            "fill": "#73E5DC",
+            "kind": "path",
+            "path": "M17 45 H31 V60 H17 Z M188 25 H202 V41 H188 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "review_pair",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "pair_start",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 48,
+              "y": 19,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "首屏",
+            "align": "start",
+            "width": 58,
+            "height": 0,
+            "member": null,
+            "parent": "review_pair",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 24,
+            "strokeWidth": 2
+          },
+          {
+            "id": "pair_score",
+            "fill": "#FFF0A4",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 154,
+              "y": 3,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "1 / 10",
+            "align": "start",
+            "width": 75,
+            "height": 0,
+            "member": null,
+            "parent": "review_pair",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 20,
+            "strokeWidth": 2
+          },
+          {
+            "id": "review_caption",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 86,
+              "y": 605,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "复核中：对照首屏与首次拾星后的画面",
+            "align": "start",
+            "width": 860,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 32,
+            "strokeWidth": 2
+          }
+        ]
+      },
+      "request": {
+        "model": "gpt-6.2-sol",
+        "format": "compact-v3",
+        "records": [
+          {
+            "status": 200,
+            "tokens": 9439,
+            "sequence": 3,
+            "requestId": "24138352-12fd-4a05-ae37-cbb1edf7ab53",
+            "durationMs": 38035
+          }
+        ],
+        "reviews": [
+          {
+            "issues": [],
+            "passed": true,
+            "samples": 6,
+            "durationMs": 296
+          }
+        ],
+        "designGuide": "f7268dba0134596cb69040a0aca17d979579b21e19190a17178237c78f0d6de0",
+        "sourceEvents": 11,
+        "contextEvents": 11,
+        "requiredMembers": [
+          {
+            "id": "verifier",
+            "name": "试玩测试",
+            "bornSeq": 572
+          },
+          {
+            "id": "coordinator",
+            "name": "主创",
+            "bornSeq": 0
+          },
+          {
+            "id": "agent-2",
+            "name": "跳跃反馈视觉复核",
+            "bornSeq": 580
+          },
+          {
+            "id": "agent-1",
+            "name": "跳跃手感优化",
+            "bornSeq": 554
+          }
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "sourceSeq": "597",
+      "start": 19,
+      "clip": {
+        "cues": [
+          {
+            "at": 0.5,
+            "seq": 589
+          },
+          {
+            "at": 3.8,
+            "seq": 596
+          },
+          {
+            "at": 5,
+            "seq": 597
+          }
+        ],
+        "title": "复核意见回到主创，可玩草稿交给你",
+        "tracks": [
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.08,
+                "ease": "sine.inOut",
+                "value": 0.97
+              },
+              {
+                "at": 0.4,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "review_title",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.08,
+                "ease": "sine.inOut",
+                "value": 0.97
+              },
+              {
+                "at": 0.4,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "review_caption",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.08,
+                "ease": "sine.inOut",
+                "value": 0.97
+              },
+              {
+                "at": 0.48,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "tuner",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 0.08,
+                "ease": "sine.inOut",
+                "value": 0.97
+              },
+              {
+                "at": 0.48,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "tester",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.4,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.75,
+                "ease": "sine.inOut",
+                "value": 1
+              }
+            ],
+            "target": "delivery_head",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.48,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.95,
+                "ease": "sine.inOut",
+                "value": 1
+              }
+            ],
+            "target": "player_station",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.5,
+                "ease": "power2.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.69,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 2.05,
+                "ease": "power2.inOut",
+                "value": 1
+              },
+              {
+                "at": 2.3,
+                "ease": "power2.inOut",
+                "value": 0
+              }
+            ],
+            "target": "review_slip",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 723
+              },
+              {
+                "at": 0.69,
+                "ease": "power2.inOut",
+                "value": 723
+              },
+              {
+                "at": 1.48,
+                "ease": "power2.inOut",
+                "value": 111
+              }
+            ],
+            "target": "review_slip",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 528
+              },
+              {
+                "at": 0.69,
+                "ease": "sine.inOut",
+                "value": 528
+              },
+              {
+                "at": 1.07,
+                "ease": "sine.inOut",
+                "value": 476
+              },
+              {
+                "at": 1.48,
+                "ease": "sine.inOut",
+                "value": 489
+              }
+            ],
+            "target": "review_slip",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.4,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 0.75,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 3.45,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 3.75,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "review_result_copy",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 195
+              },
+              {
+                "at": 1.15,
+                "ease": "sine.inOut",
+                "value": 195
+              },
+              {
+                "at": 1.48,
+                "ease": "sine.inOut",
+                "value": 205
+              },
+              {
+                "at": 1.9,
+                "ease": "sine.inOut",
+                "value": 195
+              },
+              {
+                "at": 4.4,
+                "ease": "sine.inOut",
+                "value": 195
+              }
+            ],
+            "target": "lead",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 161
+              },
+              {
+                "at": 0.25,
+                "ease": "sine.inOut",
+                "value": 161
+              },
+              {
+                "at": 0.59,
+                "ease": "sine.inOut",
+                "value": 171
+              },
+              {
+                "at": 1,
+                "ease": "sine.inOut",
+                "value": 161
+              }
+            ],
+            "target": "reviewer",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 2.2,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 2.6,
+                "ease": "sine.inOut",
+                "value": 1
+              }
+            ],
+            "target": "playable_package",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "power2.inOut",
+                "value": 106
+              },
+              {
+                "at": 3.8,
+                "ease": "power2.inOut",
+                "value": 106
+              },
+              {
+                "at": 4.55,
+                "ease": "power2.inOut",
+                "value": 390
+              }
+            ],
+            "target": "playable_package",
+            "property": "x"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 446
+              },
+              {
+                "at": 3.8,
+                "ease": "sine.inOut",
+                "value": 446
+              },
+              {
+                "at": 4.17,
+                "ease": "sine.inOut",
+                "value": 417
+              },
+              {
+                "at": 4.55,
+                "ease": "sine.inOut",
+                "value": 446
+              }
+            ],
+            "target": "playable_package",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 172
+              },
+              {
+                "at": 4.18,
+                "ease": "sine.inOut",
+                "value": 172
+              },
+              {
+                "at": 4.55,
+                "ease": "sine.inOut",
+                "value": 182
+              },
+              {
+                "at": 4.9,
+                "ease": "sine.inOut",
+                "value": 172
+              }
+            ],
+            "target": "player_station",
+            "property": "y"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 3.55,
+                "ease": "sine.inOut",
+                "value": 1
+              },
+              {
+                "at": 4.15,
+                "ease": "sine.inOut",
+                "value": 0
+              }
+            ],
+            "target": "review_pair",
+            "property": "opacity"
+          },
+          {
+            "keys": [
+              {
+                "at": 0,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 5,
+                "ease": "sine.inOut",
+                "value": 0
+              },
+              {
+                "at": 5.35,
+                "ease": "sine.inOut",
+                "value": 1
+              }
+            ],
+            "target": "play_ready_copy",
+            "property": "opacity"
+          }
+        ],
+        "duration": 7,
+        "elements": [
+          {
+            "id": "delivery_head",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 85,
+              "y": 58,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "画面复核通过，草稿交付",
+            "align": "start",
+            "width": 860,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 52,
+            "strokeWidth": 2
+          },
+          {
+            "id": "player_station",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 400,
+              "y": 172,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": "creator",
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "player_jacket",
+            "fill": "#394F7A",
+            "kind": "path",
+            "path": "M12 101 Q12 75 48 75 H84 Q119 75 119 101 V115 H12 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "player_station",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "player_mask",
+            "fill": "#F4F7FF",
+            "kind": "path",
+            "path": "M32 20 Q32 6 46 6 H85 Q99 6 99 20 V62 Q99 76 85 76 H46 Q32 76 32 62 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "player_station",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "player_visor",
+            "fill": "#23345C",
+            "kind": "path",
+            "path": "M40 32 H91 V53 H40 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "player_station",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "player_lights",
+            "fill": "#73E5DC",
+            "kind": "path",
+            "path": "M48 38 H57 V47 H48 Z M75 38 H84 V47 H75 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "player_station",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "player_name",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 125,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "你",
+            "align": "start",
+            "width": 90,
+            "height": 0,
+            "member": null,
+            "parent": "player_station",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 38,
+            "strokeWidth": 2
+          },
+          {
+            "id": "player_role",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 0,
+              "y": 183,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "提出目标并试玩",
+            "align": "start",
+            "width": 245,
+            "height": 0,
+            "member": null,
+            "parent": "player_station",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "400",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "review_slip",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 723,
+              "y": 528,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "slip_paper",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M0 0 H174 L196 22 V51 H0 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "review_slip",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "slip_words",
+            "fill": "#111730",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 19,
+              "y": 4,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "画面通过",
+            "align": "start",
+            "width": 145,
+            "height": 0,
+            "member": null,
+            "parent": "review_slip",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "playable_package",
+            "fill": "none",
+            "kind": "group",
+            "path": "",
+            "pose": {
+              "x": 106,
+              "y": 446,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "package_case",
+            "fill": "#23345C",
+            "kind": "path",
+            "path": "M0 14 Q0 0 14 0 H243 Q257 0 257 14 V105 H0 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "playable_package",
+            "radius": 0,
+            "stroke": "#73E5DC",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 2
+          },
+          {
+            "id": "package_emblem",
+            "fill": "#FFF0A4",
+            "kind": "path",
+            "path": "M35 18 L40 31 L54 32 L43 41 L47 54 L35 46 L23 54 L27 41 L16 32 L30 31 Z",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "",
+            "align": "start",
+            "width": 0,
+            "height": 0,
+            "member": null,
+            "parent": "playable_package",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 36,
+            "strokeWidth": 0
+          },
+          {
+            "id": "package_name",
+            "fill": "#F4F7FF",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 67,
+              "y": 17,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "可玩草稿",
+            "align": "start",
+            "width": 150,
+            "height": 0,
+            "member": null,
+            "parent": "playable_package",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "700",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "package_game",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 21,
+              "y": 59,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            "text": "《星跃跑酷》",
+            "align": "start",
+            "width": 215,
+            "height": 0,
+            "member": null,
+            "parent": "playable_package",
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "review_result_copy",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 85,
+              "y": 605,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "首屏与拾得首星后的结算画面均清晰",
+            "align": "start",
+            "width": 865,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 32,
+            "strokeWidth": 2
+          },
+          {
+            "id": "play_ready_copy",
+            "fill": "#73E5DC",
+            "kind": "text",
+            "path": "",
+            "pose": {
+              "x": 85,
+              "y": 605,
+              "draw": 1,
+              "scale": 1,
+              "opacity": 0,
+              "rotation": 0
+            },
+            "text": "草稿已验证：落地前约 90 毫秒点按也能接跳",
+            "align": "start",
+            "width": 865,
+            "height": 0,
+            "member": null,
+            "parent": null,
+            "radius": 0,
+            "stroke": "none",
+            "weight": "600",
+            "fontSize": 32,
+            "strokeWidth": 2
+          }
+        ]
+      },
+      "request": {
+        "model": "gpt-6.2-sol",
+        "format": "compact-v3",
+        "records": [
+          {
+            "status": 200,
+            "tokens": 9591,
+            "sequence": 4,
+            "requestId": "2adfa337-e1c8-4acc-b5c1-131738d57f67",
+            "durationMs": 36366
+          }
+        ],
+        "reviews": [
+          {
+            "issues": [],
+            "passed": true,
+            "samples": 6,
+            "durationMs": 395
+          }
+        ],
+        "designGuide": "f7268dba0134596cb69040a0aca17d979579b21e19190a17178237c78f0d6de0",
+        "sourceEvents": 12,
+        "contextEvents": 10,
+        "requiredMembers": [
+          {
+            "id": "agent-2",
+            "name": "跳跃反馈视觉复核",
+            "bornSeq": 580
+          },
+          {
+            "id": "coordinator",
+            "name": "主创",
+            "bornSeq": 0
+          },
+          {
+            "id": "creator",
+            "name": "你",
+            "bornSeq": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -133,3 +133,5 @@ docker compose --env-file .env.cloud -f compose.yml -f compose.cloud.yml -f comp
 交付复现使用提交 `526036e` 的全新检出与独立数据卷，实际构建六服务，应用三条迁移并导入三示例；13 项浏览器验收通过，重启后游戏、版本与迁移一致，生成任务和模型调用均为零。[冷启动记录](evidence/delivery/cold-start.json) · [检查输出](evidence/delivery/checks.json)。主站 `/delivery/` 由 Caddy 提供交付视频和资料，内容来自只读挂载的 `delivery/` 目录。
 
 影片设计验收使用真实《星跃跑酷》创作事件重放和真实作者模型，检查首段、续段、末态及桌面/手机截图。独立浏览器测试覆盖低对比、文本持续重叠、遮挡、越界与后续恢复；Worker 生命周期测试覆盖审片修正完成后追加。`pnpm test:verifier` 包含影片审片测试；隔离容器内执行 `docker compose exec -T verifier node --test tests/verifier/film.test.mjs tests/verifier/gameplay.test.mjs`。实际画面、时延和验收类型见 [影片设计验收](evidence/film-design/validation.json)。
+
+分工影片验收覆盖动态专家身份、职责与交接素材、成员首次出现时刻、可见形体和姓名。以真实委托记录重放的连续影片与浏览器检查见 [分工协作验收](evidence/film-team/validation.json)。

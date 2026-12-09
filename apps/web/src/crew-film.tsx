@@ -16,7 +16,7 @@ export function crewComposition() {
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
     *{box-sizing:border-box}body{margin:0;background:#0b0c16;color:#f6f3ff;font-family:system-ui,'Microsoft YaHei',sans-serif}
     #film{width:1000px;height:700px;position:relative;overflow:hidden;background:#0b0c16}
-    #film>.clip{position:absolute;inset:0;width:1000px!important;height:700px!important}svg{display:block;width:100%;height:100%}.member{cursor:pointer;outline:none}.member:focus-visible{filter:drop-shadow(0 0 5px #baffdf)}
+    #film>.clip{position:absolute;inset:0;width:1000px!important;height:700px!important}svg{display:block;width:100%;height:100%}.member{cursor:pointer;outline:none;pointer-events:bounding-box}.member:focus-visible{filter:drop-shadow(0 0 5px #baffdf)}
   </style></head><body><div id="film" data-composition-id="crew-film" data-duration="1" data-width="1000" data-height="700">
     <div class="clip" data-start="0" data-duration="1" data-track-index="0"><svg viewBox="0 0 1000 700" aria-label="创作影片"><g id="world"></g></svg></div></div>
     <script src="${new URL(gsapUrl, location.href).href}"></script>

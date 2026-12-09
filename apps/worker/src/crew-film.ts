@@ -7,6 +7,7 @@ import { json } from '@arcadeforge/db';
 import type { Model, ModelRecord } from './model.js';
 import { WorkError } from './model.js';
 import { filmEvents } from './film-events.js';
+import { filmTeam } from './film-team.js';
 
 import { filmInstructions, filmDesignRevision } from './film-direction.js';
 import { inspectFilm } from './film-review.js';
@@ -29,17 +30,11 @@ export async function produceFilm(db: Database, model: Model, job: FilmJob, sign
   const { rows: stored } = await db.pool.query<{ clip_json: FilmClip; start_seconds: number }>(
     'SELECT clip_json,start_seconds FROM crew_film_clips WHERE job_id=$1 ORDER BY id', [job.job_id]);
   const clips = stored.map(row => row.clip_json), tail = filmTail(clips);
-  const { rows: roster } = await db.pool.query<{ payload: Record<string, unknown> }>(
-    `SELECT payload_json AS payload FROM agent_events WHERE job_id=$1 AND seq<=$2
-      AND kind IN ('crew_spawned','agent_started','crew_handoff') ORDER BY seq`, [job.job_id, events.at(-1)!.seq]);
-  const members = new Set(['creator', 'coordinator']);
-  const names: Record<string, string> = { creator: '你', coordinator: '主创', verifier: '试玩测试', architect: '玩法设计', builder: '游戏制作', repairer: '调优', visual_critic: '画面检查' };
-  for (const row of roster) if (typeof row.payload?.id === 'string' && typeof row.payload?.name === 'string') names[row.payload.id] = row.payload.name;
-  if (events.some(event => ['static_check', 'browser_check'].includes(event.stage ?? ''))) members.add('verifier');
-  for (const row of roster) for (const key of ['id', 'agentId', 'role', 'from', 'to']) {
-    const value = row.payload?.[key];
-    if (typeof value === 'string' && /^(architect|builder|repairer|visual_critic|verifier|agent-[1-8])$/.test(value)) members.add(value);
-  }
+  const { rows: history } = await db.pool.query<SSEEvent>(
+    `SELECT seq,kind,stage,payload_json AS payload FROM agent_events WHERE job_id=$1 AND seq<=$2 ORDER BY seq`,
+    [job.job_id, events.at(-1)!.seq]);
+  const team = filmTeam(history, Number(job.last_source_seq));
+  const members = new Set(team.members.map(member => member.id));
   const { rows: [game] } = await db.pool.query(`SELECT g.title, j.input_json->'history' AS history,
     COALESCE(v.game_spec,b.game_spec) AS spec FROM generation_jobs j JOIN games g ON g.id=j.game_id
     LEFT JOIN game_versions v ON v.id=j.version_id LEFT JOIN game_versions b ON b.id=j.base_version_id WHERE j.id=$1`, [job.job_id]);
@@ -51,13 +46,14 @@ export async function produceFilm(db: Database, model: Model, job: FilmJob, sign
     const element = tail.elements.get(id);
     return (tail.poses.get(id)?.opacity ?? 0) > 0 && (!element?.parent || visible(element.parent));
   };
-  const context = { game: gameContext, design: clips[0]?.design ?? null, recommendedDurationSeconds: clips.length ? 6 : 4, brief: job.message.slice(0, 700), events: filmEvents(events),
+  const context = { ...team, brief: job.message.slice(0, 700), events: filmEvents(events), game: gameContext,
+    design: clips[0]?.design ?? null, recommendedDurationSeconds: clips.length ? 6 : 4,
     previousTitle: clips.at(-1)?.title ?? null, camera: tail.poses.get('camera'),
     // Invisible old objects stay in the renderer; only live objects occupy the model context.
     existing: [...tail.elements.values()].filter(element => visible(element.id))
       .map(element => ({ id: element.id, kind: element.kind, parent: element.parent, member: element.member,
         ...(element.text ? { text: element.text, fontSize: element.fontSize } : {}), fill: element.fill, stroke: element.stroke, width: element.width, height: element.height, pose: tail.poses.get(element.id) })),
-    reservedIds: [...tail.elements.keys()], members: [...members].map(id => ({ id, name: names[id] ?? id })), continuation: clips.length > 0 };
+    reservedIds: [...tail.elements.keys()], continuation: clips.length > 0 };
   const records: ModelRecord[] = [], reviews: FilmReview[] = [];
   try {
     let clip: FilmClip | undefined, feedback: unknown;
@@ -89,7 +85,7 @@ export async function produceFilm(db: Database, model: Model, job: FilmJob, sign
         if (attempt === 1) throw error;
         continue;
       }
-      const result = await review([...clips, clip], signal);
+      const result = await review([...clips, clip], signal, team.requiredMembers);
       reviews.push(result);
       if (result.passed) break;
       feedback = { draft, review: result.issues, instruction: '修正本次片段并完整返回 append_film，已发布片段和末态保持继承。' };
@@ -101,7 +97,8 @@ export async function produceFilm(db: Database, model: Model, job: FilmJob, sign
     const start = stored.length ? stored.at(-1)!.start_seconds + clips.at(-1)!.duration : 0;
     await db.tx(async client => {
       await client.query(`INSERT INTO crew_film_clips(job_id,source_seq,start_seconds,clip_json,model_request_json) VALUES ($1,$2,$3,$4,$5)`,
-        [job.job_id, events.at(-1)!.seq, start, json(accepted), json({ model: model.model, format: 'compact-v3', designGuide: filmDesignRevision, sourceEvents: events.length, contextEvents: context.events.length, records, reviews })]);
+        [job.job_id, events.at(-1)!.seq, start, json(accepted), json({ model: model.model, format: 'compact-v3', designGuide: filmDesignRevision,
+          requiredMembers: team.requiredMembers, sourceEvents: events.length, contextEvents: context.events.length, records, reviews })]);
       await client.query(`UPDATE crew_film_jobs SET status='pending',last_source_seq=$2,failures=0,error_code=NULL,
         next_attempt_at=now(),updated_at=now() WHERE job_id=$1`, [job.job_id, events.at(-1)!.seq]);
     });

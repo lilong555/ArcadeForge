@@ -53,5 +53,14 @@ window.inspectCrewFilm = () => {
       issues.push({ code: 'text_overlap', ids: [a.id, b.id], detail: { first: a.bounds, second: b.bounds } });
   }
   const subjects = shapes.map(bounds).filter(b => b.width * b.height < 1000 * 700 * .85 && b.width > 60 && b.height > 60);
-  return { issues, labels, subjectLargeEnough: subjects.some(b => b.width >= 400 || b.height >= 280) };
+  const participants = [...root.querySelectorAll('[data-member]:not([data-member=""])')].filter(node => opacity(node) > .92).map(node => {
+    const content = texts.filter(text => node.contains(text));
+    const art = shapes.filter(shape => node.contains(shape));
+    return { id: node.dataset.member, text: content.map(text => text.textContent).join(''), bounds: bounds(node),
+      hasArtwork: art.some(shape => { const b = bounds(shape); return b.width >= 36 && b.height >= 36; }) };
+  }).filter(member => member.bounds.x >= 30 && member.bounds.y >= 25 && member.bounds.x + member.bounds.width <= 970
+    && member.bounds.y + member.bounds.height <= 675 && member.hasArtwork);
+  const span = participants.length ? Math.max(...participants.map(p => p.bounds.x + p.bounds.width)) - Math.min(...participants.map(p => p.bounds.x)) : 0;
+  return { issues, labels, participants, subjectLargeEnough: subjects.some(b => b.width >= 400 || b.height >= 280)
+    || (participants.length >= 2 && span >= 400) };
 };

@@ -23,7 +23,7 @@ app.post('/verify-film', async (request, reply) => {
     return reply.code(400).send({ error: '影片参数无效' });
   if (busy) return reply.code(429).send({ error: '验证器正忙' });
   busy = true;
-  try { return await reviewFilm(parsed.data.clips, sandbox); }
+  try { return await reviewFilm(parsed.data.clips, sandbox, undefined, parsed.data.requiredMembers); }
   finally { busy = false; }
 });
 app.post('/verify', async (request, reply) => {

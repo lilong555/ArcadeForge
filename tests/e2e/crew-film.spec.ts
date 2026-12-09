@@ -38,6 +38,8 @@ const records = () => fixtureFilm().map((clip, i) => ({ id: i + 1, sourceSeq: (i
 
 test('连续动作跨片段接续、原播放器追加、暂停冻结与逐帧回看', async ({ page }) => {
   const all = records(); let response: CrewFilmResponse = { status: 'running', clips: [all[0]], errorCode: null };
+  // The click lands in the empty space between the member's artwork and label.
+  all[0].clip.elements.find(element => element.id === 'actor-name')!.pose.y = 190;
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   const { dialog, film, slider } = await workspace(page, () => response);
   await expect(slider).toBeEnabled();
@@ -45,6 +47,9 @@ test('连续动作跨片段接续、原播放器追加、暂停冻结与逐帧�
   await dialog.getByRole('button', { name: '暂停', exact: true }).click();
   await slider.fill('3');
   await expect(film.locator('#actor')).toHaveAttribute('transform', 'translate(270 220) rotate(0) scale(1)');
+  await film.getByRole('button', { name: '主创 · 待命' }).click();
+  await expect(dialog.getByRole('complementary', { name: '成员详情' })).toContainText('主创');
+  await dialog.getByRole('button', { name: '收起详情' }).click();
   await film.locator('#film').evaluate(() => { (window as Window & { filmIdentity?: number }).filmIdentity = 42; });
   await film.getByRole('button', { name: '主创 · 待命' }).focus(); await page.keyboard.press('Enter');
   const detail = dialog.getByRole('complementary', { name: '成员详情' });

@@ -1,0 +1,187 @@
+{
+  "type": "real model and original production events replayed in temporary database metadata",
+  "sourceJobId": "67c2c442-2ad2-41b1-a3ab-6e39dccdccd4",
+  "clips": 4,
+  "duration": 26,
+  "measurements": [
+    {
+      "batch": 0,
+      "events": 1,
+      "elapsedMs": 38176,
+      "error": null,
+      "cursor": "547"
+    },
+    {
+      "batch": 1,
+      "events": 27,
+      "elapsedMs": 84798,
+      "error": null,
+      "cursor": "574"
+    },
+    {
+      "batch": 2,
+      "events": 11,
+      "elapsedMs": 45023,
+      "error": "model_request_timeout",
+      "cursor": "574"
+    },
+    {
+      "batch": 0,
+      "events": 11,
+      "elapsedMs": 128458,
+      "error": null,
+      "cursor": "585"
+    },
+    {
+      "batch": 1,
+      "events": 12,
+      "elapsedMs": 36831,
+      "error": null,
+      "cursor": "597"
+    }
+  ],
+  "reviews": [
+    {
+      "passed": true,
+      "durationMs": 296,
+      "samples": 6,
+      "issues": []
+    },
+    {
+      "passed": true,
+      "durationMs": 251,
+      "samples": 6,
+      "issues": []
+    },
+    {
+      "passed": true,
+      "durationMs": 270,
+      "samples": 6,
+      "issues": []
+    },
+    {
+      "passed": true,
+      "durationMs": 278,
+      "samples": 6,
+      "issues": []
+    }
+  ],
+  "browser": {
+    "type": "real model clips and source events replayed through browser routes; auth and metadata are synthetic",
+    "seams": [
+      {
+        "at": 4,
+        "continuous": true
+      },
+      {
+        "at": 12,
+        "continuous": true
+      },
+      {
+        "at": 19,
+        "continuous": true
+      }
+    ],
+    "inspections": [
+      {
+        "at": 10.5,
+        "member": "agent-1",
+        "detailsMatch": true
+      },
+      {
+        "at": 18,
+        "member": "agent-2",
+        "detailsMatch": true
+      },
+      {
+        "at": 24,
+        "member": "coordinator",
+        "detailsMatch": true
+      }
+    ],
+    "paused": true,
+    "mobileOverflow": false,
+    "errors": []
+  },
+  "visualReview": "实际查看四段末态、桌面和手机截图，连续影片覆盖主创接单、委托手感优化、制作成果交给试玩、截图交给视觉复核、复核结论回到主创及草稿交付。",
+  "timingNote": "首段约38秒；包含超时与恢复的复核段额外等待。",
+  "checks": {
+    "unit": 22,
+    "workerLifecycle": 1,
+    "verifier": 9,
+    "lint": "passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "e2e": 17,
+    "initialE2E": "13 passed, 4 connection failures while web container restarted; all four retried successfully; final full run 17 passed"
+  },
+  "implementation": "真实事件提取职责和交接；布局、人物与路径由隐藏模型实时编排。浏览器确认参与者姓名与形体可见，支持点击真实成员详情。",
+  "deployedAssets": {
+    "origin": "https://arcade.liyinlong.me",
+    "jobId": "f211d068-d063-4845-b0ab-ef40b3b33b61",
+    "filmReady": true,
+    "assets": [
+      {
+        "path": "/assets/index-LHJAFtio.js",
+        "sha256": "2f914ec54503453f7c4cd74337dc492552e7f28453321508873220d7d72208d5"
+      },
+      {
+        "path": "/assets/index-SMYc6-Ds.css",
+        "sha256": "04abf3f9f2e479d70133dcbb40475a32f7a4900f49c2c4eabb40f4f5e94252a3"
+      }
+    ]
+  },
+  "cloud": {
+    "review": {
+      "reviewHttp": 200,
+      "passed": true,
+      "durationMs": 1596,
+      "samples": 6,
+      "issues": []
+    },
+    "storedFilm": {
+      "clips": 4,
+      "duration": 26,
+      "reviewed": true,
+      "lastSourceSeq": 597
+    },
+    "browser": {
+      "type": "production HTTPS player and assets with real model clips and source events replayed through browser routes; auth and metadata are synthetic",
+      "seams": [
+        {
+          "at": 4,
+          "continuous": true
+        },
+        {
+          "at": 12,
+          "continuous": true
+        },
+        {
+          "at": 19,
+          "continuous": true
+        }
+      ],
+      "inspections": [
+        {
+          "at": 10.5,
+          "member": "agent-1",
+          "detailsMatch": true
+        },
+        {
+          "at": 18,
+          "member": "agent-2",
+          "detailsMatch": true
+        },
+        {
+          "at": 24,
+          "member": "coordinator",
+          "detailsMatch": true
+        }
+      ],
+      "paused": true,
+      "mobileOverflow": false,
+      "errors": []
+    },
+    "originalFilmBackup": "private deployment backup created before transactional replacement"
+  }
+}

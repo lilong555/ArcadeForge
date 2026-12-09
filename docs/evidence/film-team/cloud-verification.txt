@@ -1,0 +1,12 @@
+{"reviewHttp":200,"passed":true,"durationMs":1596,"samples":6,"issues":[]}
+{"clips" : 4, "duration" : 26, "reviewed" : true, "lastSourceSeq" : 597}
+api running healthy
+gateway running healthy
+postgres running healthy
+rustfs running
+verifier running healthy
+web running
+worker running
+arcadeforge-web:local sha256:20156975abff081c1577939bdc13b4fd63b1e112fe449eaf2493fdc2b1b844c2
+arcadeforge-worker:local sha256:489c444dd154a30bab07fa76f721f259648d698ac968785090d1a359628aec44
+arcadeforge-verifier:local sha256:52f60ea6c05ec561b2c60611f439fab9f37a79a49906c9ac2e1dc05851854288

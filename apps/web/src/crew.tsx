@@ -61,7 +61,7 @@ export function CrewDialog({ jobId, status, close }: { jobId: string; status: Jo
 
   return <dialog ref={dialog} className="crew-dialog" aria-labelledby="crew-heading" onClose={close}>
     <header className="crew-header">
-      <div><h2 id="crew-heading">创作现场</h2><p>跟随创意，看游戏一步步成形</p></div>
+      <div><h2 id="crew-heading">创作现场</h2><p>看团队如何分工、交接与协作</p></div>
       <button type="button" className="button subtle" onClick={() => dialog.current?.close()}>关闭</button>
     </header>
     {loading && !events.length ? <p className="crew-empty crew-loading">正在读取协作记录…</p>

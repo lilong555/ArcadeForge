@@ -1,0 +1,37 @@
+{
+  "type": "production HTTPS player and assets with real model clips and source events replayed through browser routes; auth and metadata are synthetic",
+  "seams": [
+    {
+      "at": 4,
+      "continuous": true
+    },
+    {
+      "at": 12,
+      "continuous": true
+    },
+    {
+      "at": 19,
+      "continuous": true
+    }
+  ],
+  "inspections": [
+    {
+      "at": 10.5,
+      "member": "agent-1",
+      "detailsMatch": true
+    },
+    {
+      "at": 18,
+      "member": "agent-2",
+      "detailsMatch": true
+    },
+    {
+      "at": 24,
+      "member": "coordinator",
+      "detailsMatch": true
+    }
+  ],
+  "paused": true,
+  "mobileOverflow": false,
+  "errors": []
+}

@@ -1,0 +1,20 @@
+TAP version 13
+# {"film":"15fa29d5-c9b9-4985-901c-b3759a540f9b","code":"film_output_invalid","reviews":[],"validation":"[\\n  {\\n    \\"expected\\": \\"string\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"title\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected string, received undefined\\"\\n  },\\n  {\\n    \\"expected\\": \\"number\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"duration\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected number, received undefined\\"\\n  },\\n  {\\n    \\"expe"}
+# {"film":"15fa29d5-c9b9-4985-901c-b3759a540f9b","code":"film_output_invalid","reviews":[],"validation":"[\\n  {\\n    \\"expected\\": \\"string\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"title\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected string, received undefined\\"\\n  },\\n  {\\n    \\"expected\\": \\"number\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"duration\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected number, received undefined\\"\\n  },\\n  {\\n    \\"expe"}
+# {"film":"15fa29d5-c9b9-4985-901c-b3759a540f9b","code":"film_output_invalid","reviews":[],"validation":"[\\n  {\\n    \\"expected\\": \\"string\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"title\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected string, received undefined\\"\\n  },\\n  {\\n    \\"expected\\": \\"number\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"duration\\"\\n    ],\\n    \\"message\\": \\"Invalid input: expected number, received undefined\\"\\n  },\\n  {\\n    \\"expe"}
+# {"film":"15fa29d5-c9b9-4985-901c-b3759a540f9b","code":"film_budget_exhausted","reviews":[]}
+# Subtest: 影片独立预算、连续持久化、错误恢复与退出
+ok 1 - 影片独立预算、连续持久化、错误恢复与退出
+  ---
+  duration_ms: 3802.269588
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4240.306443

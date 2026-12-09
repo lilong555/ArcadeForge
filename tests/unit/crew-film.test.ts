@@ -74,3 +74,22 @@ test('压缩重复成功操作，保留交接、失败和最新源游标', () =>
   assert.deepEqual(batch.map(event => event.seq), [50, 51, 80, 81, 99, 100]);
   assert.equal(batch.at(-1)?.kind, 'job_succeeded');
 });
+
+test('协作素材保留真实职责、交接与成员出现顺序，动态专家身份优先', async () => {
+  const { filmTeam } = await import('../../apps/worker/src/film-team.ts');
+  const events = [
+    { seq: 1, kind: 'crew_handoff', payload: { from: 'creator', to: 'coordinator', artifact: '创作请求', detail: '改善手感' } },
+    { seq: 2, kind: 'crew_spawned', payload: { id: 'agent-1', name: '跳跃优化', mission: '改善落地响应', inputsFrom: [] } },
+    { seq: 3, kind: 'crew_handoff', payload: { from: 'coordinator', to: 'agent-1', artifact: '任务委托', detail: '改善落地响应' } },
+    { seq: 4, kind: 'agent_started', payload: { role: 'builder', agentId: 'agent-1' } },
+    { seq: 5, kind: 'crew_handoff', payload: { from: 'agent-1', to: 'verifier', artifact: '游戏候选', detail: '检查实际操作' } },
+  ] as unknown as SSEEvent[];
+  const team = filmTeam(events, 2);
+  assert.equal(team.members.find(member => member.id === 'agent-1')?.mission, '改善落地响应');
+  assert.equal(team.members.find(member => member.id === 'agent-1')?.status, '工作中');
+  assert.ok(!team.members.some(member => member.id === 'builder'));
+  assert.deepEqual(team.requiredMembers.map(member => member.id), ['coordinator', 'agent-1', 'verifier']);
+  assert.equal(team.requiredMembers.find(member => member.id === 'verifier')?.bornSeq, 5);
+  assert.deepEqual(team.handoffs.map(handoff => handoff.seq), [3, 5]);
+  assert.deepEqual(filmTeam(events.slice(0, 1), 0).requiredMembers.map(member => member.id), ['creator', 'coordinator']);
+});

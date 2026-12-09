@@ -94,7 +94,7 @@ Verifier 在 loopback 上启动临时可信 Host 与 Runtime 静态服务，使�
 
 参考：[Playwright Docker](https://playwright.dev/docs/docker)、[MDN iframe sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe)、[CSP3](https://www.w3.org/TR/CSP3/)、[RFC 6265](https://www.rfc-editor.org/rfc/rfc6265.html#section-8.5)。
 
-协作影片的模型输出仅包含经过共享 schema 校验的 SVG 几何、文本和有限关键帧。紧凑输出在服务端补全通用绘图属性，并从已验证的上一末态生成起始关键帧，再完成展开格式的完整校验。文本通过 `textContent`/`tspan` 绘制，SVG path 限制为路径命令与数字，颜色为十六进制或 none；渲染器通过固定属性赋值创建元素。模型输入包含游戏设定、最近对话、真实事件摘要、角色信息和上一段末态，模型输出始终作为数据处理。影片脚本、HyperFrames Player、运行库和 GSAP 随 Web 镜像本地打包。
+协作影片的模型输出仅包含经过共享 schema 校验的 SVG 几何、文本和有限关键帧。紧凑输出在服务端补全通用绘图属性，并从已验证的上一末态生成起始关键帧，再完成展开格式的完整校验。文本通过 `textContent`/`tspan` 绘制，SVG path 限制为路径命令与数字，颜色为十六进制或 none；渲染器通过固定属性赋值创建元素。模型输入包含游戏设定、最近对话、真实事件摘要、成员职责、状态与交接关系和上一段末态，模型输出始终作为数据处理。影片脚本、HyperFrames Player、运行库和 GSAP 随 Web 镜像本地打包。
 
-影片 API 校验 owner，POST 同时校验 Origin，GET 返回 `private, no-store`。API 只返回影片内容与制作状态，模型请求记录留在后台。播放 iframe 内执行可信绘制器；成员选择消息校验来源窗口、任务 ID、可见成员及当前事件序号。宿主时钟传递精确播放时间，时间轴追加保持暂停画面稳定。游戏产物继续使用独立 Runtime 与沙箱。
+影片 API 校验 owner，POST 同时校验 Origin，GET 返回 `private, no-store`。API 只返回影片内容与制作状态，模型请求记录留在后台。播放 iframe 内执行可信绘制器；成员选择消息校验来源窗口、任务 ID、可见成员及当前事件序号。成员组的整体包围区域响应指针，图形与姓名之间的空隙同样可打开详情。宿主时钟传递精确播放时间，时间轴追加保持暂停画面稳定。游戏产物继续使用独立 Runtime 与沙箱。
 影片审片复用独立 Verifier 的沙箱与单请求锁，在浏览器中加载固定绘制脚本，关闭全部网络请求；模型几何和关键帧只通过结构化数据传入。审片页面与浏览器随请求清理，服务端保存有限测量结果。影片审片与游戏验证在 Worker 端共享串行队列。
